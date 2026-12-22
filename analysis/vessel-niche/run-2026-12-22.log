@@ -1,0 +1,138 @@
+Tiles expected: 69; finished: 69; missing: 0
+Duplicated label rows dropped (labels.py):
+                 donor  rows_dropped
+section                             
+1296199281  H20.33.015         28649
+1296199298  H21.33.040         18290
+1296510477  H21.33.031         37370
+  sea-ad-mtg-H20.33.001-1194111462-upper-1: cells labelled 446 by cell_id (offset 0.87 um); retention 0.94
+  sea-ad-mtg-H20.33.001-1194111462-upper-2: cells labelled 460 by cell_id (offset 0.90 um); retention 0.92
+  sea-ad-mtg-H20.33.001-1194111462-deep-1: cells labelled 461 by cell_id (offset 1.00 um); retention 0.88
+  sea-ad-mtg-H20.33.001-1194111462-deep-2: cells labelled 496 by cell_id (offset 0.98 um); retention 0.95
+  sea-ad-mtg-H20.33.004-1185930850-upper-1: cells labelled 540 by cell_id (offset 0.91 um); retention 0.89
+  sea-ad-mtg-H20.33.004-1185930850-deep-1: cells labelled 709 by cell_id (offset 1.11 um); retention 0.90
+  sea-ad-mtg-H20.33.004-1185930850-deep-2: cells labelled 636 by cell_id (offset 1.14 um); retention 0.88
+  sea-ad-mtg-H20.33.012-1218552479-upper-1: cells labelled 287 by cell_id (offset 0.88 um); retention 0.86
+  sea-ad-mtg-H20.33.012-1218552479-upper-2: cells labelled 308 by cell_id (offset 0.88 um); retention 0.90
+  sea-ad-mtg-H20.33.012-1218552479-deep-1: cells labelled 280 by cell_id (offset 1.02 um); retention 0.92
+  sea-ad-mtg-H20.33.012-1218552479-deep-2: cells labelled 255 by cell_id (offset 1.05 um); retention 0.84
+  sea-ad-mtg-H20.33.015-1296199281-upper-1: cells labelled 328 by cell_id (offset 0.80 um); retention 0.80
+  sea-ad-mtg-H20.33.015-1296199281-upper-2: cells labelled 230 by cell_id (offset 0.87 um); retention 0.88
+  sea-ad-mtg-H20.33.015-1296199281-deep-1: cells labelled 357 by cell_id (offset 0.86 um); retention 0.90
+  sea-ad-mtg-H20.33.015-1296199281-deep-2: cells labelled 441 by cell_id (offset 0.88 um); retention 0.92
+  sea-ad-mtg-H20.33.025-1176833739-upper-1: cells labelled 411 by cell_id (offset 0.99 um); retention 0.83
+  sea-ad-mtg-H20.33.025-1176833739-upper-2: cells labelled 452 by cell_id (offset 1.02 um); retention 0.91
+  sea-ad-mtg-H20.33.025-1176833739-deep-1: cells labelled 524 by cell_id (offset 1.03 um); retention 0.87
+  sea-ad-mtg-H20.33.025-1176833739-deep-2: cells labelled 546 by cell_id (offset 1.05 um); retention 0.90
+  sea-ad-mtg-H21.33.006-1175046718-upper-1: cells labelled 246 by position (mutual nearest, <= 5 um) (offset 0.91 um); retention 0.89
+  sea-ad-mtg-H21.33.006-1175046718-upper-2: cells labelled 214 by position (mutual nearest, <= 5 um) (offset 0.88 um); retention 0.81
+  sea-ad-mtg-H21.33.006-1175046718-deep-1: cells labelled 332 by position (mutual nearest, <= 5 um) (offset 0.87 um); retention 0.88
+  sea-ad-mtg-H21.33.006-1175046718-deep-2: cells labelled 314 by position (mutual nearest, <= 5 um) (offset 0.95 um); retention 0.85
+  sea-ad-mtg-H21.33.012-1174511265-deep-1: cells labelled 370 by position (mutual nearest, <= 5 um) (offset 1.76 um); retention 0.49
+  sea-ad-mtg-H21.33.012-1174511265-deep-2: cells labelled 231 by position (mutual nearest, <= 5 um) (offset 1.60 um); retention 0.50
+  sea-ad-mtg-H21.33.013-1116997297-upper-1: cells labelled 426 by cell_id (offset 1.00 um); retention 0.78
+  sea-ad-mtg-H21.33.013-1116997297-upper-2: cells labelled 311 by cell_id (offset 0.97 um); retention 0.79
+  sea-ad-mtg-H21.33.013-1116997297-deep-1: cells labelled 448 by cell_id (offset 1.00 um); retention 0.81
+  sea-ad-mtg-H21.33.013-1116997297-deep-2: cells labelled 554 by cell_id (offset 0.98 um); retention 0.85
+  sea-ad-mtg-H21.33.014-1217501462-upper-1: cells labelled 351 by cell_id (offset 1.08 um); retention 0.92
+  sea-ad-mtg-H21.33.014-1217501462-upper-2: cells labelled 308 by cell_id (offset 0.93 um); retention 0.92
+  sea-ad-mtg-H21.33.014-1217501462-deep-1: cells labelled 409 by cell_id (offset 1.00 um); retention 0.96
+  sea-ad-mtg-H21.33.014-1217501462-deep-2: cells labelled 430 by cell_id (offset 1.08 um); retention 0.95
+  sea-ad-mtg-H21.33.015-1162693732-upper-1: cells labelled 440 by cell_id (offset 1.05 um); retention 0.90
+  sea-ad-mtg-H21.33.015-1162693732-upper-2: cells labelled 415 by cell_id (offset 1.01 um); retention 0.89
+  sea-ad-mtg-H21.33.015-1162693732-deep-1: cells labelled 498 by cell_id (offset 1.06 um); retention 0.94
+  sea-ad-mtg-H21.33.015-1162693732-deep-2: cells labelled 503 by cell_id (offset 0.88 um); retention 0.90
+  sea-ad-mtg-H21.33.019-1238559483-upper-1: cells labelled 286 by cell_id (offset 0.79 um); retention 0.94
+  sea-ad-mtg-H21.33.019-1238559483-upper-2: cells labelled 326 by cell_id (offset 0.87 um); retention 0.84
+  sea-ad-mtg-H21.33.019-1238559483-deep-1: cells labelled 372 by cell_id (offset 0.77 um); retention 0.90
+  sea-ad-mtg-H21.33.019-1238559483-deep-2: cells labelled 444 by cell_id (offset 0.95 um); retention 0.90
+  sea-ad-mtg-H21.33.022-1182389669-upper-1: cells labelled 375 by cell_id (offset 0.83 um); retention 0.85
+  sea-ad-mtg-H21.33.022-1182389669-upper-2: cells labelled 356 by cell_id (offset 0.92 um); retention 0.82
+  sea-ad-mtg-H21.33.022-1182389669-deep-1: cells labelled 408 by cell_id (offset 0.97 um); retention 0.88
+  sea-ad-mtg-H21.33.022-1182389669-deep-2: cells labelled 475 by cell_id (offset 1.03 um); retention 0.89
+  sea-ad-mtg-H21.33.025-1218552020-upper-1: cells labelled 191 by cell_id (offset 1.07 um); retention 0.85
+  sea-ad-mtg-H21.33.025-1218552020-upper-2: cells labelled 97 by cell_id (offset 1.20 um); retention 0.74
+  sea-ad-mtg-H21.33.025-1218552020-deep-1: cells labelled 161 by cell_id (offset 0.99 um); retention 0.73
+  sea-ad-mtg-H21.33.025-1218552020-deep-2: cells labelled 158 by cell_id (offset 1.21 um); retention 0.71
+  sea-ad-mtg-H21.33.028-1195927756-upper-1: cells labelled 243 by cell_id (offset 0.95 um); retention 0.84
+  sea-ad-mtg-H21.33.028-1195927756-upper-2: cells labelled 164 by cell_id (offset 0.90 um); retention 0.79
+  sea-ad-mtg-H21.33.028-1195927756-deep-1: cells labelled 305 by cell_id (offset 1.15 um); retention 0.78
+  sea-ad-mtg-H21.33.028-1195927756-deep-2: cells labelled 277 by cell_id (offset 1.10 um); retention 0.81
+  sea-ad-mtg-H21.33.031-1296510477-upper-1: cells labelled 451 by cell_id (offset 0.89 um); retention 0.94
+  sea-ad-mtg-H21.33.031-1296510477-upper-2: cells labelled 392 by cell_id (offset 0.85 um); retention 0.90
+  sea-ad-mtg-H21.33.031-1296510477-deep-1: cells labelled 531 by cell_id (offset 0.99 um); retention 0.91
+  sea-ad-mtg-H21.33.031-1296510477-deep-2: cells labelled 347 by cell_id (offset 0.87 um); retention 0.86
+  sea-ad-mtg-H21.33.032-1196150174-upper-1: cells labelled 385 by cell_id (offset 0.85 um); retention 0.95
+  sea-ad-mtg-H21.33.032-1196150174-upper-2: cells labelled 342 by cell_id (offset 0.82 um); retention 0.93
+  sea-ad-mtg-H21.33.032-1196150174-deep-1: cells labelled 429 by cell_id (offset 1.00 um); retention 0.88
+  sea-ad-mtg-H21.33.032-1196150174-deep-2: cells labelled 292 by cell_id (offset 1.07 um); retention 0.85
+  sea-ad-mtg-H21.33.038-1218552100-upper-1: cells labelled 274 by cell_id (offset 0.83 um); retention 0.93
+  sea-ad-mtg-H21.33.038-1218552100-upper-2: cells labelled 283 by cell_id (offset 0.89 um); retention 0.85
+  sea-ad-mtg-H21.33.038-1218552100-deep-1: cells labelled 349 by cell_id (offset 0.98 um); retention 0.89
+  sea-ad-mtg-H21.33.038-1218552100-deep-2: cells labelled 288 by cell_id (offset 1.05 um); retention 0.79
+  sea-ad-mtg-H21.33.040-1296199298-upper-1: cells labelled 311 by cell_id (offset 0.79 um); retention 0.91
+  sea-ad-mtg-H21.33.040-1296199298-upper-2: cells labelled 314 by cell_id (offset 0.84 um); retention 0.90
+  sea-ad-mtg-H21.33.040-1296199298-deep-1: cells labelled 333 by cell_id (offset 0.82 um); retention 0.87
+  sea-ad-mtg-H21.33.040-1296199298-deep-2: cells labelled 312 by cell_id (offset 0.85 um); retention 0.86
+
+Matched cells per section:
+                                               matched_by  cells_labelled  retention_min
+donor      barcode                                                                      
+H20.33.001 1194111462                             cell_id            1863       0.875000
+H20.33.004 1185930850                             cell_id            1885       0.884058
+H20.33.012 1218552479                             cell_id            1130       0.839080
+H20.33.015 1296199281                             cell_id            1356       0.800000
+H20.33.025 1176833739                             cell_id            1933       0.831325
+H21.33.006 1175046718  position (mutual nearest, <= 5 um)            1106       0.809524
+H21.33.012 1174511265  position (mutual nearest, <= 5 um)             601       0.488550
+H21.33.013 1116997297                             cell_id            1739       0.778481
+H21.33.014 1217501462                             cell_id            1498       0.920000
+H21.33.015 1162693732                             cell_id            1856       0.888112
+H21.33.019 1238559483                             cell_id            1428       0.842105
+H21.33.022 1182389669                             cell_id            1614       0.816176
+H21.33.025 1218552020                             cell_id             607       0.714286
+H21.33.028 1195927756                             cell_id             989       0.779412
+H21.33.031 1296510477                             cell_id            1721       0.860140
+H21.33.032 1196150174                             cell_id            1448       0.849057
+H21.33.038 1218552100                             cell_id            1194       0.787879
+H21.33.040 1296199298                             cell_id            1270       0.857143
+FLAG: label match below 70% of cells >= 20 molecules in a tile: H21.33.012 -> also run without them (pass without-low-match)
+  DROPPED all-tiles/bins/upper: H21.33.012: no upper tiles in this pass
+  DROPPED all-tiles/cells/upper: H21.33.012: no upper tiles in this pass
+  DROPPED sensitivity-d0.08/bins/upper: H20.33.015: no upper tiles in this pass
+  DROPPED sensitivity-d0.08/bins/upper: H21.33.012: no upper tiles in this pass
+  DROPPED sensitivity-d0.08/cells/upper: H20.33.015: no upper tiles in this pass
+  DROPPED sensitivity-d0.08/cells/upper: H21.33.012: no upper tiles in this pass
+  DROPPED label-free-vessels/bins/upper: H21.33.012: no upper tiles in this pass
+  DROPPED label-free-vessels/cells/upper: H21.33.012: no upper tiles in this pass
+  DROPPED drop-worst-quality/bins/upper: H21.33.012: no upper tiles in this pass
+  DROPPED drop-worst-quality/bins/upper: H21.33.013: dropped: worst data quality
+  DROPPED drop-worst-quality/bins/upper: H21.33.025: dropped: worst data quality
+  DROPPED drop-worst-quality/bins/upper: H21.33.028: dropped: worst data quality
+  DROPPED drop-worst-quality/bins/deep: H21.33.013: dropped: worst data quality
+  DROPPED drop-worst-quality/bins/deep: H21.33.025: dropped: worst data quality
+  DROPPED drop-worst-quality/bins/deep: H21.33.028: dropped: worst data quality
+  DROPPED drop-worst-quality/cells/upper: H21.33.012: no upper tiles in this pass
+  DROPPED drop-worst-quality/cells/upper: H21.33.013: dropped: worst data quality
+  DROPPED drop-worst-quality/cells/upper: H21.33.025: dropped: worst data quality
+  DROPPED drop-worst-quality/cells/upper: H21.33.028: dropped: worst data quality
+  DROPPED drop-worst-quality/cells/deep: H21.33.013: dropped: worst data quality
+  DROPPED drop-worst-quality/cells/deep: H21.33.025: dropped: worst data quality
+  DROPPED drop-worst-quality/cells/deep: H21.33.028: dropped: worst data quality
+  DROPPED without-low-match/bins/upper: H21.33.012: dropped: low label match
+  DROPPED without-low-match/bins/deep: H21.33.012: dropped: low label match
+  DROPPED without-low-match/cells/upper: H21.33.012: dropped: low label match
+  DROPPED without-low-match/cells/deep: H21.33.012: dropped: low label match
+
+PRIMARY (pre-registered, analysis\vessel-niche\README.md):
+ n_CAA  n_control     stat  null_median      p  p_FL_ADNC  p_FL_APOE4  p_FL_retention  p_FL_log_molecules_per_tile  p_strat_ADNC  p_strat_APOE4  p_label_free  lead
+    10          8 0.006416     0.008227 0.7378     0.7692      0.4865          0.7855                       0.7403        0.7159         0.7686        0.7262 False
+
+Leads (family-wise p < 0.05, all Freedman-Lane and stratified passes and the label-free vessel map p < 0.05):
+  none
+
+Linearity diagnostic (label-blind; main pass, bins): median pairwise cosine distance between donors' unit vectors. Small values mean the unit-vector normalisation is close to linear over the cohort.
+  upper: niche 0.0394, far 0.0484
+  deep: niche 0.0407, far 0.0404
+
+Written to <project root>\analysis\vessel-niche\results. Missing tiles listed above and in tiles-status.csv.

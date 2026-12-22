@@ -1,0 +1,74 @@
+{
+ "method": "tiles2.py: 500 um tiles (250 um grid), >=95% of 50 um sub-bins occupied, MOG <= 4%, density >= 50% of section median; 2 tiles closest to a cohort-wide UPPER-layer profile and 2 closest to a DEEP-layer profile (CUX2/RORB/FEZF2), profile distance <= 0.15, >= 1 mm apart; cut with a 100 um halo, analyse the inner 500 um.",
+ "cohort_targets_CUX2_RORB_FEZF2": {
+  "upper": [
+   0.7989,
+   0.1424,
+   0.0549
+  ],
+  "deep": [
+   0.1047,
+   0.3185,
+   0.5571
+  ]
+ },
+ "candidates": 283,
+ "tiles": [
+  {
+   "x_um": 1450.0,
+   "y_um": 9000.0,
+   "molecules": 63925,
+   "occupancy": 1.0,
+   "CUX2_share": 0.02769,
+   "RORB_share": 0.00468,
+   "FEZF2_share": 0.00191,
+   "MOG_share": 0.00569,
+   "CD74_share": 0.07379,
+   "tile": "upper-1",
+   "depth_target": "upper",
+   "profile_distance": 0.0106
+  },
+  {
+   "x_um": 2950.0,
+   "y_um": 8750.0,
+   "molecules": 74719,
+   "occupancy": 1.0,
+   "CUX2_share": 0.02667,
+   "RORB_share": 0.00498,
+   "FEZF2_share": 0.00153,
+   "MOG_share": 0.00499,
+   "CD74_share": 0.05177,
+   "tile": "upper-2",
+   "depth_target": "upper",
+   "profile_distance": 0.0126
+  },
+  {
+   "x_um": 4200.0,
+   "y_um": 5500.0,
+   "molecules": 146871,
+   "occupancy": 1.0,
+   "CUX2_share": 0.00113,
+   "RORB_share": 0.00411,
+   "FEZF2_share": 0.00629,
+   "MOG_share": 0.02028,
+   "CD74_share": 0.02714,
+   "tile": "deep-1",
+   "depth_target": "deep",
+   "profile_distance": 0.0403
+  },
+  {
+   "x_um": 2450.0,
+   "y_um": 6250.0,
+   "molecules": 170529,
+   "occupancy": 1.0,
+   "CUX2_share": 0.00119,
+   "RORB_share": 0.00541,
+   "FEZF2_share": 0.00911,
+   "MOG_share": 0.01884,
+   "CD74_share": 0.03275,
+   "tile": "deep-2",
+   "depth_target": "deep",
+   "profile_distance": 0.045
+  }
+ ]
+}

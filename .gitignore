@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Raw SEA-AD downloads (see data/README.md); keep only the study's tile picks
+data/sea-ad-reference/
+data/papers/
+data/sea-ad-mtg-*/*
+!data/sea-ad-mtg-*/tiles/
+data/sea-ad-mtg-*/tiles/*
+!data/sea-ad-mtg-*/tiles/tiles.json
+*.h5ad
+*.xlsx
+
+# Big outputs: Laminar fields, tile logs, test runs, caches
+results/tiles/*/
+results/tiles/*.log
+results/tiles/*.log.err
+results/tiles/run.lock
+results/1mm-tests/
+results/offsets-check/*/
+results/offsets-check/*.csv
+results/stopped-whole-section-run/
+results/*.pid
+analysis/celltypes/cellpose_counts/
+analysis/vessel-niche/review-11/tile_sums.npz
+analysis/vessel-niche/review-11/repro_out.npz
+
+# Error streams and local files
+*.err
+*.pid

@@ -1,0 +1,62 @@
+TEST: <project root>\results\offsets-check\offsets-8\field.npz
+crop x 3270-3670, y 5418-5818 um; edge 50 um -> box area 0.0900 mm2
+donor H20.33.001 (Not identified CAA, ADNC Low, Braak IV)
+cells matched to labels: 154 by cell_id, median offset 1.16 um
+retention (labelled / cells >= 20 molecules in box): 78/88 = 0.886
+vessel points in box: 5 labelled cells, 10 label-free marker bins; marker molecules 108 (1200/mm2)
+label-free points within 16 um of a labelled vessel cell: 64% (22 points in crop)
+
+ unit vessel_map band_um  units  molecules  cosdist_vs_far
+ bins     labels    0-16     15       1012          0.2392
+ bins     labels   16-32     55       3926          0.0232
+ bins     labels   32-64    164      10181          0.0148
+ bins     labels  64-128     90       5450          0.0000
+ bins     labels    >128      0          0             NaN
+ bins    markers    0-16     23       1299          0.4317
+ bins    markers   16-32     48       2662          0.0314
+ bins    markers   32-64    102       7384          0.0308
+ bins    markers  64-128    141       8800          0.0002
+ bins    markers    >128     10        424          0.0843
+cells     labels    0-16      1        488          0.0531
+cells     labels   16-32     13       2697          0.0157
+cells     labels   32-64     34       5801          0.0147
+cells     labels  64-128     25       4838          0.0000
+cells     labels    >128      0          0             NaN
+cells    markers    0-16      2        472          0.5341
+cells    markers   16-32      9       2089          0.0271
+cells    markers   32-64     25       4725          0.0305
+cells    markers  64-128     35       6348          0.0000
+cells    markers    >128      2        190          0.0644
+
+donor table row, bins, vessel map = markers (full-run code path; floor = pseudo-vessel re-centring):
+retention                                    0.8864
+vessel_marker_molecules_per_mm2           1200.0000
+marker_molecules_per_labelled_vessel_cell   21.6000
+labelled_vessel_cells_per_mm2               55.5556
+marker_vessel_points_per_mm2               111.1111
+cosdist_vessel_far                           0.4317
+cosdist_vessel_far_floor                     0.0769
+vessel excess                                0.3548
+cosdist_niche_far                            0.0234
+cosdist_niche_far_floor                      0.0301
+niche excess                                -0.0068
+
+donor table row, bins, vessel map = labels (full-run code path; floor = pseudo-vessel re-centring):
+retention                                    0.8864
+vessel_marker_molecules_per_mm2           1200.0000
+marker_molecules_per_labelled_vessel_cell   21.6000
+labelled_vessel_cells_per_mm2               55.5556
+marker_vessel_points_per_mm2               111.1111
+cosdist_vessel_far                           0.2392
+cosdist_vessel_far_floor                     0.0985
+vessel excess                                0.1407
+cosdist_niche_far                            0.0138
+cosdist_niche_far_floor                      0.0209
+niche excess                                -0.0070
+
+group stats (full-run code path): skipped (need >= 2 donors per group); upper left out: < 2 donors per group; skipped (need >= 2 donors per group)
+
+SELF-TEST of the statistics on SYNTHETIC donors (random 1024-d vectors; not data). 999 permutations.
+  no effect: PRIMARY p = 0.615 (Freedman-Lane on the covariate: p = 0.718); secondary min raw p 0.009, min family-wise p 0.078 (FWER >= raw in all: True); upper probe AUC 0.58
+  planted group effect: PRIMARY p = 0.001 (Freedman-Lane on the covariate: p = 0.036); secondary min raw p 0.001, min family-wise p 0.004 (FWER >= raw in all: True); upper probe AUC 1.00
+  covariate-only effect: PRIMARY p = 0.001 (Freedman-Lane on the covariate: p = 0.996); secondary min raw p 0.001, min family-wise p 0.003 (FWER >= raw in all: True); upper probe AUC 0.97

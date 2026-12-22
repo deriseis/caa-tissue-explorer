@@ -1,0 +1,33 @@
+/* Figure B: a small brain artery, healthy and with CAA. Cross-section (img/artery-pair-b2.svg) beside a
+   cut-open segment (img/artery-pair-b3.svg), one numbered key shared by both, one caption.
+   Side by side once the figure itself is >= 700 px wide (container query), stacked at full slot width below. Built from prototypes/figures/B-pair.html. */
+.fig-b { grid-column: 1 / -1; margin: var(--s6) 0 0; max-width: 1080px; container: fb / inline-size; }
+.fig-b .fb-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s5); align-items: start; }
+.fig-b .fb-row img { display: block; width: 100%; height: auto; }
+.fig-b .fb-x { max-width: 460px; }
+.fig-b .fb-s { max-width: 580px; }
+@container fb (min-width: 700px) {
+  .fig-b .fb-row { grid-template-columns: minmax(0, 380fr) minmax(0, 480fr); gap: 24px; }
+  .fig-b .fb-x, .fig-b .fb-s { max-width: none; }
+}
+
+/* key: numbers match the badges in both drawings */
+.fig-b .fb-key { margin-top: var(--s4); display: grid; gap: var(--s3) var(--s6); font: 400 var(--fs-m)/1.4 var(--sans); color: var(--text); }
+@container fb (min-width: 560px) { .fig-b .fb-key { grid-template-columns: 1fr 1fr; } }
+.fig-b .fb-kh { margin: 0; max-width: none; font: 500 var(--fs-xs)/1.4 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.fig-b .fb-kh.fb-c { color: var(--caa); }
+.fig-b .fb-key ol { list-style: none; margin: var(--s1) 0 0; padding: 0; display: grid; gap: 6px; }
+.fig-b .fb-key li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; margin: 0; }
+.fig-b .fb-n { flex: none; width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--line-3); display: inline-grid; place-items: center; font: 500 11px/1 var(--mono); color: var(--head); transform: translateY(-1px); }
+.fig-b .fb-key b { font-weight: 400; color: var(--head); }
+.fig-b .fb-key i { font: 400 var(--fs-s) var(--mono); font-style: normal; color: var(--dim); }
+.fig-b .fb-key .fb-amy b { color: var(--caa); }
+.fig-b .fb-key .fb-amy .fb-n { border-color: rgba(255, 184, 102, 0.7); color: var(--caa); }
+
+/* caption + the one "schematic" tag */
+.fig-b .fb-cap { margin-top: var(--s4); display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s2) var(--s3); max-width: 96ch; font: 400 var(--fs-m)/1.55 var(--sans); color: var(--muted); }
+.fig-b .fb-tag { flex: none; display: inline-block; font: 400 var(--fs-xs)/1 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--dim); border: 1px solid var(--line-2); border-radius: 99px; padding: 5px 9px; }
+.fig-b .fb-ct { flex: 1 1 32ch; text-wrap: pretty; }
+/* caption says left/right when side by side, top/below when stacked */
+.fig-b .fb-sd { display: none; }
+@container fb (min-width: 700px) { .fig-b .fb-sd { display: inline; } .fig-b .fb-st { display: none; } }

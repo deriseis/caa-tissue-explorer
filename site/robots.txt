@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://deriseis.github.io/caa-tissue-explorer/sitemap.xml

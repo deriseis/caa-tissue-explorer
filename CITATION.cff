@@ -1,0 +1,48 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below, and also cite Laminar (Heidari et al. 2026) and SEA-AD (Gabitto et al. 2024)."
+title: "CAA Tissue Explorer: Laminar neighbourhoods around blood vessels in cerebral amyloid angiopathy"
+version: "1.0.0"
+date-released: 2026-12-22
+authors:
+  - family-names: DeRiseis
+    given-names: Christopher
+    affiliation: "Independent researcher"
+license: Apache-2.0
+repository-code: "https://github.com/deriseis/caa-tissue-explorer"
+url: "https://deriseis.github.io/caa-tissue-explorer/"
+keywords:
+  - cerebral amyloid angiopathy
+  - spatial transcriptomics
+  - MERFISH
+  - SEA-AD
+  - Laminar
+  - perivascular niche
+references:
+  - type: article
+    title: "Laminar: Querying Biology at Any Scale with Tissue Embedding Fields"
+    authors:
+      - family-names: Heidari
+        given-names: Elyas
+      - family-names: Tinati
+      - family-names: Jin
+      - family-names: Balazadeh-Meresht
+      - family-names: Calafato
+      - family-names: Stegle
+      - family-names: Gerstung
+    year: 2026
+    identifiers:
+      - type: doi
+        value: "10.48550/arXiv.2612.12003"
+    url: "https://arxiv.org/abs/2612.12003"
+  - type: article
+    title: "Integrated multimodal cell atlas of Alzheimer's disease"
+    authors:
+      - family-names: Gabitto
+        given-names: "M. I."
+      - name: "et al."
+    journal: "Nature Neuroscience"
+    volume: 27
+    start: 2366
+    end: 2383
+    year: 2024
+    doi: "10.1038/s41593-024-01774-5"

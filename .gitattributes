@@ -1,0 +1,2 @@
+# Store every file byte for byte (no line-ending conversion), so docs/analysis-plan.sha256 stays checkable.
+* -text

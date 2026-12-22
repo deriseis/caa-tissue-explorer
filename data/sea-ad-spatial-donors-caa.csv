@@ -1,0 +1,39 @@
+region,donor,Overall CAA Score,Overall AD neuropathological Change,Thal,Braak,CERAD score,Cognitive Status,Age at Death,Sex,APOE Genotype,Arteriolosclerosis,Atherosclerosis
+middle-temporal-gyrus,H20.33.001,Not identified,Low,Thal 2,Braak IV,Sparse,No dementia,82,Male,3/3,Mild,Mild
+middle-temporal-gyrus,H20.33.002,Not identified,Not AD,Thal 0,Braak IV,Absent,No dementia,97,Female,2/3,Moderate,Moderate
+middle-temporal-gyrus,H20.33.004,Moderate,High,Thal 5,Braak V,Frequent,Dementia,86,Male,3/4,Severe,Mild
+middle-temporal-gyrus,H20.33.012,Not identified,Low,Thal 1,Braak III,Absent,No dementia,91,Female,3/3,Mild,Mild
+middle-temporal-gyrus,H20.33.015,Not identified,Intermediate,Thal 3,Braak V,Moderate,Dementia,88,Male,3/3,Severe,Moderate
+middle-temporal-gyrus,H20.33.025,Not identified,High,Thal 4,Braak V,Moderate,No dementia,94,Male,3/3,Moderate,None
+middle-temporal-gyrus,H20.33.035,Not identified,Not AD,Thal 0,Braak IV,Absent,No dementia,99,Female,3/3,Severe,Moderate
+middle-temporal-gyrus,H20.33.040,Not identified,Intermediate,Thal 4,Braak IV,Frequent,Dementia,98,Male,3/3,Mild,Moderate
+middle-temporal-gyrus,H20.33.044,Not identified,Not AD,Thal 0,Braak V,Absent,No dementia,81,Male,2/3,Moderate,Mild
+middle-temporal-gyrus,H21.33.001,Not identified,Low,Thal 2,Braak III,Absent,Dementia,80,Male,2/3,Moderate,Moderate
+middle-temporal-gyrus,H21.33.005,Not identified,Intermediate,Thal 3,Braak V,Moderate,Dementia,95,Male,3/3,Moderate,Moderate
+middle-temporal-gyrus,H21.33.006,Mild,Intermediate,Thal 4,Braak IV,Sparse,No dementia,97,Male,3/4,Mild,None
+middle-temporal-gyrus,H21.33.011,Not identified,Not AD,Thal 0,Braak IV,Absent,No dementia,83,Female,3/3,Mild,None
+middle-temporal-gyrus,H21.33.012,Mild,Intermediate,Thal 3,Braak IV,Sparse,Dementia,93,Female,2/4,Mild,Mild
+middle-temporal-gyrus,H21.33.013,Not identified,High,Thal 4,Braak V,Moderate,Dementia,94,Female,3/4,Severe,Severe
+middle-temporal-gyrus,H21.33.014,Not identified,Intermediate,Thal 4,Braak IV,Sparse,No dementia,92,Male,2/3,Moderate,Moderate
+middle-temporal-gyrus,H21.33.015,Mild,Low,Thal 2,Braak IV,Sparse,No dementia,98,Male,3/3,Mild,Mild
+middle-temporal-gyrus,H21.33.016,Not identified,Low,Thal 1,Braak IV,Absent,Dementia,94,Female,3/3,Severe,Mild
+middle-temporal-gyrus,H21.33.019,Not identified,Low,Thal 1,Braak 0,Sparse,No dementia,75,Male,2/3,Mild,Moderate
+middle-temporal-gyrus,H21.33.021,Not identified,Intermediate,Thal 4,Braak III,Moderate,Dementia,99,Male,3/3,Mild,Moderate
+middle-temporal-gyrus,H21.33.022,Mild,Intermediate,Thal 2,Braak VI,Moderate,No dementia,82,Female,3/3,Severe,None
+middle-temporal-gyrus,H21.33.023,Not identified,Not AD,Thal 0,Braak IV,Absent,No dementia,102,Male,3/3,Severe,Moderate
+middle-temporal-gyrus,H21.33.025,Moderate,Intermediate,Thal 3,Braak IV,Moderate,No dementia,88,Female,3/3,Mild,Mild
+middle-temporal-gyrus,H21.33.028,Moderate,Low,Thal 1,Braak II,Absent,No dementia,72,Male,3/3,Mild,Moderate
+middle-temporal-gyrus,H21.33.031,Moderate,High,Thal 5,Braak V,Moderate,Dementia,84,Male,3/4,Mild,Moderate
+middle-temporal-gyrus,H21.33.032,Moderate,Low,Thal 2,Braak IV,Sparse,No dementia,98,Female,3/3,Mild,Mild
+middle-temporal-gyrus,H21.33.038,Not identified,Low,Thal 1,Braak III,Absent,No dementia,84,Female,3/3,Mild,Mild
+middle-temporal-gyrus,H21.33.040,Moderate,High,Thal 4,Braak V,Frequent,No dementia,83,Male,3/4,Moderate,Mild
+caudate_nucleus,H19.33.004,Not identified,Not AD,Thal 0,Braak IV,Absent,No dementia,80,Female,3/3,Moderate,Mild
+caudate_nucleus,H20.33.001,Not identified,Low,Thal 2,Braak IV,Sparse,No dementia,82,Male,3/3,Mild,Mild
+caudate_nucleus,H20.33.012,Not identified,Low,Thal 1,Braak III,Absent,No dementia,91,Female,3/3,Mild,Mild
+caudate_nucleus,H20.33.017,Moderate,High,Thal 4,Braak VI,Frequent,Dementia,69,Male,3/3,Mild,Mild
+caudate_nucleus,H20.33.026,Moderate,High,Thal 4,Braak VI,Frequent,Dementia,75,Female,4/4,Moderate,Moderate
+caudate_nucleus,H20.33.031,Mild,High,Thal 4,Braak VI,Frequent,Dementia,87,Female,3/3,Mild,Moderate
+caudate_nucleus,H21.33.002,Moderate,High,Thal 5,Braak VI,Frequent,Dementia,70,Female,3/4,Mild,None
+caudate_nucleus,H21.33.004,Not identified,Not AD,Thal 0,Braak II,Absent,No dementia,93,Male,2/3,Moderate,Moderate
+caudate_nucleus,H21.33.027,Moderate,High,Thal 5,Braak V,Moderate,Dementia,92,Male,3/4,Mild,Moderate
+caudate_nucleus,H21.33.038,Not identified,Low,Thal 1,Braak III,Absent,No dementia,84,Female,3/3,Mild,Mild

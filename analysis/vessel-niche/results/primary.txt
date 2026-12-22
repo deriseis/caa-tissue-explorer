@@ -1,0 +1,10 @@
+PRIMARY (pre-registered, analysis\vessel-niche\README.md):
+ n_CAA  n_control     stat  null_median      p  p_FL_ADNC  p_FL_APOE4  p_FL_retention  p_FL_log_molecules_per_tile  p_strat_ADNC  p_strat_APOE4  p_label_free  lead
+    10          8 0.006416     0.008227 0.7378     0.7692      0.4865          0.7855                       0.7403        0.7159         0.7686        0.7262 False
+
+Leads (family-wise p < 0.05, all Freedman-Lane and stratified passes and the label-free vessel map p < 0.05):
+  none
+
+Linearity diagnostic (label-blind; main pass, bins): median pairwise cosine distance between donors' unit vectors. Small values mean the unit-vector normalisation is close to linear over the cohort.
+  upper: niche 0.0394, far 0.0484
+  deep: niche 0.0407, far 0.0404

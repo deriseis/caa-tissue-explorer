@@ -1,0 +1,47 @@
+{
+ "method": "tiles2.py: 500 um tiles (250 um grid), >=95% of 50 um sub-bins occupied, MOG <= 4%, density >= 50% of section median; 2 tiles closest to a cohort-wide UPPER-layer profile and 2 closest to a DEEP-layer profile (CUX2/RORB/FEZF2), profile distance <= 0.15, >= 1 mm apart; cut with a 100 um halo, analyse the inner 500 um.",
+ "cohort_targets_CUX2_RORB_FEZF2": {
+  "upper": [
+   0.7989,
+   0.1424,
+   0.0549
+  ],
+  "deep": [
+   0.1047,
+   0.3185,
+   0.5571
+  ]
+ },
+ "candidates": 77,
+ "tiles": [
+  {
+   "x_um": 3000.0,
+   "y_um": 2450.0,
+   "molecules": 127073,
+   "occupancy": 1.0,
+   "CUX2_share": 0.00181,
+   "RORB_share": 0.00475,
+   "FEZF2_share": 0.00807,
+   "MOG_share": 0.02595,
+   "CD74_share": 0.0176,
+   "tile": "deep-1",
+   "depth_target": "deep",
+   "profile_distance": 0.0207
+  },
+  {
+   "x_um": 3000.0,
+   "y_um": 1450.0,
+   "molecules": 111071,
+   "occupancy": 1.0,
+   "CUX2_share": 0.00164,
+   "RORB_share": 0.00566,
+   "FEZF2_share": 0.00952,
+   "MOG_share": 0.02272,
+   "CD74_share": 0.02092,
+   "tile": "deep-2",
+   "depth_target": "deep",
+   "profile_distance": 0.0213
+  }
+ ],
+ "WARNING": "only 2 tiles met the rules"
+}

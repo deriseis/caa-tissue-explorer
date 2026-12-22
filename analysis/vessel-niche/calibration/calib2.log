@@ -1,0 +1,6 @@
+CALIBRATION [pure null], 300 cohorts x 1999 permutations, one donor missing at one depth:
+  primary p<0.05: 0.023; any secondary family-wise p<0.05: 0.047; any secondary raw p<0.05: 0.380
+  Freedman-Lane, primary p<0.05: ADNC 0.047, APOE4 0.037, retention 0.053, log_molecules_per_tile 0.050; FL-ADNC across all 42 main tests: 0.054
+CALIBRATION [covariate-confounded null (ADNC tracks CAA and drives the features)], 300 cohorts x 1999 permutations, one donor missing at one depth:
+  primary p<0.05: 0.640; any secondary family-wise p<0.05: 0.647; any secondary raw p<0.05: 0.927
+  Freedman-Lane, primary p<0.05: ADNC 0.170, APOE4 0.657, retention 0.663, log_molecules_per_tile 0.683; FL-ADNC across all 42 main tests: 0.123

@@ -1,0 +1,4 @@
+band,from_um,to_um,molecules,share
+vessel band,0,16,1241,0.0851
+ring,16,64,10135,0.6948
+far tissue,64,,3210,0.2201

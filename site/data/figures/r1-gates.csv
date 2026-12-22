@@ -1,0 +1,10 @@
+version,p
+main test,0.7378
+adjusted for ADNC (Freedman-Lane),0.7692
+adjusted for APOE4 (Freedman-Lane),0.4865
+adjusted for retention (Freedman-Lane),0.7855
+adjusted for log molecules per tile (Freedman-Lane),0.7403
+stratified by ADNC,0.7159
+stratified by APOE4,0.7686
+label-free vessel map,0.7262
+"41 secondary tests, family-wise",0.6597

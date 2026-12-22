@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare two donors · CAA Tissue Explorer</title>
+<meta name="description" content="Two squares of donated human cortex side by side, one brain without CAA and one with it, every RNA molecule drawn as a dot coloured by its cell type.">
+<meta name="author" content="Christopher DeRiseis">
+<meta name="theme-color" content="#141416">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:url" content="https://deriseis.github.io/caa-tissue-explorer/compare.html">
+<link rel="canonical" href="https://deriseis.github.io/caa-tissue-explorer/compare.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CAA Tissue Explorer">
+<meta property="og:title" content="Compare two donors · CAA Tissue Explorer">
+<meta property="og:description" content="Two squares of donated human cortex side by side, one brain without CAA and one with it, every RNA molecule drawn as a dot coloured by its cell type.">
+<meta property="og:image" content="https://deriseis.github.io/caa-tissue-explorer/data/og-compare.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Two squares of human brain tissue side by side, one donor without CAA and one with it, every RNA molecule drawn as a coloured dot.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Compare two donors · CAA Tissue Explorer">
+<meta name="twitter:description" content="Two squares of donated human cortex side by side, one brain without CAA and one with it, every RNA molecule drawn as a dot coloured by its cell type.">
+<meta name="twitter:image" content="https://deriseis.github.io/caa-tissue-explorer/data/og-compare.png">
+<link rel="stylesheet" href="css/v3.css">
+<link rel="stylesheet" href="css/compare-v3.css">
+</head>
+<body class="cmp">
+<a class="skip" href="#compare">Skip to the comparison</a>
+<header class="nav">
+  <div class="nav-in">
+    <a class="mark" href="index.html" aria-label="CAA Tissue Explorer, home"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="m-ring" cx="12" cy="12" r="10.5"/><path class="m-vessel" d="M4 15c3-1 4-5 8-5s5 3 8 2"/><circle class="m-dot" cx="9" cy="7.6" r="1.3"/><circle class="m-dot" cx="15.5" cy="16.2" r="1.3"/></svg><span class="mark-t">CAA Tissue Explorer</span></a>
+    <nav class="nav-links" id="nav-links" aria-label="Sections">
+      <a href="index.html#explore">Explore</a>
+      <a href="index.html#caa">What is CAA</a>
+      <a href="index.html#how">How it works</a>
+      <a href="index.html#results">Results</a>
+      <a href="index.html#limits">Limits</a>
+      <a href="index.html#about">Data</a>
+      <a class="quiet" href="compare.html" aria-current="page">Compare two donors</a>
+    </nav>
+    <a class="ver" href="index.html#changelog">Version 1</a>
+    <button type="button" class="nav-menu" id="nav-menu" aria-expanded="false" aria-controls="nav-links">Menu</button>
+  </div>
+  <div class="nav-progress" aria-hidden="true"><span id="nav-bar"></span></div>
+</header>
+
+<main id="top">
+  <section class="wide cmp-hero" aria-labelledby="hero-h">
+    <div class="cmp-hm">
+      <p class="kicker">Compare two donors<span class="kk-opt"> · human middle temporal gyrus</span></p>
+      <h1 class="headline" id="hero-h">A brain without CAA and a brain with it, side by side.</h1>
+    </div>
+    <p class="subline cmp-sub">Each square is a real half-millimetre of donated human brain from the Allen Institute's SEA-AD atlas. Every dot is <b>one RNA molecule</b>, coloured by the type of cell it sits in, and the blood-vessel cells are drawn bright. The two squares move together.</p>
+    <p class="subline cmp-sub-s">Real squares of donated human brain. Every dot is one RNA molecule, coloured by its cell type; blood-vessel cells are bright.</p>
+    <dl class="meta">
+      <div><dt>Left</dt><dd><span class="dot-k ctrl" aria-hidden="true"></span>No CAA · donor H20.33.001</dd></div>
+      <div><dt>Right</dt><dd><span class="dot-k caa" aria-hidden="true"></span>Moderate CAA · donor H21.33.028</dd></div>
+      <div class="cm-opt"><dt>Each square</dt><dd>0.5 × 0.5 mm, matched for depth</dd></div>
+      <div class="cm-opt"><dt>Data</dt><dd>Allen Institute, SEA-AD</dd></div>
+    </dl>
+  </section>
+
+  <aside class="wide cmp-note" aria-label="Read this first">
+    <div class="cn-l">
+      <p class="cn-k">Read this first</p>
+      <p>These two squares are an illustration, not a finding. They are one square from each of two people, matched for cortical depth by the same layer-gene profile the main analysis uses. Any difference you see could come from the person, from tissue quality, or from how many cells kept their labels, not from CAA.</p>
+    </div>
+    <p class="result-line cn-r"><span class="rl-k">Result</span> <span>Across 18 donors we detected no clear difference in the tissue around blood vessels.</span> <a href="index.html#results">What that means <span aria-hidden="true">→</span></a></p>
+  </aside>
+
+  <section id="compare" tabindex="-1" class="cmp-ex" aria-label="Two linked tissue squares">
+    <div class="cmp-bar">
+      <div class="wide cmp-bar-in">
+        <div class="cb-group cb-depth">
+          <span class="cb-k" aria-hidden="true">Depth</span>
+          <div class="seg seg-depth" role="group" aria-label="Cortical depth">
+            <button type="button" data-depth="upper" aria-pressed="true">Upper cortex</button>
+            <button type="button" data-depth="deep" aria-pressed="false">Deep cortex</button>
+          </div>
+        </div>
+        <div class="cb-group cb-emph">
+          <span class="cb-k" aria-hidden="true">Emphasis</span>
+          <div class="seg" role="group" aria-label="Emphasis">
+            <button type="button" data-emph="vessels" aria-pressed="true">Highlight vessels</button>
+            <button type="button" data-emph="even" aria-pressed="false">All cells equal</button>
+          </div>
+        </div>
+        <div class="cb-group cb-gene">
+          <label class="sr" for="gene">Highlight one gene</label>
+          <div class="gene-box">
+            <svg class="gene-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+            <input id="gene" list="gene-list" placeholder="Highlight a gene, e.g. EBF1" autocomplete="off" spellcheck="false" autocapitalize="characters">
+            <button type="button" class="gene-clear" id="gene-clear" aria-label="Clear gene" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
+            <datalist id="gene-list"></datalist>
+          </div>
+        </div>
+        <button type="button" class="ghost cb-reset" id="btn-reset" aria-label="Reset view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span class="rs-t">Reset view</span></button>
+      </div>
+    </div>
+
+    <div class="wide cmp-panels" id="panels">
+      <figure class="panel" data-key="control">
+        <figcaption class="panel-head">
+          <div class="panel-title"><span class="badge ctrl">No CAA</span><h2>CAA not identified</h2></div>
+          <p class="panel-sub">Donor H20.33.001 · <span data-tilelabel>upper cortex square</span></p>
+          <dl class="donor-facts" data-facts><div><dt>CAA score</dt><dd>Not identified</dd></div><div><dt>Age</dt><dd>82</dd></div><div><dt>Sex</dt><dd>Male</dd></div><div><dt>Alzheimer's change</dt><dd>Low</dd></div><div><dt>Braak</dt><dd>IV</dd></div><div><dt>Thal</dt><dd>2</dd></div><div><dt>Cognition</dt><dd>No dementia</dd></div></dl>
+        </figcaption>
+        <div class="stage" data-stage tabindex="0" aria-describedby="howto">
+          <canvas role="img" aria-label="Tissue square from the donor without CAA, every RNA molecule drawn as a dot"></canvas>
+          <svg class="overlay" aria-hidden="true"><rect class="bounds"/><circle class="ghost-cursor" r="9"/><circle class="ghost-dot" r="1.6"/></svg>
+          <span class="st-tag ctrl" aria-hidden="true">No CAA</span>
+          <div class="scalebar" aria-hidden="true"><span class="bar"></span><span class="lbl"></span></div>
+          <div class="stage-hint" aria-hidden="true"></div>
+          <div class="loading" role="status"><span class="spin" aria-hidden="true"></span><span>Loading molecules…</span></div>
+        </div>
+        <div class="panel-foot">
+          <div class="p-stats" data-stats></div>
+          <div class="p-readout" data-readout><span class="dim"><span class="ht-fine">Hover</span><span class="ht-coarse">Tap</span> the tissue to read a molecule.</span></div>
+        </div>
+      </figure>
+
+      <figure class="panel" data-key="caa">
+        <figcaption class="panel-head">
+          <div class="panel-title"><span class="badge caa">CAA</span><h2>Moderate CAA</h2></div>
+          <p class="panel-sub">Donor H21.33.028 · <span data-tilelabel>upper cortex square</span></p>
+          <dl class="donor-facts" data-facts><div><dt>CAA score</dt><dd>Moderate</dd></div><div><dt>Age</dt><dd>72</dd></div><div><dt>Sex</dt><dd>Male</dd></div><div><dt>Alzheimer's change</dt><dd>Low</dd></div><div><dt>Braak</dt><dd>II</dd></div><div><dt>Thal</dt><dd>1</dd></div><div><dt>Cognition</dt><dd>No dementia</dd></div></dl>
+        </figcaption>
+        <div class="stage" data-stage tabindex="0" aria-describedby="howto">
+          <canvas role="img" aria-label="Tissue square from the donor with moderate CAA, every RNA molecule drawn as a dot"></canvas>
+          <svg class="overlay" aria-hidden="true"><rect class="bounds"/><circle class="ghost-cursor" r="9"/><circle class="ghost-dot" r="1.6"/></svg>
+          <span class="st-tag caa" aria-hidden="true">Moderate CAA</span>
+          <div class="scalebar" aria-hidden="true"><span class="bar"></span><span class="lbl"></span></div>
+          <div class="stage-hint" aria-hidden="true"></div>
+          <div class="loading" role="status"><span class="spin" aria-hidden="true"></span><span>Loading molecules…</span></div>
+        </div>
+        <div class="panel-foot">
+          <div class="p-stats" data-stats></div>
+          <div class="p-readout" data-readout><span class="dim"><span class="ht-fine">Hover</span><span class="ht-coarse">Tap</span> the tissue to read a molecule.</span></div>
+        </div>
+      </figure>
+    </div>
+
+    <div class="wide cmp-under">
+      <p class="howto" id="howto"><span class="ht-fine">Drag to move; both squares move together, and a ring marks the same spot in the other square. To zoom with the wheel, click a square first (<kbd>Esc</kbd> releases it) or hold <kbd>Ctrl</kbd>; double-click zooms in.</span><span class="ht-coarse">Tap the tissue to read a molecule. Tap a square once, then drag to move and pinch to zoom; both squares move together.</span><span class="ht-fine"> Keys: <span class="kk">arrow keys</span> move a focused square, <span class="kk"><kbd>+</kbd> <kbd>−</kbd> zoom</span>, <span class="kk"><kbd>0</kbd> resets</span>.</span></p>
+
+      <div class="cmp-key">
+        <div class="ck-block ck-cells">
+          <div class="ck-h"><h2 class="ck-t">Cell types</h2><span class="ck-n">cells per square: no CAA · CAA</span>
+            <span class="ck-quick"><button type="button" class="ghost" id="btn-vessels-only">Vessels only</button><button type="button" class="ghost" id="btn-show-all">Show all</button></span>
+          </div>
+          <div class="ck-row"><span class="ck-k">Blood-vessel cells</span><div class="chips" id="chips-vessel"></div></div>
+          <div class="ck-row"><span class="ck-k">Other cells</span><div class="chips" id="chips-other"></div></div>
+          <p class="ck-foot">Tap or click a cell type to hide it.</p>
+        </div>
+        <div class="ck-block ck-genes">
+          <div class="ck-h"><h2 class="ck-t">Vessel-rich genes</h2></div>
+          <p class="ck-txt" id="gene-hint">The genes with the largest share of their molecules inside vessel cells, across all four squares (both donors, both depths). Pick one to light up its molecules.</p>
+          <div class="chips small" id="gene-picks"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wide cmp-more" aria-label="The square explorer">
+    <div class="cm-txt">
+      <p class="sec-k">Neighbourhood maps</p>
+      <p class="cm-h">The square explorer shows 69 squares from 18 donors, each next to what the AI model Laminar sees in it.</p>
+    </div>
+    <div class="btns"><a class="pill" href="index.html#explore">Open the explorer <span class="arr" aria-hidden="true">→</span></a><a class="pill quiet-pill" href="index.html#results">Read the result</a></div>
+  </section>
+
+  <section id="about" class="wide cmp-about" aria-labelledby="about-h">
+    <p class="sec-k">About the data</p>
+    <h2 id="about-h">Where these two squares come from</h2>
+    <div class="about-grid">
+      <div>
+        <h3>The tissue</h3>
+        <p>The Seattle Alzheimer's Disease Brain Cell Atlas (SEA-AD), made by the Allen Institute for Brain Science and partners, imaged thin sections of the middle temporal gyrus from donated brains with MERFISH, a microscope method that finds individual RNA molecules from a panel of <span data-ngenes>140</span> genes. The atlas also labels the cells that pass its quality control with a cell type, and records each donor's neuropathology, including an Overall CAA Score.</p>
+      </div>
+      <div>
+        <h3>What was done here</h3>
+        <p>For each donor, two 0.5 × 0.5 mm squares were cut from one section, one in the upper cortex and one in the deep cortex. They are depth-matched by the same layer-gene profile the main analysis uses: every 0.5 mm tile of the section is scored by the balance of three layer genes (CUX2 for the upper layers, RORB for layer 4, FEZF2 for the deep layers), tiles with gaps or white-matter signal (MOG) are skipped, and the tile closest to a cohort-wide upper-layer or deep-layer profile is shown. Each molecule was matched to its cell, and each cell to SEA-AD's own cell-type label. Vessel cells are SEA-AD's endothelial, pericyte, smooth muscle and VLMC types. Nothing in this view is modelled or smoothed.</p>
+      </div>
+      <div>
+        <h3>Things to keep in mind</h3>
+        <ul class="caveats" id="caveats">
+          <li id="caveat-labels"></li>
+          <li>Grey dots are molecules outside any cell, or in cells that SEA-AD removed in quality control and left unlabelled.</li>
+          <li>Two squares from two donors cannot show what CAA does; only a comparison across many donors can. That is <a href="index.html#results">the 18-donor result</a>.</li>
+          <li>Depth is matched by a gene profile, not by drawn layer borders, so the two squares sit at similar depths, not identical ones. Where SEA-AD drew layers, the no-CAA upper square is layer 2/3 (a few layer 1 cells), the no-CAA deep square layers 5–6 and the CAA deep square layer 6; SEA-AD drew no layers for the CAA upper square.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="m-ring" cx="12" cy="12" r="10.5"/><path class="m-vessel" d="M4 15c3-1 4-5 8-5s5 3 8 2"/><circle class="m-dot" cx="9" cy="7.6" r="1.3"/><circle class="m-dot" cx="15.5" cy="16.2" r="1.3"/></svg><span>CAA Tissue Explorer</span></div>
+    <div class="foot-txt">
+      <p>By Christopher DeRiseis, independent researcher. <a href="index.html#changelog">Version 1 · December 2026</a>.</p>
+      <p>Tissue data: Allen Institute for Brain Science, SEA-AD: Gabitto, M. I. et al. Integrated multimodal cell atlas of Alzheimer's disease. <i>Nature Neuroscience</i> 27, 2366–2383 (2024), <a href="https://doi.org/10.1038/s41593-024-01774-5" rel="noopener">doi:10.1038/s41593-024-01774-5</a>; SEA-AD dataset, Allen Institute for Brain Science, <a href="https://portal.brain-map.org/explore/seattle-alzheimers-disease" rel="noopener">portal.brain-map.org/explore/seattle-alzheimers-disease</a>; used under the Allen Institute <a href="https://alleninstitute.org/legal/terms-use/" rel="noopener">Terms of Use</a>.</p>
+      <p>Neighbourhood maps: Laminar, Heidari et al., <a href="https://arxiv.org/abs/2612.12003" rel="noopener">arXiv:2612.12003</a> (2026), DKFZ; model weights CC BY-NC 4.0. Our own maps and derived numbers: CC BY-NC 4.0, noncommercial research use. <a href="index.html#licences">Licences</a> · <a href="index.html#cite">How to cite</a></p>
+      <p>Research use only. This site is not medical advice and is not a basis for diagnosis or treatment.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="tip" id="tip" role="tooltip" hidden></div>
+<script>
+// nav: mobile menu and the scroll progress line (same behaviour as the main page)
+(() => {
+  const nav = document.querySelector(".nav"), menu = document.getElementById("nav-menu"), bar = document.getElementById("nav-bar");
+  const close = () => { nav.classList.remove("open"); menu.setAttribute("aria-expanded", "false"); };
+  menu.addEventListener("click", () => { const o = !nav.classList.contains("open"); nav.classList.toggle("open", o); menu.setAttribute("aria-expanded", String(o)); });
+  for (const a of nav.querySelectorAll(".nav-links a")) a.addEventListener("click", close);
+  addEventListener("keydown", e => { if (e.key === "Escape" && nav.classList.contains("open")) { close(); menu.focus(); } });
+  let pending = false;
+  const progress = () => { pending = false; const max = document.documentElement.scrollHeight - innerHeight; bar.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`; };
+  addEventListener("scroll", () => { if (!pending) { pending = true; requestAnimationFrame(progress); } }, { passive: true });
+  progress();
+  // the gene field's hint, shorter where the field is narrow
+  const gene = document.getElementById("gene"), narrow = matchMedia("(max-width: 400px)");
+  const hint = () => { gene.placeholder = narrow.matches ? "Gene, e.g. EBF1" : "Highlight a gene, e.g. EBF1"; };
+  narrow.addEventListener("change", hint); hint();
+})();
+</script>
+<script src="js/app.js"></script>
+</body>
+</html>

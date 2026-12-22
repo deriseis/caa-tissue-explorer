@@ -1,0 +1,12 @@
+CALIBRATION [pure null], 300 cohorts x 1999 permutations, one donor missing at one depth:
+  primary p<0.05: 0.027; any secondary family-wise p<0.05: 0.023; any secondary raw p<0.05: 0.397
+  Freedman-Lane, primary p<0.05: ADNC 0.057, APOE4 0.050, retention 0.053, log_molecules_per_tile 0.060; FL-ADNC across the 21 bins tests (1 primary + 20 secondaries): 0.048
+  Stratified permutation, primary p<0.05: ADNC 0.037, APOE4 0.030; across the bins tests: ADNC 0.036, APOE4 0.038
+CALIBRATION [covariate-confounded null (ADNC tracks CAA and drives the features)], 300 cohorts x 1999 permutations, one donor missing at one depth:
+  primary p<0.05: 0.253; any secondary family-wise p<0.05: 0.587; any secondary raw p<0.05: 0.913
+  Freedman-Lane, primary p<0.05: ADNC 0.057, APOE4 0.147, retention 0.273, log_molecules_per_tile 0.287; FL-ADNC across the 21 bins tests (1 primary + 20 secondaries): 0.057
+  Stratified permutation, primary p<0.05: ADNC 0.020, APOE4 0.203; across the bins tests: ADNC 0.029, APOE4 0.312
+CALIBRATION [linear confounded null (as above, features not unit-normalised)], 300 cohorts x 1999 permutations, one donor missing at one depth:
+  primary p<0.05: 0.027; any secondary family-wise p<0.05: 0.530; any secondary raw p<0.05: 0.893
+  Freedman-Lane, primary p<0.05: ADNC 0.050, APOE4 0.033, retention 0.053, log_molecules_per_tile 0.060; FL-ADNC across the 21 bins tests (1 primary + 20 secondaries): 0.052
+  Stratified permutation, primary p<0.05: ADNC 0.040, APOE4 0.033; across the bins tests: ADNC 0.033, APOE4 0.284

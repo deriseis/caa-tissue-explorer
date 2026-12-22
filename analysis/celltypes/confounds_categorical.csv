@@ -1,0 +1,42 @@
+,CAA,no CAA,variable
+Mild,4,0,Overall CAA Score
+Moderate,6,0,Overall CAA Score
+Not identified,0,17,Overall CAA Score
+High,3,2,Overall AD neuropathological Change
+Intermediate,4,5,Overall AD neuropathological Change
+Low,3,6,Overall AD neuropathological Change
+Not AD,0,4,Overall AD neuropathological Change
+Braak 0,0,1,Braak
+Braak II,1,0,Braak
+Braak III,0,4,Braak
+Braak IV,5,7,Braak
+Braak V,3,5,Braak
+Braak VI,1,0,Braak
+Thal 0,0,4,Thal
+Thal 1,1,4,Thal
+Thal 2,3,2,Thal
+Thal 3,2,2,Thal
+Thal 4,2,5,Thal
+Thal 5,2,0,Thal
+N,5,16,APOE4 Status
+Y,5,1,APOE4 Status
+Female,4,7,Sex
+Male,6,10,Sex
+Dementia,3,7,Cognitive Status
+No dementia,7,10,Cognitive Status
+AIBS_MERSCOPE01/AIBS_MERSCOPE02/unknown,0,1,merscope
+AIBS_MERSCOPE01/AIBS_MERSCOPE03/unknown,0,1,merscope
+AIBS_MERSCOPE01/AIBS_MERSCOPE04/AIBS_MERSCOPE05/unknown,2,1,merscope
+AIBS_MERSCOPE01/AIBS_MERSCOPE04/AIBS_MERSCOPE06/unknown,0,1,merscope
+AIBS_MERSCOPE01/AIBS_MERSCOPE04/unknown,0,1,merscope
+AIBS_MERSCOPE02/AIBS_MERSCOPE03/AIBS_MERSCOPE04/unknown,2,0,merscope
+AIBS_MERSCOPE02/AIBS_MERSCOPE04/AIBS_MERSCOPE06/unknown,2,2,merscope
+AIBS_MERSCOPE02/AIBS_MERSCOPE05/AIBS_MERSCOPE06/unknown,0,2,merscope
+AIBS_MERSCOPE02/AIBS_MERSCOPE06/unknown,0,1,merscope
+AIBS_MERSCOPE02/AIBS_MERSCOPE08/unknown,1,0,merscope
+AIBS_MERSCOPE02/unknown,0,1,merscope
+AIBS_MERSCOPE04/AIBS_MERSCOPE05/unknown,0,3,merscope
+AIBS_MERSCOPE04/unknown,0,1,merscope
+AIBS_MERSCOPE05/AIBS_MERSCOPE06/unknown,1,0,merscope
+AIBS_MERSCOPE05/unknown,1,1,merscope
+Vizgen run/unknown,1,1,merscope

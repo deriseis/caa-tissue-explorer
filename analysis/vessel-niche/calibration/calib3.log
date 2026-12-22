@@ -1,0 +1,3 @@
+CALIBRATION [linear confounded null (as above, features not unit-normalised)], 300 cohorts x 1999 permutations, one donor missing at one depth:
+  primary p<0.05: 0.017; any secondary family-wise p<0.05: 0.557; any secondary raw p<0.05: 0.903
+  Freedman-Lane, primary p<0.05: ADNC 0.037, APOE4 0.027, retention 0.030, log_molecules_per_tile 0.037; FL-ADNC across all 42 main tests: 0.052
