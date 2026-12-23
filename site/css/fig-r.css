@@ -92,6 +92,15 @@
 .ds-gk::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--caa); }
 .ds-gk.ds-c::before { background: none; border: 1.5px solid var(--ctrl); width: 7px; height: 7px; }
 .ds-tal + .r-key { margin-top: var(--s6); }
+/* R3 is a grid: the summaries, key and technical note (.ds-side) and the table (.ds-main) are siblings so Limits can
+   set them side by side from 1280 px (v3.css). Stacked order: summaries, key, table, caption, note. */
+.r-fg[data-fig="r3"] { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; }
+.ds-side { display: contents; }
+.ds-side > .ds-tal { order: 1; margin-top: 0; }
+.ds-side > .r-key { order: 2; }
+.ds-main { order: 3; min-width: 0; container-type: inline-size; }
+.r-fg[data-fig="r3"] > .r-fc { order: 4; }
+.ds-side > .xn { order: 5; }
 .ds-wrap { max-width: 100%; overflow-x: auto; }
 .ds { margin-top: var(--s4); width: 100%; border-collapse: collapse; font: 400 12px/1.3 var(--mono); color: var(--text); }
 .ds th { font-weight: 400; color: var(--dim); text-align: left; padding: 0 12px 8px 0; letter-spacing: 0.02em; border-bottom: 1px solid var(--line-2); vertical-align: bottom; white-space: nowrap; }

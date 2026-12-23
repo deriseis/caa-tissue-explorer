@@ -178,7 +178,7 @@
       ["Shuffled within", "Alzheimer's-stage groups", G.p_strat_ADNC], ["", "APOE4 groups", G.p_strat_APOE4],
       ["Other", "Vessels found without cell labels", G.p_label_free], ["", "41 follow-ups (lowest p)", G.p_FWER_secondary, 2]
     ];
-    // narrow widths: one compact row per test, short labels (the expert note spells each one out)
+    // narrow widths: one compact row per test, short labels (the technical note spells each one out)
     const short = ["Main test", "Adj. for ADNC", "Adj. for APOE4", "Adj. for quality", "Adj. for molecules", "Within ADNC", "Within APOE4", "No cell labels", "Lowest of 41"];
     tips(host);
     mount(host, (svg, W) => {
@@ -493,7 +493,7 @@
     // keep SVG text >= 11 px as rendered: scale the font with the thumbnail; hide it on very small thumbnails
     const fit = () => root.querySelectorAll(".p1-st-fig svg").forEach(s => { const w = s.getBoundingClientRect().width; if (!w) return; const k = 200 / w; s.querySelectorAll(".p1-sv").forEach(e => { e.style.fontSize = Math.max(11 * k, 11) + "px"; }); s.classList.toggle("p1-tiny", k > 1.6); });
     new ResizeObserver(fit).observe(root); fit();
-    // stage selection (wider layouts): hover previews, click or Enter pins; the expert line shows the chosen stage
+    // stage selection (wider layouts): hover previews, click or Enter pins; the technical-detail line shows the chosen stage
     const items = [...root.querySelectorAll(".p1-st")], xp = root.querySelector(".p1-x .xn-b p");
     if (!xp || !items.length) return;
     let pinned = Math.max(0, items.findIndex(li => li.classList.contains("p1-on")));

@@ -1,0 +1,97 @@
+Donors: 18 (10 CAA, 8 control)
+
+== 0. Recompute every gene-table row and compare with the released genes.csv ==
+all-tiles            bins  rows recomputed  790, released  790, matched  790, max |p diff| 0.0e+00, max |q diff| 0.0e+00, rows q<0.05: 1
+                           CALB1 deep niche share: CAA 0.000839 control 0.000486 p 0.000183 q 0.0250 genes 137 donors 18
+all-tiles            cells rows recomputed  736, released  736, matched  736, max |p diff| 0.0e+00, max |q diff| 0.0e+00, rows q<0.05: 0
+                           CALB1 deep niche share: CAA 0.000899 control 0.000587 p 0.002057 q 0.2756 genes 134 donors 18
+sensitivity-d0.08    bins  rows recomputed  794, released  794, matched  794, max |p diff| 0.0e+00, max |q diff| 0.0e+00, rows q<0.05: 1
+                           CALB1 deep niche share: CAA 0.000830 control 0.000476 p 0.000183 q 0.0250 genes 137 donors 18
+sensitivity-d0.08    cells rows recomputed  733, released  733, matched  733, max |p diff| 0.0e+00, max |q diff| 0.0e+00, rows q<0.05: 0
+                           CALB1 deep niche share: CAA 0.000891 control 0.000566 p 0.001371 q 0.1810 genes 132 donors 18
+label-free-vessels   bins  rows recomputed  792, released  792, matched  792, max |p diff| 0.0e+00, max |q diff| 0.0e+00, rows q<0.05: 2
+                           CALB1 deep niche share: CAA 0.000844 control 0.000549 p 0.000046 q 0.0063 genes 137 donors 18
+                           other q<0.05 row: upper niche share SATB2 CAA 0.0233 control 0.0335 p 3.29e-04 q 0.0428
+label-free-vessels   cells rows recomputed  734, released  734, matched  734, max |p diff| 0.0e+00, max |q diff| 0.0e+00, rows q<0.05: 0
+                           CALB1 deep niche share: CAA 0.000927 control 0.000675 p 0.054527 q 0.9616 genes 134 donors 18
+drop-worst-quality   bins  rows recomputed  804, released  804, matched  804, max |p diff| 0.0e+00, max |q diff| 0.0e+00, rows q<0.05: 0
+                           CALB1 deep niche share: CAA 0.000874 control 0.000474 p 0.001243 q 0.1716 genes 138 donors 15
+drop-worst-quality   cells rows recomputed  769, released  769, matched  769, max |p diff| 0.0e+00, max |q diff| 0.0e+00, rows q<0.05: 0
+                           CALB1 deep niche share: CAA 0.000955 control 0.000577 p 0.000622 q 0.0858 genes 138 donors 15
+without-low-match    bins  rows recomputed  790, released  790, matched  790, max |p diff| 0.0e+00, max |q diff| 0.0e+00, rows q<0.05: 1
+                           CALB1 deep niche share: CAA 0.000838 control 0.000486 p 0.000329 q 0.0451 genes 137 donors 17
+without-low-match    cells rows recomputed  741, released  741, matched  741, max |p diff| 0.0e+00, max |q diff| 0.0e+00, rows q<0.05: 0
+                           CALB1 deep niche share: CAA 0.000883 control 0.000587 p 0.003702 q 0.5035 genes 136 donors 17
+
+CALB1 deep log2 niche/far (bins, main): CAA +0.098 control -0.445 p 0.2370 q 1.000
+Nearest miss on the measure the plan describes: EYA4 deep log2 niche/far p 0.00055 q 0.0751
+Cells unit, main pass, CALB1 deep niche share: CAA 0.000899 control 0.000587 p 0.0021 q 0.276
+Cells unit, drop-worst-quality, CALB1 deep niche share: p 0.0006 q 0.086
+Lowest cells-unit q in the main pass: 0.233 (ATRNL1, upper, log2 niche/far)
+Rows: bins 790, cells 736, both 1526
+
+== 1. CALB1 share of all molecules by region, deep cortex, bins, main pass (Mann-Whitney, CAA vs control) ==
+  vessel band (0-16 um)                CAA mean 0.00054  control mean 0.00046  p 0.68775
+  ring (16-64 um), the reported row    CAA mean 0.00084  control mean 0.00049  p 0.00018
+  far (>= 64 um)                       CAA mean 0.00083  control mean 0.00064  p 0.17281
+  whole analysed box (all bands)       CAA mean 0.00083  control mean 0.00057  p 0.01166
+  CAA donors: ring share 0.00084 vs far share 0.00083
+  Ring (16-64 um) share of all analysed molecules: 50.3% overall, 24%-78% per donor-depth (35 rows)
+
+CALB1 molecules in the deep ring per donor:
+  CAA:     62, 24, 59, 37, 26, 3, 14, 43, 10, 18
+  control: 19, 3, 8, 43, 17, 53, 18, 8
+  median over 18 donors 18.5; CAA median 25.0; control median 17.5; min 3; total 465
+  for scale: CALB1 ring share in upper cortex, donor range 0.00049-0.00272; deep 0.00015-0.00110
+
+== 2. Fragility of the CALB1 row (bins, main pass) ==
+Leave one donor out (gene filter and BH redone each time): 6 of 18 removals lose q < 0.05
+   H20.33.001 (control; q 0.056)
+   H20.33.012 (control; q 0.057)
+   H20.33.015 (control; q 0.056)
+   H20.33.025 (control; q 0.056)
+   H21.33.013 (control; q 0.056)
+   H21.33.038 (control; q 0.057)
+Poisson redraw of each donor's CALB1 ring count (5,000 draws, seed 0): p < 0.05/137 in 10.9% of draws; median p 0.0062
+
+Family-wise (max-statistic = min-p) donor-label permutation; one label per donor at both depths:
+  fast Mann-Whitney vs scipy on the observed labels, all 1,526 rows: max |p diff| 0.0e+00
+  bins unit, 790 rows: observed min p 0.000183; exact enumeration of all 43,758 labellings p = 0.1126; 5,000 random labellings (seed 0) p = 0.1130
+  both units, 1,526 rows: observed min p 0.000183; exact enumeration of all 43,758 labellings p = 0.1909; 5,000 random labellings (seed 0) p = 0.1880
+  Bonferroni over 790 bins rows: 0.144; over 1,526 rows: 0.279
+
+== 3. Confound checks, post hoc (CALB1 deep ring share, bins, main pass) ==
+  APOE4 non-carriers only: 5 CAA vs 7 control, p = 0.0101
+  Spearman with APOE4 carrier status: rho 0.52, p 0.026
+  Spearman with ADNC: rho 0.30, p 0.226
+    ADNC level 1: 3 CAA vs 4 control, p 0.057
+    ADNC level 2: 4 CAA vs 2 control, p 0.267
+    ADNC level 3: 3 CAA vs 2 control, p 0.200
+  Depth marker CUX2/(CUX2+RORB+FEZF2), deep boxes: CAA 0.110 vs control 0.116, p 0.90; Spearman with CALB1 ring share -0.16
+  CALB1 ring share residualised on that marker ratio: p 0.00009
+
+== 4. SATB2 share of the whole analysed box (all bands), bins, main pass, post hoc ==
+  upper: CAA 0.0239 vs control 0.0326, p 0.0003 (9 vs 8)
+  deep: CAA 0.0238 vs control 0.0296, p 0.0085 (10 vs 8)
+
+== 5. Label retention, analysed-box counts and depth profiles from the run files (paper B-M1, B-M2, B-L1) ==
+  Tiles in tile-qc.csv: 69; per-tile retention 48.9%-96.0%
+  Per-donor retention (pooled over the donor's tiles): 49.0%-94.0%; lowest H21.33.012 49.0%, next H21.33.025 76.3%; highest 94.0%
+  Mean of donor retention: CAA 82.7% vs control 88.4%, Mann-Whitney p 0.41
+  Pooled over cells: CAA 85.1% vs control 88.3%; all 86.6% (1258 of 9379 cells with >= 20 molecules unlabelled)
+  Analysed 400 um boxes, bins unit: 2,315,751 molecules (band-sums.npz); 776 SEA-AD-labelled vessel cells inside the boxes (tile-qc n_vessel_labels); 500 um squares hold 3,884,746 molecules (tile-qc molecules)
+  depth profile CUX2/RORB/FEZF2, upper CAA     (mean of per-tile normalised shares, 17 tiles): 0.80/0.14/0.06
+  depth profile CUX2/RORB/FEZF2, upper control (mean of per-tile normalised shares, 16 tiles): 0.78/0.16/0.06
+  depth profile CUX2/RORB/FEZF2, deep  CAA     (mean of per-tile normalised shares, 20 tiles): 0.11/0.32/0.57
+  depth profile CUX2/RORB/FEZF2, deep  control (mean of per-tile normalised shares, 16 tiles): 0.11/0.33/0.56
+  vessel cells in analysed boxes by group: CAA 386, control 390
+
+== 6. Cohort table: CAA vs control group tests (donors.csv, one row per donor), post hoc ==
+  ADNC (levels 1-3), Mann-Whitney p 0.54
+  Braak stage (ordinal), Mann-Whitney p 0.45  (parsed: 0 missing)
+  Age (90+ entered as 90), Mann-Whitney p 0.78
+  APOE4 carrier, Fisher exact p 0.15
+  Sex, Fisher exact p 1.00
+  Arteriolosclerosis levels: CAA {'Mild': 7, 'Severe': 2, 'Moderate': 1}, control {'Mild': 4, 'Severe': 2, 'Moderate': 2}
+
+  (for section 3) CALB1 ring share, upper cortex: CAA mean 0.00156, control mean 0.00128; deep: CAA 0.00084, control 0.00049

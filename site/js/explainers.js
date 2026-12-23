@@ -754,9 +754,13 @@ function whereData() {
   return WHERE;
 }
 // draw one section into a 2D context of w x h CSS px with its squares; the named one outlined in white
-function drawSection(c, w, h, sec, hi, small) {
+function secFit(w, h, sec, small) {
   const pad = small ? 6 : 10, wum = sec.nx * sec.cell, hum = sec.ny * sec.cell;
-  const k = Math.min((w - 2 * pad) / wum, (h - 2 * pad - (small ? 0 : 16)) / hum), ox = (w - wum * k) / 2, oy = (h - (small ? 0 : 16) - hum * k) / 2;
+  const k = Math.min((w - 2 * pad) / wum, (h - 2 * pad - (small ? 0 : 16)) / hum);
+  return { k, wum, hum, ox: (w - wum * k) / 2, oy: (h - (small ? 0 : 16) - hum * k) / 2 };
+}
+function drawSection(c, w, h, sec, hi, small) {
+  const { k, wum, hum, ox, oy } = secFit(w, h, sec, small);
   c.fillStyle = "#050608"; c.fillRect(0, 0, w, h);
   c.imageSmoothingEnabled = true; c.imageSmoothingQuality = "high"; c.drawImage(sec.img, ox, oy, wum * k, hum * k);
   const gc = sec.caa_group === "CAA" ? [255, 184, 102] : [121, 224, 200];
@@ -788,6 +792,14 @@ window.__where = {
     const dpr = Math.min(2, devicePixelRatio || 1); canvas.width = Math.round(r.width * dpr); canvas.height = Math.round(r.height * dpr);
     const c = canvas.getContext("2d"); c.setTransform(dpr, 0, 0, dpr, 0, 0); drawSection(c, r.width, r.height, sec, name, true);
     return `${t.depth === "upper" ? "Upper" : "Deep"} square ${t.tile.split("-")[1]} of donor ${sec.donor}'s slice (outlined). Upper squares sit mostly in layers 2/3, deep squares in layers 5 and 6.`;
+  },
+  // the squares of square `name`'s slice as drawn in `canvas` (CSS px): centre, drawn size, label parts
+  tiles(canvas, name) {
+    const wd = whereData(); if (!wd || !wd.byName[name]) return [];
+    const { sec } = wd.byName[name], r = canvas.getBoundingClientRect(); if (!r.width) return [];
+    const { k, ox, oy } = secFit(r.width, r.height, sec, true);
+    return sec.tiles.map(t => { const s = Math.max(3, 500 * k); return { name: t.name, depth: t.depth, n: t.tile.split("-")[1], donor: sec.donor, group: sec.caa_group,
+      cx: ox + (t.x - sec.x0) * k + s / 2, cy: oy + (t.y - sec.y0) * k + s / 2, s }; });
   },
   ready: () => !!whereData(),
   load: () => loadV3().then(() => !!whereData()),

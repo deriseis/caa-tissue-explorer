@@ -39,7 +39,7 @@
       <a href="index.html#about">Data</a>
       <a class="quiet" href="compare.html" aria-current="page">Compare two donors</a>
     </nav>
-    <a class="ver" href="index.html#changelog">Version 1</a>
+    <a class="ver" href="index.html#changelog">Version 1.1</a>
     <button type="button" class="nav-menu" id="nav-menu" aria-expanded="false" aria-controls="nav-links">Menu</button>
   </div>
   <div class="nav-progress" aria-hidden="true"><span id="nav-bar"></span></div>
@@ -139,9 +139,30 @@
           <div class="p-readout" data-readout><span class="dim"><span class="ht-fine">Hover</span><span class="ht-coarse">Tap</span> the tissue to read a molecule.</span></div>
         </div>
       </figure>
+
+      <div class="vbar" id="vbar" hidden>
+        <p class="vbar-t" id="vbar-t"></p>
+        <div class="vbar-b">
+          <button type="button" class="pill vbar-next" id="vbar-next">Next vessels<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+          <button type="button" class="ghost vbar-x" id="vbar-x" aria-label="Close the vessel finder"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
+        </div>
+      </div>
     </div>
 
     <div class="wide cmp-under">
+      <div class="cmp-where" role="region" aria-labelledby="where-h">
+        <div class="cw-txt">
+          <h2 class="cw-h" id="where-h">Where is the CAA?</h2>
+          <p class="cw-p">These squares can't show it. The data records RNA molecules, not the amyloid itself, and CAA was scored once for each brain from separately stained tissue. What you can find are the blood-vessel cells, the bright dots: that is where CAA builds up, in the vessel walls, and the study compared the tissue just around them.</p>
+          <p class="cw-next"><span class="cw-nk">Next</span> A future version aims to use data with an amyloid stain on the same slice, so CAA can be seen vessel by vessel.</p>
+        </div>
+        <div class="cw-act">
+          <p class="cw-key"><span class="cw-dots" id="cw-dots" aria-hidden="true"></span><span>Bright dots are vessel cells: endothelial cells, pericytes, smooth muscle and VLMC.</span></p>
+          <button type="button" class="pill cw-btn" id="btn-find-vessels" aria-describedby="vessel-status"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M8.5 11h5M11 8.5v5"/></svg>Show me the vessels</button>
+          <p class="cw-status" id="vessel-status" aria-live="polite">Zooms both squares to a spot with vessel cells; press again for the next.</p>
+        </div>
+      </div>
+
       <p class="howto" id="howto"><span class="ht-fine">Drag to move; both squares move together, and a ring marks the same spot in the other square. To zoom with the wheel, click a square first (<kbd>Esc</kbd> releases it) or hold <kbd>Ctrl</kbd>; double-click zooms in.</span><span class="ht-coarse">Tap the tissue to read a molecule. Tap a square once, then drag to move and pinch to zoom; both squares move together.</span><span class="ht-fine"> Keys: <span class="kk">arrow keys</span> move a focused square, <span class="kk"><kbd>+</kbd> <kbd>−</kbd> zoom</span>, <span class="kk"><kbd>0</kbd> resets</span>.</span></p>
 
       <div class="cmp-key">
@@ -149,7 +170,7 @@
           <div class="ck-h"><h2 class="ck-t">Cell types</h2><span class="ck-n">cells per square: no CAA · CAA</span>
             <span class="ck-quick"><button type="button" class="ghost" id="btn-vessels-only">Vessels only</button><button type="button" class="ghost" id="btn-show-all">Show all</button></span>
           </div>
-          <div class="ck-row"><span class="ck-k">Blood-vessel cells</span><div class="chips" id="chips-vessel"></div></div>
+          <div class="ck-row ck-vessel"><span class="ck-k">Vessel cells<span class="ck-ks">where CAA builds up</span></span><div class="chips" id="chips-vessel"></div></div>
           <div class="ck-row"><span class="ck-k">Other cells</span><div class="chips" id="chips-other"></div></div>
           <p class="ck-foot">Tap or click a cell type to hide it.</p>
         </div>
@@ -199,7 +220,7 @@
   <div class="wrap foot-in">
     <div class="foot-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="m-ring" cx="12" cy="12" r="10.5"/><path class="m-vessel" d="M4 15c3-1 4-5 8-5s5 3 8 2"/><circle class="m-dot" cx="9" cy="7.6" r="1.3"/><circle class="m-dot" cx="15.5" cy="16.2" r="1.3"/></svg><span>CAA Tissue Explorer</span></div>
     <div class="foot-txt">
-      <p>By Christopher DeRiseis, independent researcher. <a href="index.html#changelog">Version 1 · December 2026</a>.</p>
+      <p>By Christopher DeRiseis (<a href="https://orcid.org/0009-0009-2706-0082" rel="noopener">ORCID</a>), independent researcher. <a href="index.html#changelog">Version 1.1 · December 2026</a>.</p>
       <p>Tissue data: Allen Institute for Brain Science, SEA-AD: Gabitto, M. I. et al. Integrated multimodal cell atlas of Alzheimer's disease. <i>Nature Neuroscience</i> 27, 2366–2383 (2024), <a href="https://doi.org/10.1038/s41593-024-01774-5" rel="noopener">doi:10.1038/s41593-024-01774-5</a>; SEA-AD dataset, Allen Institute for Brain Science, <a href="https://portal.brain-map.org/explore/seattle-alzheimers-disease" rel="noopener">portal.brain-map.org/explore/seattle-alzheimers-disease</a>; used under the Allen Institute <a href="https://alleninstitute.org/legal/terms-use/" rel="noopener">Terms of Use</a>.</p>
       <p>Neighbourhood maps: Laminar, Heidari et al., <a href="https://arxiv.org/abs/2612.12003" rel="noopener">arXiv:2612.12003</a> (2026), DKFZ; model weights CC BY-NC 4.0. Our own maps and derived numbers: CC BY-NC 4.0, noncommercial research use. <a href="index.html#licences">Licences</a> · <a href="index.html#cite">How to cite</a></p>
       <p>Research use only. This site is not medical advice and is not a basis for diagnosis or treatment.</p>

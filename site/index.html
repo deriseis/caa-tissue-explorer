@@ -23,7 +23,7 @@
 <meta name="twitter:title" content="CAA Tissue Explorer: cerebral amyloid angiopathy study">
 <meta name="twitter:description" content="Explore brain tissue molecule by molecule in an open study of cerebral amyloid angiopathy (CAA). One pre-specified test: no clear difference near vessels.">
 <meta name="twitter:image" content="https://deriseis.github.io/caa-tissue-explorer/data/og.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://deriseis.github.io/caa-tissue-explorer/#site","name":"CAA Tissue Explorer","url":"https://deriseis.github.io/caa-tissue-explorer/","inLanguage":"en"},{"@type":"ScholarlyArticle","@id":"https://deriseis.github.io/caa-tissue-explorer/#study","headline":"The tissue around blood vessels in cerebral amyloid angiopathy","name":"CAA Tissue Explorer","url":"https://deriseis.github.io/caa-tissue-explorer/","inLanguage":"en","datePublished":"2026-12-22","description":"An open, pre-specified study of whether the tissue 16 to 64 micrometres from blood vessels differs between brains with and without cerebral amyloid angiopathy (CAA), using SEA-AD spatial transcriptomics data and the Laminar model. 18 donors, 69 tissue squares; no clear difference detected.","author":{"@type":"Person","name":"Christopher DeRiseis","url":"https://github.com/deriseis"},"isPartOf":{"@id":"https://deriseis.github.io/caa-tissue-explorer/#site"},"image":"https://deriseis.github.io/caa-tissue-explorer/data/og.png","about":[{"@type":"MedicalCondition","name":"Cerebral amyloid angiopathy","alternateName":"CAA"}],"isBasedOn":[{"@type":"Dataset","name":"Seattle Alzheimer's Disease Brain Cell Atlas (SEA-AD)","url":"https://portal.brain-map.org/explore/seattle-alzheimers-disease"},{"@type":"SoftwareApplication","name":"Laminar","url":"https://arxiv.org/abs/2612.12003"}],"keywords":"cerebral amyloid angiopathy, CAA, spatial transcriptomics, MERFISH, SEA-AD, Laminar, blood vessels, Alzheimer's disease"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://deriseis.github.io/caa-tissue-explorer/#site","name":"CAA Tissue Explorer","url":"https://deriseis.github.io/caa-tissue-explorer/","inLanguage":"en"},{"@type":"ScholarlyArticle","@id":"https://deriseis.github.io/caa-tissue-explorer/#study","headline":"The tissue around blood vessels in cerebral amyloid angiopathy","name":"CAA Tissue Explorer","url":"https://deriseis.github.io/caa-tissue-explorer/","inLanguage":"en","datePublished":"2026-12-22","description":"An open, pre-specified study of whether the tissue 16 to 64 micrometres from blood vessels differs between brains with and without cerebral amyloid angiopathy (CAA), using SEA-AD spatial transcriptomics data and the Laminar model. 18 donors, 69 tissue squares; no clear difference detected.","author":{"@type":"Person","name":"Christopher DeRiseis","url":"https://github.com/deriseis","identifier":"https://orcid.org/0009-0009-2706-0082","sameAs":["https://orcid.org/0009-0009-2706-0082"]},"version":"1.1","dateModified":"2026-12-23","isPartOf":{"@id":"https://deriseis.github.io/caa-tissue-explorer/#site"},"image":"https://deriseis.github.io/caa-tissue-explorer/data/og.png","about":[{"@type":"MedicalCondition","name":"Cerebral amyloid angiopathy","alternateName":"CAA"}],"isBasedOn":[{"@type":"Dataset","name":"Seattle Alzheimer's Disease Brain Cell Atlas (SEA-AD)","url":"https://portal.brain-map.org/explore/seattle-alzheimers-disease"},{"@type":"SoftwareApplication","name":"Laminar","url":"https://arxiv.org/abs/2612.12003"}],"keywords":"cerebral amyloid angiopathy, CAA, spatial transcriptomics, MERFISH, SEA-AD, Laminar, blood vessels, Alzheimer's disease"}]}</script>
 <script>try{var d=document.documentElement;if(localStorage.getItem("caa-lib")==="0")d.classList.add("lib-off")}catch(e){}</script>
 <link rel="stylesheet" href="css/explainers.css">
 <link rel="stylesheet" href="css/v3.css">
@@ -51,7 +51,7 @@ window.__get=function(u){var k=K(u);return C[k]||(C[k]=(window.__take(u)||fetch(
       <a href="#about">Data</a>
       <a class="quiet" href="compare.html">Compare two donors</a>
     </nav>
-    <a class="ver" href="#changelog">Version 1</a>
+    <a class="ver" href="#changelog">Version 1.1</a>
     <span class="nav-here" id="nav-here" aria-hidden="true"></span>
     <button type="button" class="nav-menu" id="nav-menu" aria-expanded="false" aria-controls="nav-links">Menu</button>
   </div>
@@ -67,7 +67,7 @@ window.__get=function(u){var k=K(u);return C[k]||(C[k]=(window.__take(u)||fetch(
     <p class="subline-s">A real square of donated brain: cell types on the left, what an AI model sees on the right.</p>
     <dl class="meta">
       <div><dt>By</dt><dd>Christopher DeRiseis, independent researcher</dd></div>
-      <div><dt>Version</dt><dd><a href="#changelog">Version 1 · December 2026</a></dd></div>
+      <div><dt>Version</dt><dd><a href="#changelog">Version 1.1 · December 2026</a></dd></div>
       <div><dt>Data</dt><dd>Allen Institute, SEA-AD</dd></div>
       <div><dt>Model</dt><dd>Laminar (Heidari et al., 2026)</dd></div>
       <div class="m-opt"><dt>Squares</dt><dd>69 from 18 donors</dd></div>
@@ -165,9 +165,15 @@ window.__get=function(u){var k=K(u);return C[k]||(C[k]=(window.__take(u)||fetch(
         <section class="more" id="sq-more" aria-labelledby="sq-more-h">
           <h2 class="more-h" id="sq-more-h">About this square</h2>
           <div class="more-b sq-info">
-            <dl class="facts2" id="facts"></dl>
+            <div class="sq-facts">
+              <dl class="facts2" id="facts"></dl>
+              <p class="caa-where"><b>Where is the CAA?</b> These maps show RNA molecules, not the amyloid itself: CAA was scored once per brain from a separate stain, so no square shows where the amyloid sits. The vessel cells (the <b>Vessel cells</b> switch) mark where CAA builds up, in the vessel walls, and the study measured the tissue just around them.</p>
+            </div>
             <figure class="locator" id="locator">
-              <canvas id="loc-sec" width="240" height="240" aria-hidden="true"></canvas>
+              <div class="loc-map loc-wait" id="loc-map" role="group" aria-label="The squares of this donor's slice: pick one to open it">
+                <canvas id="loc-sec" width="240" height="240" aria-hidden="true"></canvas>
+                <span class="loc-tip" id="loc-tip" aria-hidden="true" hidden></span>
+              </div>
               <figcaption id="loc-cap">Where this square sits in its donor's slice.</figcaption>
             </figure>
             <div class="ckey-box">
@@ -193,7 +199,6 @@ window.__get=function(u){var k=K(u);return C[k]||(C[k]=(window.__take(u)||fetch(
       <div class="dock-l">
         <p class="dl-h">69 squares from 18 donors</p>
         <p>One column per donor, one tile per square: up to two from the <span class="gl" data-g="layers" tabindex="0">upper cortex</span> and up to two from the deep. <span class="on-wide">Click a tile to open it.</span><span class="on-tap">Tap a tile to open it.</span><span class="on-narrow">Pick a donor and one of its squares below.</span></p>
-        <div class="xn" role="note" aria-label="For experts"><p class="xn-k"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5h4M6.6 2.5v3.8L3.2 12.6a1.2 1.2 0 0 0 1 1.9h7.6a1.2 1.2 0 0 0 1-1.9L9.4 6.3V2.5M5 10h6"/></svg><span>For experts</span></p><div class="xn-b"><p>Columns are donors (no CAA, then CAA by Overall CAA Score); rows are the depth-matched tiles, upper 1–2 and deep 1–2, chosen by their CUX2 : RORB : FEZF2 profile. An empty slot means no tile in that section met the criteria.</p></div></div>
       </div>
       <div class="mxp" id="mxp">
         <div class="mx" role="group" aria-label="All 69 squares: one column per donor, up to four squares each. Arrow keys move, Enter opens."></div>
@@ -204,6 +209,7 @@ window.__get=function(u){var k=K(u);return C[k]||(C[k]=(window.__take(u)||fetch(
         </div>
         <div class="mx-tipcard" aria-hidden="true"></div>
       </div>
+      <div class="xn dock-x" role="note" aria-label="Technical detail"><p class="xn-k"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5h4M6.6 2.5v3.8L3.2 12.6a1.2 1.2 0 0 0 1 1.9h7.6a1.2 1.2 0 0 0 1-1.9L9.4 6.3V2.5M5 10h6"/></svg><span>Technical detail</span></p><div class="xn-b"><p>Columns are donors (no CAA, then CAA by Overall CAA Score); rows are the depth-matched tiles, upper 1–2 and deep 1–2, chosen by their CUX2 : RORB : FEZF2 profile. An empty slot means no tile in that section met the criteria.</p></div></div>
     </div>
   </section>
 
@@ -229,7 +235,7 @@ window.__get=function(u){var k=K(u);return C[k]||(C[k]=(window.__take(u)||fetch(
         <div>
           <p>In cerebral amyloid angiopathy (CAA), a protein called <span class="gl" data-g="amyloid" tabindex="0">amyloid-beta</span> builds up in the walls of small blood vessels in and around the brain. It is common in old age and often comes with Alzheimer's disease.</p>
           <p>The build-up can weaken vessel walls. They can bleed, from tiny "microbleeds" to major strokes, and memory and thinking can suffer. Doctors suspect CAA from brain scans; only brain tissue, usually examined after death, confirms it.</p>
-          <div class="xn" role="note" aria-label="For experts"><p class="xn-k"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5h4M6.6 2.5v3.8L3.2 12.6a1.2 1.2 0 0 0 1 1.9h7.6a1.2 1.2 0 0 0 1-1.9L9.4 6.3V2.5M5 10h6"/></svg><span>For experts</span></p><div class="xn-b">
+          <div class="xn" role="note" aria-label="Technical detail"><p class="xn-k"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5h4M6.6 2.5v3.8L3.2 12.6a1.2 1.2 0 0 0 1 1.9h7.6a1.2 1.2 0 0 0 1-1.9L9.4 6.3V2.5M5 10h6"/></svg><span>Technical detail</span></p><div class="xn-b">
             <p>CAA is the deposition of amyloid-β, mostly Aβ40, in the walls of leptomeningeal and cortical arteries and arterioles, and in some cases capillaries [1]. It is a major cause of lobar intracerebral haemorrhage and is associated with cerebral microbleeds, cortical superficial siderosis and cognitive impairment; in life it is diagnosed on MRI with the Boston criteria, now version 2.0 [2].</p>
             <p>It bears on decisions about antithrombotic and anticoagulant treatment, and is thought to contribute to the risk of amyloid-related imaging abnormalities (ARIA) with anti-amyloid antibody therapies [1]. Autopsy and ultrastructural studies place the deposits in the outer basement membrane around smooth-muscle cells. Three-dimensional imaging of cleared tissue shows deposits together with loss of smooth-muscle actin, most prominent in leptomeningeal and superficial cortical vessels [3].</p>
           </div></div>
@@ -254,20 +260,9 @@ window.__get=function(u){var k=K(u);return C[k]||(C[k]=(window.__take(u)||fetch(
       <p class="sec-k">The question</p>
       <h2 id="question-h">Why look just outside the vessel wall?</h2>
       <div class="q-grid">
-        <div>
+        <div class="q-text">
           <p class="q-lead">Amyloid sits in the vessel wall, but the cells just outside it, such as immune and support cells, may react too. We asked whether an AI model that reads tissue molecule by molecule sees a difference there between brains with and without CAA. A real difference would show what the disease does beyond the vessel wall.</p>
           <p>One question, fixed before any of the 69 squares was mapped.</p>
-          <div class="xn" role="note" aria-label="For experts"><p class="xn-k"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5h4M6.6 2.5v3.8L3.2 12.6a1.2 1.2 0 0 0 1 1.9h7.6a1.2 1.2 0 0 0 1-1.9L9.4 6.3V2.5M5 10h6"/></svg><span>For experts</span></p><div class="xn-b">
-            <p>CAA: amyloid-β in the walls of small cortical and leptomeningeal vessels, scored once per donor by SEA-AD (Overall CAA Score). Test: do Laminar embeddings (laminar-b, 8 placements, 8 µm lattice) 16–64 µm from vessel cells, relative to tissue 64 µm or more away, differ between 10 CAA and 8 control donors? One pre-specified donor-level permutation test (9,999 label permutations, upper and deep cortex), written down, dated and reviewed before the Laminar run began, so before any of the 69 squares was mapped, and frozen by a file fingerprint early in the overnight run, before the analysis had been run on any square.</p>
-            <p>Earlier spatial studies of CAA worked at lower resolution: tissue regions (GeoMx), which found distinct molecular signatures around vascular amyloid compared with amyloid in the surrounding tissue [4], and Visium spots (55 µm as standard), which found a distinct CAA vessel signature, and an inflammatory one in amyloid-β-related angiitis [5]. Single-molecule maps with a neighbourhood model allow the question to be asked at the scale of single cells.</p>
-            <ol class="refs">
-              <li>[1] Greenberg SM et al. Cerebral amyloid angiopathy and Alzheimer disease: one peptide, two pathways. <i>Nat Rev Neurol</i> 2020. <a href="https://doi.org/10.1038/s41582-019-0281-2" rel="noopener">doi:10.1038/s41582-019-0281-2</a></li>
-              <li>[2] Charidimou A et al. The Boston criteria version 2.0 for cerebral amyloid angiopathy. <i>Lancet Neurol</i> 2022. <a href="https://doi.org/10.1016/S1474-4422(22)00208-3" rel="noopener">doi:10.1016/S1474-4422(22)00208-3</a></li>
-              <li>[3] Hayashi H et al. Expansive spatial pattern of Aβ deposition in patients with cerebral amyloid angiopathy: a three-dimensional surface-to-depth analysis. <i>Sci Adv</i> 2026;12(6):eaea7539. <a href="https://doi.org/10.1126/sciadv.aea7539" rel="noopener">doi:10.1126/sciadv.aea7539</a></li>
-              <li>[4] Chimal-Juárez E, Jury-Garfe N, Gomez-Isaza L, Troncoso JC, Lasagna-Reeves CA. Spatially resolved transcriptomic profiling identifies distinct signatures in parenchymal and vascular microenvironments in Alzheimer's disease with cerebral amyloid angiopathy. <i>Alzheimers Dement</i> 2026;22(2):e71208. <a href="https://doi.org/10.1002/alz.71208" rel="noopener">doi:10.1002/alz.71208</a></li>
-              <li>[5] Woo MS et al. Spatial transcriptomics of cerebral amyloid angiopathy and amyloid-β related angiitis. <i>Alzheimers Dement</i> 2025 (conference abstract). <a href="https://doi.org/10.1002/alz70855_104930" rel="noopener">doi:10.1002/alz70855_104930</a></li>
-            </ol>
-          </div></div>
         </div>
         <div class="stats-row" id="v3-stats">
           <div><b data-t="squares_mapped">69</b><span>squares of cortex, 0.5 mm across</span></div>
@@ -307,10 +302,21 @@ window.__get=function(u){var k=K(u);return C[k]||(C[k]=(window.__take(u)||fetch(
       <p class="r-cap"><b>The ring, to scale: tissue a few cell-widths from a vessel.</b> One real patch of cortex, 256 µm across; every dot is one RNA molecule, coloured by its distance to the nearest blood-vessel cell. The test compared the blue ring, where CAA might change neighbouring cells; the pink band is mostly the vessel cell itself.</p>
       <a class="r-csv" href="data/figures/r4-bands.csv" download aria-label="Data for the rings to scale, CSV">Data (CSV)</a>
     </div>
-    <div class="xn" role="note" aria-label="For experts"><p class="xn-k"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5h4M6.6 2.5v3.8L3.2 12.6a1.2 1.2 0 0 0 1 1.9h7.6a1.2 1.2 0 0 0 1-1.9L9.4 6.3V2.5M5 10h6"/></svg><span>For experts</span></p><div class="xn-b"><p>Donor H20.33.001, upper square 1 (no CAA), region x 180–436, y 0–256 µm, the explorer's data. Dot colour = each molecule's own distance to the nearest of the section's SEA-AD vessel cells (endothelial, pericyte, smooth muscle, VLMC); the study banded 16 µm patches by the same distance, so its edges are blockier. Circles: 16 and 64 µm from endothelial cell 47; cell outlines and ruler cells are drawn for scale, not measured. Far tissue is drawn one step lighter so it reads on the dark stage.</p></div></div>
+    <div class="xn" role="note" aria-label="Technical detail"><p class="xn-k"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5h4M6.6 2.5v3.8L3.2 12.6a1.2 1.2 0 0 0 1 1.9h7.6a1.2 1.2 0 0 0 1-1.9L9.4 6.3V2.5M5 10h6"/></svg><span>Technical detail</span></p><div class="xn-b"><p>Donor H20.33.001, upper square 1 (no CAA), region x 180–436, y 0–256 µm, the explorer's data. Dot colour = each molecule's own distance to the nearest of the section's SEA-AD vessel cells (endothelial, pericyte, smooth muscle, VLMC); the study banded 16 µm patches by the same distance, so its edges are blockier. Circles: 16 and 64 µm from endothelial cell 47; cell outlines and ruler cells are drawn for scale, not measured. Far tissue is drawn one step lighter so it reads on the dark stage.</p></div></div>
   </figcaption>
 </figure>
         </div>
+        <div class="xn q-xn" role="note" aria-label="Technical detail"><p class="xn-k"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5h4M6.6 2.5v3.8L3.2 12.6a1.2 1.2 0 0 0 1 1.9h7.6a1.2 1.2 0 0 0 1-1.9L9.4 6.3V2.5M5 10h6"/></svg><span>Technical detail</span></p><div class="xn-b">
+            <p>CAA: amyloid-β in the walls of small cortical and leptomeningeal vessels, scored once per donor by SEA-AD (Overall CAA Score). Test: do Laminar embeddings (laminar-b, 8 placements, 8 µm lattice) 16–64 µm from vessel cells, relative to tissue 64 µm or more away, differ between 10 CAA and 8 control donors? One pre-specified donor-level permutation test (9,999 label permutations, upper and deep cortex), written down, dated and reviewed before the Laminar run began, so before any of the 69 squares was mapped, and frozen by a file fingerprint early in the overnight run, before the analysis had been run on any square.</p>
+            <p>Earlier spatial studies of CAA worked at lower resolution: tissue regions (GeoMx), which found distinct molecular signatures around vascular amyloid compared with amyloid in the surrounding tissue [4], and Visium spots (55 µm as standard), which found a distinct CAA vessel signature, and an inflammatory one in amyloid-β-related angiitis [5]. Single-molecule maps with a neighbourhood model allow the question to be asked at the scale of single cells.</p>
+            <ol class="refs">
+              <li>[1] Greenberg SM et al. Cerebral amyloid angiopathy and Alzheimer disease: one peptide, two pathways. <i>Nat Rev Neurol</i> 2020. <a href="https://doi.org/10.1038/s41582-019-0281-2" rel="noopener">doi:10.1038/s41582-019-0281-2</a></li>
+              <li>[2] Charidimou A et al. The Boston criteria version 2.0 for cerebral amyloid angiopathy. <i>Lancet Neurol</i> 2022. <a href="https://doi.org/10.1016/S1474-4422(22)00208-3" rel="noopener">doi:10.1016/S1474-4422(22)00208-3</a></li>
+              <li>[3] Hayashi H et al. Expansive spatial pattern of Aβ deposition in patients with cerebral amyloid angiopathy: a three-dimensional surface-to-depth analysis. <i>Sci Adv</i> 2026;12(6):eaea7539. <a href="https://doi.org/10.1126/sciadv.aea7539" rel="noopener">doi:10.1126/sciadv.aea7539</a></li>
+              <li>[4] Chimal-Juárez E, Jury-Garfe N, Gomez-Isaza L, Troncoso JC, Lasagna-Reeves CA. Spatially resolved transcriptomic profiling identifies distinct signatures in parenchymal and vascular microenvironments in Alzheimer's disease with cerebral amyloid angiopathy. <i>Alzheimers Dement</i> 2026;22(2):e71208. <a href="https://doi.org/10.1002/alz.71208" rel="noopener">doi:10.1002/alz.71208</a></li>
+              <li>[5] Woo MS et al. Spatial transcriptomics of cerebral amyloid angiopathy and amyloid-β related angiitis. <i>Alzheimers Dement</i> 2025 (conference abstract). <a href="https://doi.org/10.1002/alz70855_104930" rel="noopener">doi:10.1002/alz70855_104930</a></li>
+            </ol>
+          </div></div>
       </div>
     </div>
   </section>
@@ -388,15 +394,17 @@ window.__get=function(u){var k=K(u);return C[k]||(C[k]=(window.__take(u)||fetch(
       <p class="p1-st-x">Squared distance between the CAA and control average fingerprints, upper + deep added: 0.0064 against a permutation median of 0.0082 (9,999 donor-label permutations), p = 0.738. 0 of 41 follow-up tests held up.</p>
     </li>
   </ol>
-  <div class="xn p1-x" role="note" aria-label="For experts, selected step" aria-live="polite"><p class="xn-k"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5h4M6.6 2.5v3.8L3.2 12.6a1.2 1.2 0 0 0 1 1.9h7.6a1.2 1.2 0 0 0 1-1.9L9.4 6.3V2.5M5 10h6"/></svg><span>For experts</span></p><div class="xn-b"><p><b>04 · Rings.</b> Inner 400 µm of each square (50 µm edge dropped) in 16 µm bins, banded by distance to the nearest SEA-AD vessel cell (endothelial, pericyte, smooth muscle, VLMC) of the whole section: 0–16, 16–64 (the question), ≥ 64 µm.</p></div></div>
+  <div class="xn p1-x" role="note" aria-label="Technical detail, selected step" aria-live="polite"><p class="xn-k"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5h4M6.6 2.5v3.8L3.2 12.6a1.2 1.2 0 0 0 1 1.9h7.6a1.2 1.2 0 0 0 1-1.9L9.4 6.3V2.5M5 10h6"/></svg><span>Technical detail</span></p><div class="xn-b"><p><b>04 · Rings.</b> Inner 400 µm of each square (50 µm edge dropped) in 16 µm bins, banded by distance to the nearest SEA-AD vessel cell (endothelial, pericyte, smooth muscle, VLMC) of the whole section: 0–16, 16–64 (the question), ≥ 64 µm.</p></div></div>
   <figcaption class="r-fc">
     <p class="r-cap"><b>From 3.9 million molecules to one test.</b> Millions of molecules, 69 squares, an arrow for every molecule, rings around vessels, one fingerprint per donor and depth, then a single test, written down and reviewed before any analysis square was mapped. No clear difference was detected between brains with and without CAA. Select a step for its method detail.</p>
     <p class="r-src">01, 03, 04: one real square of our data, donor H20.33.001, upper square 1 (no CAA); 01 is a 200 µm detail. 02, 05: the real layout of squares and fingerprints. The arrows in 05 (both scaled to unit length) and the curve in 06 are schematic.</p>
   </figcaption>
 </figure>
         </div>
-        <p class="xp-lede">Everything here is drawn from one real square (a donor without CAA): how Laminar reads tissue, from a single molecule to the wide view, and how this study used it.</p>
-        <div class="xn" role="note" aria-label="For experts"><p class="xn-k"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5h4M6.6 2.5v3.8L3.2 12.6a1.2 1.2 0 0 0 1 1.9h7.6a1.2 1.2 0 0 0 1-1.9L9.4 6.3V2.5M5 10h6"/></svg><span>For experts</span></p><div class="xn-b"><p class="xp-lede">Square: donor <b>H20.33.001</b>, upper cortex, no CAA; a small blood vessel crosses its top edge.</p></div></div>
+        <div class="how-intro">
+          <p class="xp-lede">Everything here is drawn from one real square (a donor without CAA): how Laminar reads tissue, from a single molecule to the wide view, and how this study used it.</p>
+          <div class="xn" role="note" aria-label="Technical detail"><p class="xn-k"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5h4M6.6 2.5v3.8L3.2 12.6a1.2 1.2 0 0 0 1 1.9h7.6a1.2 1.2 0 0 0 1-1.9L9.4 6.3V2.5M5 10h6"/></svg><span>Technical detail</span></p><div class="xn-b"><p class="xp-lede">Square: donor <b>H20.33.001</b>, upper cortex, no CAA; a small blood vessel crosses its top edge.</p></div></div>
+        </div>
 
         <div class="tabs-row"><div class="tabs" role="tablist" aria-label="Explainers" data-tabs data-autoplay>
           <button type="button" role="tab" id="tab-xp-1" aria-controls="xpp-1" aria-selected="true"><span>1</span>One arrow per molecule</button>
@@ -410,7 +418,7 @@ window.__get=function(u){var k=K(u);return C[k]||(C[k]=(window.__take(u)||fetch(
       <div class="xp-body">
         <div class="xp-text">
           <div class="xp-plain"><p>Laminar gives every molecule an <span class="gl" data-g="arrow" tabindex="0"><b>arrow</b></span>: a direction that sums up the molecule and its surroundings. We show arrows as colours, so molecules pointing the same way look alike. One gene can point different ways in different cells.</p></div>
-          <div class="xn" role="note" aria-label="For experts"><p class="xn-k"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5h4M6.6 2.5v3.8L3.2 12.6a1.2 1.2 0 0 0 1 1.9h7.6a1.2 1.2 0 0 0 1-1.9L9.4 6.3V2.5M5 10h6"/></svg><span>For experts</span></p><div class="xn-b"><div>
+          <div class="xn" role="note" aria-label="Technical detail"><p class="xn-k"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5h4M6.6 2.5v3.8L3.2 12.6a1.2 1.2 0 0 0 1 1.9h7.6a1.2 1.2 0 0 0 1-1.9L9.4 6.3V2.5M5 10h6"/></svg><span>Technical detail</span></p><div class="xn-b"><div>
           <p>An arrow is a list of 1,024 numbers describing the molecule in its setting: its own gene plus the molecules and cells around it.</p>
           <p class="xp-key" id="xp1-key">The same gene gets different arrows in different places. <b data-n="gene_pair.gene">CD74</b> molecules in the <span data-n="gene_pair.place_a">microglial cell</span> (A) point <b data-n="gene_pair.angle_deg">37°</b> away from <b data-n="gene_pair.gene">CD74</b> molecules in the <span data-n="gene_pair.place_b">endothelial cell</span> (B), <span data-n="gene_pair.dist">63 µm</span> away (the widest such gap in this crop). Within each cell they stay closer: typically <span data-n="gene_pair.within_a">13°</span> apart in A and <span data-n="gene_pair.within_b">13°</span> in B. Two random molecules of the crop are typically <span data-n="gene_pair.random">80°</span> apart.</p>
           </div></div></div>
@@ -446,7 +454,7 @@ window.__get=function(u){var k=K(u);return C[k]||(C[k]=(window.__take(u)||fetch(
         <div class="xp-text">
           <h4>Adding arrows gives a neighbourhood its colour</h4>
           <p>Add up the arrows of every molecule in a patch and you get one arrow for the patch. Its direction sets the patch's colour; bigger patches give smoother maps.</p>
-          <div class="xn" role="note" aria-label="For experts"><p class="xn-k"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5h4M6.6 2.5v3.8L3.2 12.6a1.2 1.2 0 0 0 1 1.9h7.6a1.2 1.2 0 0 0 1-1.9L9.4 6.3V2.5M5 10h6"/></svg><span>For experts</span></p><div class="xn-b"><p>To describe a neighbourhood, add up the arrows of every molecule inside it and keep the direction. Around this <span data-n="discs.what">endothelial cell</span>, a <span data-n="discs.r14">14 µm</span> disc holds <b data-n="discs.n14">253</b> molecules; their summed arrow gets the colour in the first swatch. That is how the explorer's 45, 25 and 14 µm maps are made (the explorer adds up 8 µm patches rather than single molecules; the two agree to a cosine of <span data-n="discs.cos14">0.994</span> here).</p></div></div>
+          <div class="xn" role="note" aria-label="Technical detail"><p class="xn-k"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5h4M6.6 2.5v3.8L3.2 12.6a1.2 1.2 0 0 0 1 1.9h7.6a1.2 1.2 0 0 0 1-1.9L9.4 6.3V2.5M5 10h6"/></svg><span>Technical detail</span></p><div class="xn-b"><p>To describe a neighbourhood, add up the arrows of every molecule inside it and keep the direction. Around this <span data-n="discs.what">endothelial cell</span>, a <span data-n="discs.r14">14 µm</span> disc holds <b data-n="discs.n14">253</b> molecules; their summed arrow gets the colour in the first swatch. That is how the explorer's 45, 25 and 14 µm maps are made (the explorer adds up 8 µm patches rather than single molecules; the two agree to a cosine of <span data-n="discs.cos14">0.994</span> here).</p></div></div>
         </div>
         <div class="xp-fig">
           <div class="xp-pair">
@@ -478,7 +486,7 @@ window.__get=function(u){var k=K(u);return C[k]||(C[k]=(window.__take(u)||fetch(
         <div class="xp-text">
           <h4>69 squares from 18 donors</h4>
           <p>69 squares from 18 donors (10 with CAA, 8 without), all from one brain region: up to two per donor from near the <span class="gl" data-g="layers" tabindex="0">cortex</span> surface and up to two from deeper down.</p>
-          <div class="xn" role="note" aria-label="For experts"><p class="xn-k"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5h4M6.6 2.5v3.8L3.2 12.6a1.2 1.2 0 0 0 1 1.9h7.6a1.2 1.2 0 0 0 1-1.9L9.4 6.3V2.5M5 10h6"/></svg><span>For experts</span></p><div class="xn-b"><p><span data-n="cohort.split">33 from upper and 36 from deep cortex</span>, chosen by the same three layer genes so that like is compared with like.</p></div></div>
+          <div class="xn" role="note" aria-label="Technical detail"><p class="xn-k"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5h4M6.6 2.5v3.8L3.2 12.6a1.2 1.2 0 0 0 1 1.9h7.6a1.2 1.2 0 0 0 1-1.9L9.4 6.3V2.5M5 10h6"/></svg><span>Technical detail</span></p><div class="xn-b"><p><span data-n="cohort.split">33 from upper and 36 from deep cortex</span>, chosen by the same three layer genes so that like is compared with like.</p></div></div>
         </div>
         <div class="xp-fig">
           <div class="xp-cohort" id="xp4-cohort" role="group" aria-label="The 69 squares, one column per donor"></div>
@@ -566,12 +574,12 @@ window.__get=function(u){var k=K(u);return C[k]||(C[k]=(window.__take(u)||fetch(
     </div>
     </div>
     <div class="fa-text a1-text" id="a1-text" role="tabpanel">
-      <div data-for="0"><h4>Each molecule listens to a few neighbours</h4><p>Every molecule hears from up to <b>8</b> molecules picked at random within <b>15 µm</b>, about one cell. Nothing yet tells it where it sits: position reaches it only through who sits next to whom.</p><div class="xn" role="note" aria-label="For experts"><p class="xn-k"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5h4M6.6 2.5v3.8L3.2 12.6a1.2 1.2 0 0 0 1 1.9h7.6a1.2 1.2 0 0 0 1-1.9L9.4 6.3V2.5M5 10h6"/></svg><span>For experts</span></p><div class="xn-b"><p>Molecular graph: up to 8 source molecules picked at random within 15 µm (graph attention).</p></div></div></div>
-      <div data-for="1" hidden><h4>The tissue is cut into 16 µm squares</h4><p>Each 16 µm square, about one cell wide, condenses the molecules inside it into <b>4</b> short summaries.</p><div class="xn" role="note" aria-label="For experts"><p class="xn-k"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5h4M6.6 2.5v3.8L3.2 12.6a1.2 1.2 0 0 0 1 1.9h7.6a1.2 1.2 0 0 0 1-1.9L9.4 6.3V2.5M5 10h6"/></svg><span>For experts</span></p><div class="xn-b"><p>Leaf tiles s₀ = 16 µm; K = 4 learned summary tokens per tile (pooling by attention).</p></div></div></div>
-      <div data-for="2" hidden><h4>Summaries of summaries</h4><p>Four squares make one twice as wide: <b>32, 64, 128 µm</b>, and on up to <b>1,024 µm</b>, wider than this whole picture. At every size each square also compares notes with the eight around it.</p><div class="xn" role="note" aria-label="For experts"><p class="xn-k"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5h4M6.6 2.5v3.8L3.2 12.6a1.2 1.2 0 0 0 1 1.9h7.6a1.2 1.2 0 0 0 1-1.9L9.4 6.3V2.5M5 10h6"/></svg><span>For experts</span></p><div class="xn-b"><p>Quadtree levels ℓ = 0…6 (16 µm to 1,024 µm); Neighborhood Attention over each tile's 3 × 3 neighbourhood at every level.</p></div></div></div>
-      <div data-for="3" hidden><h4>The wide view comes back to each molecule</h4><p>Each molecule reads the <b>4</b> squares nearest to it at each of the four smallest sizes (16, 32, 64 and 128 µm), all in one step. Closer squares weigh more: thicker lines, brighter outlines.</p><div class="xn" role="note" aria-label="For experts"><p class="xn-k"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5h4M6.6 2.5v3.8L3.2 12.6a1.2 1.2 0 0 0 1 1.9h7.6a1.2 1.2 0 0 0 1-1.9L9.4 6.3V2.5M5 10h6"/></svg><span>For experts</span></p><div class="xn-b"><p>Readout: one attention over the 2 × 2 nearest tiles at levels 0–3 with bilinear weights (released code; the paper's table lists three readout levels). Drawn weights are the bilinear position weights; the learned attention is not drawn.</p></div></div></div>
-      <div data-for="4" hidden><h4>One arrow</h4><p>The molecule's own signal plus everything it read become its <b>arrow</b>, shown as its colour. The grid is then shifted and the tissue read again: our runs average <b>8</b> placements, so no molecule depends on where a square's edge fell.</p><div class="xn" role="note" aria-label="For experts"><p class="xn-k"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5h4M6.6 2.5v3.8L3.2 12.6a1.2 1.2 0 0 0 1 1.9h7.6a1.2 1.2 0 0 0 1-1.9L9.4 6.3V2.5M5 10h6"/></svg><span>For experts</span></p><div class="xn-b"><p>z = unit(W<sub>r</sub>u + W<sub>o</sub>c); 8 shifted placements averaged on an 8 µm lattice.</p></div></div></div>
-      <div data-for="5" hidden><h4>How our study used it</h4><p>We sorted the tissue by distance to the nearest vessel cell: the vessel itself (<b>0–16 µm</b>), the <b>ring</b> around it (<b>16–64 µm</b>, the question), and tissue farther away (<b>≥ 64 µm</b>). The ring spans the same scales as Laminar's 16, 32 and 64 µm squares.</p><div class="xn" role="note" aria-label="For experts"><p class="xn-k"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5h4M6.6 2.5v3.8L3.2 12.6a1.2 1.2 0 0 0 1 1.9h7.6a1.2 1.2 0 0 0 1-1.9L9.4 6.3V2.5M5 10h6"/></svg><span>For experts</span></p><div class="xn-b"><p>Upper plane: this square's own 16 µm analysis patches, banded by the study's code (distance to the nearest SEA-AD vessel cell); above the dashed line is the 50 µm edge strip the analysis leaves out. Molecules: each coloured by its own distance.</p></div></div></div>
+      <div data-for="0"><h4>Each molecule listens to a few neighbours</h4><p>Every molecule hears from up to <b>8</b> molecules picked at random within <b>15 µm</b>, about one cell. Nothing yet tells it where it sits: position reaches it only through who sits next to whom.</p><div class="xn" role="note" aria-label="Technical detail"><p class="xn-k"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5h4M6.6 2.5v3.8L3.2 12.6a1.2 1.2 0 0 0 1 1.9h7.6a1.2 1.2 0 0 0 1-1.9L9.4 6.3V2.5M5 10h6"/></svg><span>Technical detail</span></p><div class="xn-b"><p>Molecular graph: up to 8 source molecules picked at random within 15 µm (graph attention).</p></div></div></div>
+      <div data-for="1" hidden><h4>The tissue is cut into 16 µm squares</h4><p>Each 16 µm square, about one cell wide, condenses the molecules inside it into <b>4</b> short summaries.</p><div class="xn" role="note" aria-label="Technical detail"><p class="xn-k"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5h4M6.6 2.5v3.8L3.2 12.6a1.2 1.2 0 0 0 1 1.9h7.6a1.2 1.2 0 0 0 1-1.9L9.4 6.3V2.5M5 10h6"/></svg><span>Technical detail</span></p><div class="xn-b"><p>Leaf tiles s₀ = 16 µm; K = 4 learned summary tokens per tile (pooling by attention).</p></div></div></div>
+      <div data-for="2" hidden><h4>Summaries of summaries</h4><p>Four squares make one twice as wide: <b>32, 64, 128 µm</b>, and on up to <b>1,024 µm</b>, wider than this whole picture. At every size each square also compares notes with the eight around it.</p><div class="xn" role="note" aria-label="Technical detail"><p class="xn-k"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5h4M6.6 2.5v3.8L3.2 12.6a1.2 1.2 0 0 0 1 1.9h7.6a1.2 1.2 0 0 0 1-1.9L9.4 6.3V2.5M5 10h6"/></svg><span>Technical detail</span></p><div class="xn-b"><p>Quadtree levels ℓ = 0…6 (16 µm to 1,024 µm); Neighborhood Attention over each tile's 3 × 3 neighbourhood at every level.</p></div></div></div>
+      <div data-for="3" hidden><h4>The wide view comes back to each molecule</h4><p>Each molecule reads the <b>4</b> squares nearest to it at each of the four smallest sizes (16, 32, 64 and 128 µm), all in one step. Closer squares weigh more: thicker lines, brighter outlines.</p><div class="xn" role="note" aria-label="Technical detail"><p class="xn-k"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5h4M6.6 2.5v3.8L3.2 12.6a1.2 1.2 0 0 0 1 1.9h7.6a1.2 1.2 0 0 0 1-1.9L9.4 6.3V2.5M5 10h6"/></svg><span>Technical detail</span></p><div class="xn-b"><p>Readout: one attention over the 2 × 2 nearest tiles at levels 0–3 with bilinear weights (released code; the paper's table lists three readout levels). Drawn weights are the bilinear position weights; the learned attention is not drawn.</p></div></div></div>
+      <div data-for="4" hidden><h4>One arrow</h4><p>The molecule's own signal plus everything it read become its <b>arrow</b>, shown as its colour. The grid is then shifted and the tissue read again: our runs average <b>8</b> placements, so no molecule depends on where a square's edge fell.</p><div class="xn" role="note" aria-label="Technical detail"><p class="xn-k"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5h4M6.6 2.5v3.8L3.2 12.6a1.2 1.2 0 0 0 1 1.9h7.6a1.2 1.2 0 0 0 1-1.9L9.4 6.3V2.5M5 10h6"/></svg><span>Technical detail</span></p><div class="xn-b"><p>z = unit(W<sub>r</sub>u + W<sub>o</sub>c); 8 shifted placements averaged on an 8 µm lattice.</p></div></div></div>
+      <div data-for="5" hidden><h4>How our study used it</h4><p>We sorted the tissue by distance to the nearest vessel cell: the vessel itself (<b>0–16 µm</b>), the <b>ring</b> around it (<b>16–64 µm</b>, the question), and tissue farther away (<b>≥ 64 µm</b>). The ring spans the same scales as Laminar's 16, 32 and 64 µm squares.</p><div class="xn" role="note" aria-label="Technical detail"><p class="xn-k"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5h4M6.6 2.5v3.8L3.2 12.6a1.2 1.2 0 0 0 1 1.9h7.6a1.2 1.2 0 0 0 1-1.9L9.4 6.3V2.5M5 10h6"/></svg><span>Technical detail</span></p><div class="xn-b"><p>Upper plane: this square's own 16 µm analysis patches, banded by the study's code (distance to the nearest SEA-AD vessel cell); above the dashed line is the 50 µm edge strip the analysis leaves out. Molecules: each coloured by its own distance.</p></div></div></div>
     </div>
     <div class="fa-follow" hidden aria-hidden="true"><div class="z2-text"></div></div>
           </div>
@@ -582,7 +590,7 @@ window.__get=function(u){var k=K(u);return C[k]||(C[k]=(window.__take(u)||fetch(
         <div class="xp-text">
           <h4>Find similar compares directions</h4>
           <div class="xp-plain"><p>Find similar scores how closely two patches point the same way: 1 is identical, 0 is no more alike than average tissue. From this vessel cell, the square's other vessel cells score high and ordinary cells about 0.</p></div>
-          <div class="xn" role="note" aria-label="For experts"><p class="xn-k"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5h4M6.6 2.5v3.8L3.2 12.6a1.2 1.2 0 0 0 1 1.9h7.6a1.2 1.2 0 0 0 1-1.9L9.4 6.3V2.5M5 10h6"/></svg><span>For experts</span></p><div class="xn-b"><div>
+          <div class="xn" role="note" aria-label="Technical detail"><p class="xn-k"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5h4M6.6 2.5v3.8L3.2 12.6a1.2 1.2 0 0 0 1 1.9h7.6a1.2 1.2 0 0 0 1-1.9L9.4 6.3V2.5M5 10h6"/></svg><span>Technical detail</span></p><div class="xn-b"><div>
           <p>Score = cosine between the two 14 µm-disc descriptions after subtracting the average neighbourhood.</p>
           <p class="xp-key">Picked from the 14 µm neighbourhood of the same vessel cell, the other <span data-n="search.vessel_n">19</span> labelled vessel cells in this square score <b data-n="search.vessel_mean">0.68</b> on average; the <span data-n="search.non_vessel_n">242</span> other labelled cells score <b data-n="search.non_vessel_mean">−0.07</b>.</p>
           </div></div></div>
@@ -612,13 +620,13 @@ window.__get=function(u){var k=K(u);return C[k]||(C[k]=(window.__take(u)||fetch(
       <div class="xp-body second xp-rules">
         <div class="xp-text">
           <h4>How the squares were chosen</h4>
-          <div class="xn" role="note" aria-label="For experts"><p class="xn-k"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5h4M6.6 2.5v3.8L3.2 12.6a1.2 1.2 0 0 0 1 1.9h7.6a1.2 1.2 0 0 0 1-1.9L9.4 6.3V2.5M5 10h6"/></svg><span>For experts</span></p><div class="xn-b"><div>
+          <div class="xn" role="note" aria-label="Technical detail"><p class="xn-k"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5h4M6.6 2.5v3.8L3.2 12.6a1.2 1.2 0 0 0 1 1.9h7.6a1.2 1.2 0 0 0 1-1.9L9.4 6.3V2.5M5 10h6"/></svg><span>Technical detail</span></p><div class="xn-b"><div>
             <p>Every section is middle temporal gyrus (SEA-AD MERFISH). Candidates are 500 µm tiles on a 250 µm grid with at least 95% of their 50 µm sub-bins holding tissue, a MOG (white-matter gene) share of at most 4% and at least half the section's median density. Each candidate's CUX2 : RORB : FEZF2 profile is compared with two cohort-wide targets: upper, the median profile of the 25% most CUX2-rich candidates (<span data-n="where.up">0.80 : 0.14 : 0.05</span>), and deep, that of the 25% most FEZF2-rich (<span data-n="where.dp">0.10 : 0.32 : 0.56</span>). Each donor gets up to two of each, the closest within a profile distance of 0.15 and at least 1 mm apart.</p>
             <p>Where SEA-AD gives a layer, upper squares are <span data-n="where.up_l23">90%</span> layer 2/3 and <span data-n="where.up_l1">10%</span> layer 1 (cells in <span data-n="where.up_sq">14 of 33</span> squares); deep squares are <span data-n="where.dp_l6">55%</span> layer 6, <span data-n="where.dp_l5">40%</span> layer 5 and <span data-n="where.dp_l4">4%</span> layer 4 (<span data-n="where.dp_sq">25 of 36</span>). Median depth below the pia, where SEA-AD gives it: <span data-n="where.up_depth">930 µm</span> for upper cells, <span data-n="where.dp_depth">2,590 µm</span> for deep cells.</p>
           </div></div></div>
         </div>
       </div>
-      <div class="xp-body second">
+      <div class="xp-body second xp-bands">
         <div class="xp-text">
           <p class="xp-plain">We sort every spot by its distance from the nearest vessel cell into three bands: the vessel itself, the ring around it (this study's subject), and tissue farther away.</p>
           <div class="xp-steps" role="tablist" aria-label="Stages" id="xp4-steps">
@@ -633,6 +641,7 @@ window.__get=function(u){var k=K(u);return C[k]||(C[k]=(window.__take(u)||fetch(
             <div data-for="2" hidden><h4>Three bands</h4><p><span class="band-dot b0"></span><b>Vessel cell</b>, 0–16 µm: mostly the vessel cell itself (<span data-n="bands.g_vessel">32</span> patches here). <span class="band-dot b1"></span><b>Niche</b>, 16–64 µm: the tissue around the vessel, the question of this study (<span data-n="bands.g_niche">304</span>). <span class="band-dot b2"></span><b>Far</b>, 64 µm or more: the comparison tissue (<span data-n="bands.g_far">224</span>).</p></div>
             <div data-for="3" hidden><h4>One fingerprint per donor</h4><p>Arrows add up, so a donor's niche patches make one niche arrow and the far patches one far arrow. The fingerprint is niche minus far: how tissue around vessels differs from tissue away from them, in that person. Here the two look much alike, so the fingerprint is a small difference. That is why we compare it across donors, not by eye.</p></div>
           </div>
+          <div class="xn xn-src" role="note" aria-label="Method and sources"><p class="xn-k"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5h4M6.6 2.5v3.8L3.2 12.6a1.2 1.2 0 0 0 1 1.9h7.6a1.2 1.2 0 0 0 1-1.9L9.4 6.3V2.5M5 10h6"/></svg><span>Method and sources</span></p><div class="xn-b"><p class="xp-note">Bands are computed with the study's own analysis code (edge 50 µm, SEA-AD vessel cells of the whole section) on this square. The full rules, including the secondary tests and their correction, are in the <a href="https://github.com/deriseis/caa-tissue-explorer/blob/main/analysis/vessel-niche/README.md" rel="noopener">analysis plan</a>.</p></div></div>
         </div>
         <div class="xp-fig">
           <figure class="xp-panel wide">
@@ -642,11 +651,11 @@ window.__get=function(u){var k=K(u);return C[k]||(C[k]=(window.__take(u)||fetch(
           <div class="xp-swatches" id="xp4-sw"></div>
         </div>
       </div>
-      <div class="xp-body second">
+      <div class="xp-body second xp-test">
         <div class="xp-text">
           <h4>The test, written down first</h4>
           <div class="xp-plain"><p>Each donor gets a fingerprint: ring minus far tissue. We ask whether the CAA fingerprints differ from the others by more than chance would give. To judge chance, we <span class="gl" data-g="perm" tabindex="0">shuffle the CAA labels among donors</span> thousands of times and count how often a gap this big appears anyway.</p></div>
-          <div class="xn" role="note" aria-label="For experts"><p class="xn-k"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5h4M6.6 2.5v3.8L3.2 12.6a1.2 1.2 0 0 0 1 1.9h7.6a1.2 1.2 0 0 0 1-1.9L9.4 6.3V2.5M5 10h6"/></svg><span>For experts</span></p><div class="xn-b"><div>
+          <div class="xn" role="note" aria-label="Technical detail"><p class="xn-k"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5h4M6.6 2.5v3.8L3.2 12.6a1.2 1.2 0 0 0 1 1.9h7.6a1.2 1.2 0 0 0 1-1.9L9.4 6.3V2.5M5 10h6"/></svg><span>Technical detail</span></p><div class="xn-b"><div>
           <p>Average the fingerprints of the CAA donors, and of the donors without CAA, and measure how far apart the two averages are (upper and deep cortex each, added into one number). Then ask how often a gap that large turns up by chance: shuffle the CAA and no-CAA labels among the 18 donors <b>9,999</b> times, measure the gap each time, and count.</p>
           <p>Pre-specified: written down, dated and reviewed before the Laminar run began, so before any of the 69 squares was mapped, then frozen by a file fingerprint early in the overnight run, before the analysis had been run on any square. To count as a lead it must also hold after adjusting, one at a time, for Alzheimer's change, APOE4 and two data-quality measures; with labels shuffled only within the same Alzheimer's level or APOE4 status; and with vessels found from vessel genes instead of SEA-AD's labels.</p>
           </div></div></div>
@@ -660,10 +669,11 @@ window.__get=function(u){var k=K(u);return C[k]||(C[k]=(window.__take(u)||fetch(
           <p class="xp-fine">A diagram of the procedure only: the chips are the real donors and their real CAA labels, but no fingerprint or result is drawn. The real test and its result are in the Results section.</p>
         </div>
       </div>
-      <div class="xn xn-src" role="note" aria-label="Method and sources"><p class="xn-k"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5h4M6.6 2.5v3.8L3.2 12.6a1.2 1.2 0 0 0 1 1.9h7.6a1.2 1.2 0 0 0 1-1.9L9.4 6.3V2.5M5 10h6"/></svg><span>Method and sources</span></p><div class="xn-b"><p class="xp-note">Bands are computed with the study's own analysis code (edge 50 µm, SEA-AD vessel cells of the whole section) on this square. The full rules, including the secondary tests and their correction, are in the <a href="https://github.com/deriseis/caa-tissue-explorer/blob/main/analysis/vessel-niche/README.md" rel="noopener">analysis plan</a>.</p></div></div>
-      <div class="xn xn-src" role="note" aria-label="Method and sources"><p class="xn-k"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5h4M6.6 2.5v3.8L3.2 12.6a1.2 1.2 0 0 0 1 1.9h7.6a1.2 1.2 0 0 0 1-1.9L9.4 6.3V2.5M5 10h6"/></svg><span>Method and sources</span></p><div class="xn-b"><p class="xp-note"><b>One arrow per molecule.</b> Arrows are per-molecule Laminar vectors from a re-run of this square with the study's settings; summed per 8 µm patch they match the stored field (cosine <span data-n="check.cos_min">0.999999</span> or better on all <span data-n="check.bins">6,439</span> patches). Angles use all 1,024 numbers. The globe uses only the three directions of the colour rule (<span data-n="detail.share">9%</span> of each arrow's squared length, median), so it is a sketch: its angles follow the true ones loosely (correlation <span data-n="detail.fid">0.57</span> over 20,000 random pairs); the A–B angle is measured in full.</p></div></div>
-      <div class="xn xn-src" role="note" aria-label="Method and sources"><p class="xn-k"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5h4M6.6 2.5v3.8L3.2 12.6a1.2 1.2 0 0 0 1 1.9h7.6a1.2 1.2 0 0 0 1-1.9L9.4 6.3V2.5M5 10h6"/></svg><span>Method and sources</span></p><div class="xn-b"><p class="xp-note"><b>From close-up to wide view.</b> A concept diagram of Laminar's encoder, simplified from the paper and the released code: a molecular graph (up to 8 neighbours within 15 µm), a quadtree of squares from 16 µm to 1,024 µm with 4 summary tokens per square and attention over each square's 3 × 3 neighbourhood, and a readout that attends to the 2 × 2 nearest squares at the four finest levels with bilinear weights (as in the released code; the paper's table lists three readout levels). Layer counts and the learned weights are not drawn.</p></div></div>
-      <div class="xn xn-src" role="note" aria-label="Method and sources"><p class="xn-k"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5h4M6.6 2.5v3.8L3.2 12.6a1.2 1.2 0 0 0 1 1.9h7.6a1.2 1.2 0 0 0 1-1.9L9.4 6.3V2.5M5 10h6"/></svg><span>Method and sources</span></p><div class="xn-b"><p class="xp-note"><b>Arrows to maps.</b> Disc sums use every molecule's own arrow; the explorer's maps weight each 8 µm patch by the share of it inside the disc. Find similar describes every place by its 14 µm disc, in 32 fixed directions of Laminar's 1,024 (fitted once on all 69 squares), minus the average direction, exactly as the explorer does; these numbers come from the explorer's own data for this square.</p></div></div>
+      <div class="xp-notes">
+        <div class="xn xn-src" role="note" aria-label="Method and sources"><p class="xn-k"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5h4M6.6 2.5v3.8L3.2 12.6a1.2 1.2 0 0 0 1 1.9h7.6a1.2 1.2 0 0 0 1-1.9L9.4 6.3V2.5M5 10h6"/></svg><span>Method and sources</span></p><div class="xn-b"><p class="xp-note"><b>One arrow per molecule.</b> Arrows are per-molecule Laminar vectors from a re-run of this square with the study's settings; summed per 8 µm patch they match the stored field (cosine <span data-n="check.cos_min">0.999999</span> or better on all <span data-n="check.bins">6,439</span> patches). Angles use all 1,024 numbers. The globe uses only the three directions of the colour rule (<span data-n="detail.share">9%</span> of each arrow's squared length, median), so it is a sketch: its angles follow the true ones loosely (correlation <span data-n="detail.fid">0.57</span> over 20,000 random pairs); the A–B angle is measured in full.</p></div></div>
+        <div class="xn xn-src" role="note" aria-label="Method and sources"><p class="xn-k"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5h4M6.6 2.5v3.8L3.2 12.6a1.2 1.2 0 0 0 1 1.9h7.6a1.2 1.2 0 0 0 1-1.9L9.4 6.3V2.5M5 10h6"/></svg><span>Method and sources</span></p><div class="xn-b"><p class="xp-note"><b>From close-up to wide view.</b> A concept diagram of Laminar's encoder, simplified from the paper and the released code: a molecular graph (up to 8 neighbours within 15 µm), a quadtree of squares from 16 µm to 1,024 µm with 4 summary tokens per square and attention over each square's 3 × 3 neighbourhood, and a readout that attends to the 2 × 2 nearest squares at the four finest levels with bilinear weights (as in the released code; the paper's table lists three readout levels). Layer counts and the learned weights are not drawn.</p></div></div>
+        <div class="xn xn-src" role="note" aria-label="Method and sources"><p class="xn-k"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5h4M6.6 2.5v3.8L3.2 12.6a1.2 1.2 0 0 0 1 1.9h7.6a1.2 1.2 0 0 0 1-1.9L9.4 6.3V2.5M5 10h6"/></svg><span>Method and sources</span></p><div class="xn-b"><p class="xp-note"><b>Arrows to maps.</b> Disc sums use every molecule's own arrow; the explorer's maps weight each 8 µm patch by the share of it inside the disc. Find similar describes every place by its 14 µm disc, in 32 fixed directions of Laminar's 1,024 (fitted once on all 69 squares), minus the average direction, exactly as the explorer does; these numbers come from the explorer's own data for this square.</p></div></div>
+      </div>
         </article>
         <p class="xp-src">The Laminar figures follow Laminar's method (Heidari et al., <a href="https://arxiv.org/abs/2612.12003" rel="noopener">arXiv:2612.12003</a>, 2026; weights © DKFZ, CC BY-NC 4.0). Drawings and the study figure: ours.</p>
         <div class="sq-cta" id="squares">
@@ -682,11 +692,12 @@ window.__get=function(u){var k=K(u);return C[k]||(C[k]=(window.__take(u)||fetch(
           <p class="res-tag">Result · run once on all 69 squares, 22 December 2026; main result recomputed by a separate review step before publication</p>
 
           <!-- plain -->
-          <div>
+          <div class="res-plain">
             <p class="res-lead">Does the <span class="gl" data-g="niche" tabindex="0">ring of tissue 16 to 64 µm</span> from a blood vessel (about one to five cell-widths out) look different to Laminar in brains with CAA? Across 18 donors (10 with CAA, 8 without), we detected no clear difference.</p>
             <div class="res-block">
               <h3>The test</h3>
               <p>One test, written down before any of the 69 squares was mapped, gave <span class="gl" data-g="p" tabindex="0"><b>p = 0.74</b></span>. None of the 41 follow-up tests held up after correcting for how many were run.</p>
+              <p class="res-note">The analysis also produced per-gene tables, which the plan treats as descriptive and which were not among the 41 tests. One row of 790 stood out: in deep cortex, the gene CALB1 made up a larger share of the molecules in CAA brains (about 1.7 times). It was no more common near vessels than far from them, it rests on about 20 molecules per brain, and it does not hold up when all the gene rows are counted together. We list it so the record is complete; it is not a result.</p>
               <div class="res-fig" data-slot="r1">
 <!-- R1 · the shuffle test (Results). Needs css/fig-r.css + js/fig-r.js. Data: data/figures/result.json -->
 <figure class="r-fg" data-fig="r1" aria-label="The shuffle test: 9,999 label shuffles against the real gap, and every re-run of the test">
@@ -712,7 +723,7 @@ window.__get=function(u){var k=K(u);return C[k]||(C[k]=(window.__take(u)||fetch(
       <a class="r-csv" href="data/figures/r1-gates.csv" download aria-label="Data for the re-run p values, CSV">Data (CSV)</a>
     </div>
   </div>
-  <div class="xn" role="note" aria-label="For experts"><p class="xn-k"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5h4M6.6 2.5v3.8L3.2 12.6a1.2 1.2 0 0 0 1 1.9h7.6a1.2 1.2 0 0 0 1-1.9L9.4 6.3V2.5M5 10h6"/></svg><span>For experts</span></p><div class="xn-b"><p>Gap = squared distance between the CAA and control average fingerprints (unit ring arrow minus unit far arrow, per donor and depth), upper + deep cortex added. Re-drawn from the saved band sums with the study's seed (0), the shuffles reproduce the published gap 0.006416, shuffled median 0.008227 and p = 0.738 exactly: p = (7,377 + 1) / (9,999 + 1), with 2 exact ties. Bins of 0.0005; in the real gap's bin, 120 of its 662 shuffles are at or above it (the light part).</p><p>Re-runs, from the study's gate results: Freedman-Lane adjustment for ADNC, APOE4, retention or log molecules per tile; stratified permutation within ADNC or APOE4 groups; vessels found from the molecules alone; and the smallest family-wise corrected p among the 41 secondary tests (bins and cells; upper, deep, both; 7 features).</p></div></div>
+  <div class="xn" role="note" aria-label="Technical detail"><p class="xn-k"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5h4M6.6 2.5v3.8L3.2 12.6a1.2 1.2 0 0 0 1 1.9h7.6a1.2 1.2 0 0 0 1-1.9L9.4 6.3V2.5M5 10h6"/></svg><span>Technical detail</span></p><div class="xn-b"><p>Gap = squared distance between the CAA and control average fingerprints (unit ring arrow minus unit far arrow, per donor and depth), upper + deep cortex added. Re-drawn from the saved band sums with the study's seed (0), the shuffles reproduce the published gap 0.006416, shuffled median 0.008227 and p = 0.738 exactly: p = (7,377 + 1) / (9,999 + 1), with 2 exact ties. Bins of 0.0005; in the real gap's bin, 120 of its 662 shuffles are at or above it (the light part).</p><p>Re-runs, from the study's gate results: Freedman-Lane adjustment for ADNC, APOE4, retention or log molecules per tile; stratified permutation within ADNC or APOE4 groups; vessels found from the molecules alone; and the smallest family-wise corrected p among the 41 secondary tests (bins and cells; upper, deep, both; 7 features).</p></div></div>
 </figure>
               </div>
             </div>
@@ -739,7 +750,6 @@ window.__get=function(u){var k=K(u);return C[k]||(C[k]=(window.__take(u)||fetch(
       <p class="r-cap"><b>Laminar sees the vessel; the ring is close to ordinary tissue.</b> Each dot is one donor at one depth: how different a band around the vessels looks from tissue far from any vessel. The vessel band stands out clearly. The inner half of the ring (16–32 µm) is about twentyfold lower. We did not compute a random-spot level for each half, so the halves cannot be compared with the whole-ring level directly. A difference in the ring would have needed the orange dots to sit apart from the teal ones; they overlap widely, and the secondary tests on these same features found nothing either.</p>
       <a class="r-csv" href="data/figures/r2-falloff.csv" download aria-label="Data for the distance fall-off, CSV">Data (CSV)</a>
     </div>
-    <div class="xn" role="note" aria-label="For experts"><p class="xn-k"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5h4M6.6 2.5v3.8L3.2 12.6a1.2 1.2 0 0 0 1 1.9h7.6a1.2 1.2 0 0 0 1-1.9L9.4 6.3V2.5M5 10h6"/></svg><span>For experts</span></p><div class="xn-b"><p>18 donors, upper and deep cortex; one CAA donor has no upper square: 35 rows. Difference = cosine distance between the summed Laminar arrows of the band and of far tissue (≥ 64 µm) in the same donor and depth. Random spots = the same distance measured from random pseudo-vessel points instead of vessel cells (vessel band: its own floor; ring: one floor for the whole 16–64 µm ring; separate floors for the two halves were not computed). Medians across 35 rows: 0.296, 0.0155, 0.0065; whole ring 0.0067. The inner half sits above the whole-ring floor in all 35 rows and the outer half in 19 of 35, but a smaller region differs more from far tissue by sampling alone, so this is not evidence of signal; vessel cells spilling over is an untested guess. Source: the study's donor table (analysis/vessel-niche/results/all-tiles/bins/donors.csv).</p></div></div>
   </figcaption>
 </figure>
               </div>
@@ -758,10 +768,10 @@ window.__get=function(u){var k=K(u);return C[k]||(C[k]=(window.__take(u)||fetch(
       <p class="r-cap"><b>The vessel stands out in every donor; the ring barely beats random spots.</b> Each dot shows how much more a band differs from far tissue than the same band drawn around random spots; at 1× it is no more special than anywhere else. Laminar finds the vessel cells themselves in all 35 rows, 13 times above random spots at the median and never less than 3.3 times. The ring, the part the test compared, sits at about the random level: just above it in 20 rows, below it in 15. CAA (10 of 19 rows above) and control (10 of 16) look alike, so this measure had little vessel-specific ring signal to work with.</p>
       <a class="r-csv" href="data/figures/r2b-floor.csv" download aria-label="Data for signal above random spots, CSV">Data (CSV)</a>
     </div>
-    <div class="xn" role="note" aria-label="For experts"><p class="xn-k"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5h4M6.6 2.5v3.8L3.2 12.6a1.2 1.2 0 0 0 1 1.9h7.6a1.2 1.2 0 0 0 1-1.9L9.4 6.3V2.5M5 10h6"/></svg><span>For experts</span></p><div class="xn-b"><p>Ratio = cosine distance of the band to far tissue (≥ 64 µm) ÷ the same distance with random pseudo-vessel points (the study's floor), per donor and depth; 35 rows (18 donors × 2 depths, one CAA donor without an upper square). Source: the study's donor table (analysis/vessel-niche/results/all-tiles/bins/donors.csv).</p></div></div>
   </figcaption>
 </figure>
               </div>
+              <div class="xn" role="note" aria-label="Technical detail"><p class="xn-k"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5h4M6.6 2.5v3.8L3.2 12.6a1.2 1.2 0 0 0 1 1.9h7.6a1.2 1.2 0 0 0 1-1.9L9.4 6.3V2.5M5 10h6"/></svg><span>Technical detail</span></p><div class="xn-b"><div class="res-figs-x"><p><b>Laminar sees the vessel (difference from far tissue).</b> 18 donors, upper and deep cortex; one CAA donor has no upper square: 35 rows. Difference = cosine distance between the summed Laminar arrows of the band and of far tissue (≥ 64 µm) in the same donor and depth. Random spots = the same distance measured from random pseudo-vessel points instead of vessel cells (vessel band: its own floor; ring: one floor for the whole 16–64 µm ring; separate floors for the two halves were not computed). Medians across 35 rows: 0.296, 0.0155, 0.0065; whole ring 0.0067. The inner half sits above the whole-ring floor in all 35 rows and the outer half in 19 of 35, but a smaller region differs more from far tissue by sampling alone, so this is not evidence of signal; vessel cells spilling over is an untested guess. Source: the study's donor table (analysis/vessel-niche/results/all-tiles/bins/donors.csv).</p><p><b>The vessel stands out in every donor (against random spots).</b> Ratio = cosine distance of the band to far tissue (≥ 64 µm) ÷ the same distance with random pseudo-vessel points (the study's floor), per donor and depth; 35 rows (18 donors × 2 depths, one CAA donor without an upper square). Source: the study's donor table (analysis/vessel-niche/results/all-tiles/bins/donors.csv).</p></div></div></div>
             </div>
             </div>
             <div class="res-block">
@@ -771,14 +781,16 @@ window.__get=function(u){var k=K(u);return C[k]||(C[k]=(window.__take(u)||fetch(
           </div>
 
           <!-- expert (source: the study's findings file, section 8) -->
-          <div class="xn" role="note" aria-label="For experts"><p class="xn-k"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5h4M6.6 2.5v3.8L3.2 12.6a1.2 1.2 0 0 0 1 1.9h7.6a1.2 1.2 0 0 0 1-1.9L9.4 6.3V2.5M5 10h6"/></svg><span>For experts</span></p><div class="xn-b"><div>
+          <div class="xn" role="note" aria-label="Technical detail"><p class="xn-k"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5h4M6.6 2.5v3.8L3.2 12.6a1.2 1.2 0 0 0 1 1.9h7.6a1.2 1.2 0 0 0 1-1.9L9.4 6.3V2.5M5 10h6"/></svg><span>Technical detail</span></p><div class="xn-b"><div>
             <div class="res-grid res-grid-x">
               <div><h3>What was run</h3>
                 <p>Run once, 2026-12-22, 13:17–13:18, with the pinned settings (all 69 tiles, 0 missing, edge 50 µm, 9,999 donor-label permutations, seed 0). The plan was written down, dated and reviewed before the Laminar run began, so before any of the 69 squares was mapped; its analysis files were frozen by SHA-256 fingerprints early in the overnight run, before the analysis had been run on any square, and still matched at the test run, except the tile-runner script (a logged memory-guard change; the last two tiles were finished by a second runner with the same Laminar settings). A separate review step recomputed the primary statistic and the unadjusted and stratified p values with its own code from the stored fields (full enumeration of all 43,758 labellings: p = 0.740). The four Freedman-Lane p values were not rebuilt and Laminar was not re-run.</p>
                 <p>Before the plan was written, two Laminar test crops had been run (one from a CAA donor) and a cell-count comparison from SEA-AD's labels had been made (27 donors, 63 tests, none surviving correction; smallest q 0.078). Neither used the 69 squares' Laminar maps or the ring measure.</p></div>
               <div>
                 <h3>Secondary</h3>
-                <p>41 tests (bins and cells; upper, deep, both; 7 features): smallest raw p 0.072 (upper vessel-cell excess, bins), family-wise p 0.66. Across all 210 rows (main plus 4 sensitivity passes) one raw p fell below 0.05 (drop-worst-quality, cells, deep, niche excess: 0.037). The rows overlap heavily (same donors, nested measures), so this is what no effect looks like.</p></div>
+                <p>41 tests (bins and cells; upper, deep, both; 7 features): smallest raw p 0.072 (upper vessel-cell excess, bins), family-wise p 0.66. Across all 210 rows of the results table (main plus 4 sensitivity passes) one raw p fell below 0.05 (drop-worst-quality, cells, deep, niche excess: 0.037). The rows overlap heavily (same donors, nested measures), so this is what no effect looks like.</p></div>
+              <div><h3>Gene tables</h3>
+                <p>Descriptive, outside the lead rule; first examined on 23 December, after publication. Bins, deep, CALB1 share of ring molecules: CAA 0.00084 vs control 0.00049, Mann–Whitney p = 0.00018, BH q = 0.025 within its family of 137 genes (1 of 790 rows; BH was not applied across the 6 families). Cells unit, same comparison: p = 0.002, q = 0.28. Ring-vs-far enrichment: p = 0.24. Whole-box share: p = 0.012. Median 18.5 CALB1 molecules per donor in the ring. Max-statistic donor-label permutation across all 790 rows: p = 0.11 (exact enumeration). q = 0.17 without the three lowest-quality donors. Not covariate-adjusted. Read as a possible donor-level composition difference, not a vessel-neighbourhood change; not a lead. Script and output: analysis/vessel-niche/review-19/.</p></div>
               <div><h3>Positive control</h3>
                 <p>The vessel band (0–16 µm) sits at cosine distance 0.07–0.73 from far tissue (both figures above). The niche ring (16–64 µm) beat its floor in only 20 of 35 rows (median excess about 0.0004). Its inner half (16–32 µm) leans slightly toward the vessel signal (34 of 35 rows, about 11% of the way; most likely vessel cells spilling into the next square), the outer half hardly at all (about 1%).</p></div>
               <div><h3>Depth control</h3>
@@ -811,196 +823,200 @@ window.__get=function(u){var k=K(u);return C[k]||(C[k]=(window.__take(u)||fetch(
         <div class="lim-fig" data-slot="r3">
 <!-- R3 · the 18 donors, APOE4 imbalance (Limits, next to the APOE4 line). Static HTML; needs css/fig-r.css only. -->
 <figure class="r-fg" data-fig="r3" aria-label="The 18 donors: CAA grade, Alzheimer's level, APOE4 and squares analysed">
-  <div class="ds-tal"><div><p class="ds-th">APOE4 carriers</p>
-        <div class="ds-row"><span class="ds-gk">CAA</span><span class="ds-pips" aria-hidden="true"><i class="ds-on"></i><i class="ds-on"></i><i class="ds-on"></i><i class="ds-on"></i><i class="ds-on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><b>5 <small>of 10</small></b></div>
-        <div class="ds-row"><span class="ds-gk ds-c">control</span><span class="ds-pips" aria-hidden="true"><i class="ds-on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><b>1 <small>of 8</small></b></div></div><div><p class="ds-th">High Alzheimer's level (ADNC)</p>
-        <div class="ds-row"><span class="ds-gk">CAA</span><span class="ds-pips" aria-hidden="true"><i class="ds-on"></i><i class="ds-on"></i><i class="ds-on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><b>3 <small>of 10</small></b></div>
-        <div class="ds-row"><span class="ds-gk ds-c">control</span><span class="ds-pips" aria-hidden="true"><i class="ds-on"></i><i class="ds-on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><b>2 <small>of 8</small></b></div></div><div><p class="ds-th">All 4 squares analysed</p>
-        <div class="ds-row"><span class="ds-gk">CAA</span><span class="ds-pips" aria-hidden="true"><i class="ds-on"></i><i class="ds-on"></i><i class="ds-on"></i><i class="ds-on"></i><i class="ds-on"></i><i class="ds-on"></i><i class="ds-on"></i><i class="ds-on"></i><i class=""></i><i class=""></i></span><b>8 <small>of 10</small></b></div>
-        <div class="ds-row"><span class="ds-gk ds-c">control</span><span class="ds-pips" aria-hidden="true"><i class="ds-on"></i><i class="ds-on"></i><i class="ds-on"></i><i class="ds-on"></i><i class="ds-on"></i><i class="ds-on"></i><i class="ds-on"></i><i class="ds-on"></i></span><b>8 <small>of 8</small></b></div></div></div>
-  <div class="r-key" aria-hidden="true">
-    <span><span class="ds-step ds-caa"><i class="ds-on"></i><i></i></span>mild · <span class="ds-step ds-caa"><i class="ds-on"></i><i class="ds-on"></i></span>moderate CAA</span>
-    <span><span class="ds-step ds-ad"><i class="ds-on"></i><i class="ds-on"></i><i></i></span>Alzheimer's level: low, intermediate, high</span>
-    <span><span class="ds-apoe ds-on"></span>APOE4 carrier</span>
-    <span><span class="ds-sq"><i></i><i class="ds-na"></i></span>square analysed · not available</span>
+  <div class="ds-side">
+    <div class="ds-tal"><div><p class="ds-th">APOE4 carriers</p>
+          <div class="ds-row"><span class="ds-gk">CAA</span><span class="ds-pips" aria-hidden="true"><i class="ds-on"></i><i class="ds-on"></i><i class="ds-on"></i><i class="ds-on"></i><i class="ds-on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><b>5 <small>of 10</small></b></div>
+          <div class="ds-row"><span class="ds-gk ds-c">control</span><span class="ds-pips" aria-hidden="true"><i class="ds-on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><b>1 <small>of 8</small></b></div></div><div><p class="ds-th">High Alzheimer's level (ADNC)</p>
+          <div class="ds-row"><span class="ds-gk">CAA</span><span class="ds-pips" aria-hidden="true"><i class="ds-on"></i><i class="ds-on"></i><i class="ds-on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><b>3 <small>of 10</small></b></div>
+          <div class="ds-row"><span class="ds-gk ds-c">control</span><span class="ds-pips" aria-hidden="true"><i class="ds-on"></i><i class="ds-on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><b>2 <small>of 8</small></b></div></div><div><p class="ds-th">All 4 squares analysed</p>
+          <div class="ds-row"><span class="ds-gk">CAA</span><span class="ds-pips" aria-hidden="true"><i class="ds-on"></i><i class="ds-on"></i><i class="ds-on"></i><i class="ds-on"></i><i class="ds-on"></i><i class="ds-on"></i><i class="ds-on"></i><i class="ds-on"></i><i class=""></i><i class=""></i></span><b>8 <small>of 10</small></b></div>
+          <div class="ds-row"><span class="ds-gk ds-c">control</span><span class="ds-pips" aria-hidden="true"><i class="ds-on"></i><i class="ds-on"></i><i class="ds-on"></i><i class="ds-on"></i><i class="ds-on"></i><i class="ds-on"></i><i class="ds-on"></i><i class="ds-on"></i></span><b>8 <small>of 8</small></b></div></div></div>
+    <div class="r-key" aria-hidden="true">
+      <span><span class="ds-step ds-caa"><i class="ds-on"></i><i></i></span>mild · <span class="ds-step ds-caa"><i class="ds-on"></i><i class="ds-on"></i></span>moderate CAA</span>
+      <span><span class="ds-step ds-ad"><i class="ds-on"></i><i class="ds-on"></i><i></i></span>Alzheimer's level: low, intermediate, high</span>
+      <span><span class="ds-apoe ds-on"></span>APOE4 carrier</span>
+      <span><span class="ds-sq"><i></i><i class="ds-na"></i></span>square analysed · not available</span>
+    </div>
+    <div class="xn" role="note" aria-label="Technical detail"><p class="xn-k"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5h4M6.6 2.5v3.8L3.2 12.6a1.2 1.2 0 0 0 1 1.9h7.6a1.2 1.2 0 0 0 1-1.9L9.4 6.3V2.5M5 10h6"/></svg><span>Technical detail</span></p><div class="xn-b"><p>From SEA-AD's donor metadata: CAA = Overall CAA Score, once per donor (none graded severe); ADNC = Alzheimer's disease neuropathologic change; Braak, APOE4, age, sex. Squares: 500 µm tiles picked by layer genes, up to two upper and two deep per donor: 69 of 72. The 3 missing are upper squares of two CAA donors (one of two, and none) with no matching tile. Adjusted p: Freedman-Lane; within groups: stratified permutation.</p><p>80% power only for a shift of about half the donor-to-donor spread, shared by all CAA brains. Laminar's 16–64 µm signal is weak in this data. Laminar was pretrained on Xenium and Atera data; SEA-AD is MERFISH with a 140-gene panel, outside its training data, so a weak signal here may partly reflect the model, not the tissue. CAA grades: mild 4, moderate 6, severe 0. APOE4 carriers: H20.33.004, H21.33.006, H21.33.012, H21.33.031 and H21.33.040 (CAA) and H21.33.013 (control); Alzheimer's change also varies between donors. The adjusted and stratified tests address both, but 18 donors cannot fully separate them.</p></div></div>
   </div>
-  <div class="ds-wrap">
-  <table class="ds">
-    <caption class="sr">The 18 donors: CAA group and grade, Alzheimer's level (ADNC), APOE4 carrier status, squares of upper and deep cortex analysed, Braak stage, age and sex.</caption>
-    <thead><tr>
-      <th scope="col">Donor</th>
-      <th scope="col">CAA<span class="ds-only-w"> grade</span></th>
-      <th scope="col"><span class="ds-only-w">Alzheimer's level (</span>ADNC<span class="ds-only-w">)</span></th>
-      <th scope="col">APOE4</th>
-      <th scope="col">Squares<br><span class="ds-faint">up · deep</span></th>
-      <th scope="col" class="ds-only-w">Braak</th>
-      <th scope="col" class="ds-only-w">Age · sex</th>
-    </tr></thead>
-    <tbody>
-<tr class="ds-grp "><td colspan="7">CAA<span>10 donors</span></td></tr>
-<tr>
-      <th scope="row">H20.33.004</th>
-      <td><span class="ds-cell"><span class="ds-step ds-caa" aria-hidden="true"><i class="ds-on"></i><i class="ds-on"></i></span><span class="sr">Moderate</span><span aria-hidden="true" class="ds-lab">Mod<span class="ds-only-w">erate</span></span></span></td>
-      <td><span class="ds-cell"><span class="ds-step ds-ad" aria-hidden="true"><i class="ds-on"></i><i class="ds-on"></i><i class="ds-on"></i></span><span class="ds-lab ds-opt" aria-hidden="true">High</span><span class="sr">High</span></span></td>
-      <td><span class="ds-cell"><span class="ds-apoe ds-on" aria-hidden="true"></span><span class="ds-lab ds-opt" aria-hidden="true">carrier</span><span class="sr">carrier</span></span></td>
-      <td><span class="ds-cell"><span class="ds-sq" aria-hidden="true"><i class=""></i><i class="ds-na"></i><span class="ds-sep"></span><i class=""></i><i class=""></i></span><span class="sr">1 upper, 2 deep; 1 upper not available, no matched square</span><span class="ds-nas" aria-hidden="true">−1<span class="ds-only-w"> upper<span class="ds-only-xl">: no matched square</span></span></span></span></td>
-      <td class="ds-only-w ds-faint">V</td>
-      <td class="ds-only-w ds-faint">86 · M</td></tr>
-<tr>
-      <th scope="row">H21.33.031</th>
-      <td><span class="ds-cell"><span class="ds-step ds-caa" aria-hidden="true"><i class="ds-on"></i><i class="ds-on"></i></span><span class="sr">Moderate</span><span aria-hidden="true" class="ds-lab">Mod<span class="ds-only-w">erate</span></span></span></td>
-      <td><span class="ds-cell"><span class="ds-step ds-ad" aria-hidden="true"><i class="ds-on"></i><i class="ds-on"></i><i class="ds-on"></i></span><span class="ds-lab ds-opt" aria-hidden="true">High</span><span class="sr">High</span></span></td>
-      <td><span class="ds-cell"><span class="ds-apoe ds-on" aria-hidden="true"></span><span class="ds-lab ds-opt" aria-hidden="true">carrier</span><span class="sr">carrier</span></span></td>
-      <td><span class="ds-cell"><span class="ds-sq" aria-hidden="true"><i class=""></i><i class=""></i><span class="ds-sep"></span><i class=""></i><i class=""></i></span><span class="sr">2 upper, 2 deep</span></span></td>
-      <td class="ds-only-w ds-faint">V</td>
-      <td class="ds-only-w ds-faint">84 · M</td></tr>
-<tr>
-      <th scope="row">H21.33.040</th>
-      <td><span class="ds-cell"><span class="ds-step ds-caa" aria-hidden="true"><i class="ds-on"></i><i class="ds-on"></i></span><span class="sr">Moderate</span><span aria-hidden="true" class="ds-lab">Mod<span class="ds-only-w">erate</span></span></span></td>
-      <td><span class="ds-cell"><span class="ds-step ds-ad" aria-hidden="true"><i class="ds-on"></i><i class="ds-on"></i><i class="ds-on"></i></span><span class="ds-lab ds-opt" aria-hidden="true">High</span><span class="sr">High</span></span></td>
-      <td><span class="ds-cell"><span class="ds-apoe ds-on" aria-hidden="true"></span><span class="ds-lab ds-opt" aria-hidden="true">carrier</span><span class="sr">carrier</span></span></td>
-      <td><span class="ds-cell"><span class="ds-sq" aria-hidden="true"><i class=""></i><i class=""></i><span class="ds-sep"></span><i class=""></i><i class=""></i></span><span class="sr">2 upper, 2 deep</span></span></td>
-      <td class="ds-only-w ds-faint">V</td>
-      <td class="ds-only-w ds-faint">83 · M</td></tr>
-<tr>
-      <th scope="row">H21.33.025</th>
-      <td><span class="ds-cell"><span class="ds-step ds-caa" aria-hidden="true"><i class="ds-on"></i><i class="ds-on"></i></span><span class="sr">Moderate</span><span aria-hidden="true" class="ds-lab">Mod<span class="ds-only-w">erate</span></span></span></td>
-      <td><span class="ds-cell"><span class="ds-step ds-ad" aria-hidden="true"><i class="ds-on"></i><i class="ds-on"></i><i class=""></i></span><span class="ds-lab ds-opt" aria-hidden="true">Intermediate</span><span class="sr">Intermediate</span></span></td>
-      <td><span class="ds-cell"><span class="ds-apoe " aria-hidden="true"></span><span class="ds-faint ds-opt" aria-hidden="true">no</span><span class="sr">non-carrier</span></span></td>
-      <td><span class="ds-cell"><span class="ds-sq" aria-hidden="true"><i class=""></i><i class=""></i><span class="ds-sep"></span><i class=""></i><i class=""></i></span><span class="sr">2 upper, 2 deep</span></span></td>
-      <td class="ds-only-w ds-faint">IV</td>
-      <td class="ds-only-w ds-faint">88 · F</td></tr>
-<tr>
-      <th scope="row">H21.33.028</th>
-      <td><span class="ds-cell"><span class="ds-step ds-caa" aria-hidden="true"><i class="ds-on"></i><i class="ds-on"></i></span><span class="sr">Moderate</span><span aria-hidden="true" class="ds-lab">Mod<span class="ds-only-w">erate</span></span></span></td>
-      <td><span class="ds-cell"><span class="ds-step ds-ad" aria-hidden="true"><i class="ds-on"></i><i class=""></i><i class=""></i></span><span class="ds-lab ds-opt" aria-hidden="true">Low</span><span class="sr">Low</span></span></td>
-      <td><span class="ds-cell"><span class="ds-apoe " aria-hidden="true"></span><span class="ds-faint ds-opt" aria-hidden="true">no</span><span class="sr">non-carrier</span></span></td>
-      <td><span class="ds-cell"><span class="ds-sq" aria-hidden="true"><i class=""></i><i class=""></i><span class="ds-sep"></span><i class=""></i><i class=""></i></span><span class="sr">2 upper, 2 deep</span></span></td>
-      <td class="ds-only-w ds-faint">II</td>
-      <td class="ds-only-w ds-faint">72 · M</td></tr>
-<tr>
-      <th scope="row">H21.33.032</th>
-      <td><span class="ds-cell"><span class="ds-step ds-caa" aria-hidden="true"><i class="ds-on"></i><i class="ds-on"></i></span><span class="sr">Moderate</span><span aria-hidden="true" class="ds-lab">Mod<span class="ds-only-w">erate</span></span></span></td>
-      <td><span class="ds-cell"><span class="ds-step ds-ad" aria-hidden="true"><i class="ds-on"></i><i class=""></i><i class=""></i></span><span class="ds-lab ds-opt" aria-hidden="true">Low</span><span class="sr">Low</span></span></td>
-      <td><span class="ds-cell"><span class="ds-apoe " aria-hidden="true"></span><span class="ds-faint ds-opt" aria-hidden="true">no</span><span class="sr">non-carrier</span></span></td>
-      <td><span class="ds-cell"><span class="ds-sq" aria-hidden="true"><i class=""></i><i class=""></i><span class="ds-sep"></span><i class=""></i><i class=""></i></span><span class="sr">2 upper, 2 deep</span></span></td>
-      <td class="ds-only-w ds-faint">IV</td>
-      <td class="ds-only-w ds-faint">90+ · F</td></tr>
-<tr>
-      <th scope="row">H21.33.006</th>
-      <td><span class="ds-cell"><span class="ds-step ds-caa" aria-hidden="true"><i class="ds-on"></i><i class=""></i></span><span class="sr">Mild</span><span aria-hidden="true" class="ds-lab">Mild</span></span></td>
-      <td><span class="ds-cell"><span class="ds-step ds-ad" aria-hidden="true"><i class="ds-on"></i><i class="ds-on"></i><i class=""></i></span><span class="ds-lab ds-opt" aria-hidden="true">Intermediate</span><span class="sr">Intermediate</span></span></td>
-      <td><span class="ds-cell"><span class="ds-apoe ds-on" aria-hidden="true"></span><span class="ds-lab ds-opt" aria-hidden="true">carrier</span><span class="sr">carrier</span></span></td>
-      <td><span class="ds-cell"><span class="ds-sq" aria-hidden="true"><i class=""></i><i class=""></i><span class="ds-sep"></span><i class=""></i><i class=""></i></span><span class="sr">2 upper, 2 deep</span></span></td>
-      <td class="ds-only-w ds-faint">IV</td>
-      <td class="ds-only-w ds-faint">90+ · M</td></tr>
-<tr>
-      <th scope="row">H21.33.012</th>
-      <td><span class="ds-cell"><span class="ds-step ds-caa" aria-hidden="true"><i class="ds-on"></i><i class=""></i></span><span class="sr">Mild</span><span aria-hidden="true" class="ds-lab">Mild</span></span></td>
-      <td><span class="ds-cell"><span class="ds-step ds-ad" aria-hidden="true"><i class="ds-on"></i><i class="ds-on"></i><i class=""></i></span><span class="ds-lab ds-opt" aria-hidden="true">Intermediate</span><span class="sr">Intermediate</span></span></td>
-      <td><span class="ds-cell"><span class="ds-apoe ds-on" aria-hidden="true"></span><span class="ds-lab ds-opt" aria-hidden="true">carrier</span><span class="sr">carrier</span></span></td>
-      <td><span class="ds-cell"><span class="ds-sq" aria-hidden="true"><i class="ds-na"></i><i class="ds-na"></i><span class="ds-sep"></span><i class=""></i><i class=""></i></span><span class="sr">0 upper, 2 deep; 2 upper not available, no matched square</span><span class="ds-nas" aria-hidden="true">−2<span class="ds-only-w"> upper<span class="ds-only-xl">: no matched square</span></span></span></span></td>
-      <td class="ds-only-w ds-faint">IV</td>
-      <td class="ds-only-w ds-faint">90+ · F</td></tr>
-<tr>
-      <th scope="row">H21.33.022</th>
-      <td><span class="ds-cell"><span class="ds-step ds-caa" aria-hidden="true"><i class="ds-on"></i><i class=""></i></span><span class="sr">Mild</span><span aria-hidden="true" class="ds-lab">Mild</span></span></td>
-      <td><span class="ds-cell"><span class="ds-step ds-ad" aria-hidden="true"><i class="ds-on"></i><i class="ds-on"></i><i class=""></i></span><span class="ds-lab ds-opt" aria-hidden="true">Intermediate</span><span class="sr">Intermediate</span></span></td>
-      <td><span class="ds-cell"><span class="ds-apoe " aria-hidden="true"></span><span class="ds-faint ds-opt" aria-hidden="true">no</span><span class="sr">non-carrier</span></span></td>
-      <td><span class="ds-cell"><span class="ds-sq" aria-hidden="true"><i class=""></i><i class=""></i><span class="ds-sep"></span><i class=""></i><i class=""></i></span><span class="sr">2 upper, 2 deep</span></span></td>
-      <td class="ds-only-w ds-faint">VI</td>
-      <td class="ds-only-w ds-faint">82 · F</td></tr>
-<tr>
-      <th scope="row">H21.33.015</th>
-      <td><span class="ds-cell"><span class="ds-step ds-caa" aria-hidden="true"><i class="ds-on"></i><i class=""></i></span><span class="sr">Mild</span><span aria-hidden="true" class="ds-lab">Mild</span></span></td>
-      <td><span class="ds-cell"><span class="ds-step ds-ad" aria-hidden="true"><i class="ds-on"></i><i class=""></i><i class=""></i></span><span class="ds-lab ds-opt" aria-hidden="true">Low</span><span class="sr">Low</span></span></td>
-      <td><span class="ds-cell"><span class="ds-apoe " aria-hidden="true"></span><span class="ds-faint ds-opt" aria-hidden="true">no</span><span class="sr">non-carrier</span></span></td>
-      <td><span class="ds-cell"><span class="ds-sq" aria-hidden="true"><i class=""></i><i class=""></i><span class="ds-sep"></span><i class=""></i><i class=""></i></span><span class="sr">2 upper, 2 deep</span></span></td>
-      <td class="ds-only-w ds-faint">IV</td>
-      <td class="ds-only-w ds-faint">90+ · M</td></tr>
-<tr class="ds-grp ds-c"><td colspan="7">Control<span>8 donors</span></td></tr>
-<tr>
-      <th scope="row">H20.33.025</th>
-      <td><span class="ds-cell"><span class="ds-step ds-caa" aria-hidden="true"><i class=""></i><i class=""></i></span><span class="sr">none</span><span aria-hidden="true" class="ds-faint ds-opt">none</span></span></td>
-      <td><span class="ds-cell"><span class="ds-step ds-ad" aria-hidden="true"><i class="ds-on"></i><i class="ds-on"></i><i class="ds-on"></i></span><span class="ds-lab ds-opt" aria-hidden="true">High</span><span class="sr">High</span></span></td>
-      <td><span class="ds-cell"><span class="ds-apoe " aria-hidden="true"></span><span class="ds-faint ds-opt" aria-hidden="true">no</span><span class="sr">non-carrier</span></span></td>
-      <td><span class="ds-cell"><span class="ds-sq" aria-hidden="true"><i class=""></i><i class=""></i><span class="ds-sep"></span><i class=""></i><i class=""></i></span><span class="sr">2 upper, 2 deep</span></span></td>
-      <td class="ds-only-w ds-faint">V</td>
-      <td class="ds-only-w ds-faint">90+ · M</td></tr>
-<tr>
-      <th scope="row">H21.33.013</th>
-      <td><span class="ds-cell"><span class="ds-step ds-caa" aria-hidden="true"><i class=""></i><i class=""></i></span><span class="sr">none</span><span aria-hidden="true" class="ds-faint ds-opt">none</span></span></td>
-      <td><span class="ds-cell"><span class="ds-step ds-ad" aria-hidden="true"><i class="ds-on"></i><i class="ds-on"></i><i class="ds-on"></i></span><span class="ds-lab ds-opt" aria-hidden="true">High</span><span class="sr">High</span></span></td>
-      <td><span class="ds-cell"><span class="ds-apoe ds-on" aria-hidden="true"></span><span class="ds-lab ds-opt" aria-hidden="true">carrier</span><span class="sr">carrier</span></span></td>
-      <td><span class="ds-cell"><span class="ds-sq" aria-hidden="true"><i class=""></i><i class=""></i><span class="ds-sep"></span><i class=""></i><i class=""></i></span><span class="sr">2 upper, 2 deep</span></span></td>
-      <td class="ds-only-w ds-faint">V</td>
-      <td class="ds-only-w ds-faint">90+ · F</td></tr>
-<tr>
-      <th scope="row">H20.33.015</th>
-      <td><span class="ds-cell"><span class="ds-step ds-caa" aria-hidden="true"><i class=""></i><i class=""></i></span><span class="sr">none</span><span aria-hidden="true" class="ds-faint ds-opt">none</span></span></td>
-      <td><span class="ds-cell"><span class="ds-step ds-ad" aria-hidden="true"><i class="ds-on"></i><i class="ds-on"></i><i class=""></i></span><span class="ds-lab ds-opt" aria-hidden="true">Intermediate</span><span class="sr">Intermediate</span></span></td>
-      <td><span class="ds-cell"><span class="ds-apoe " aria-hidden="true"></span><span class="ds-faint ds-opt" aria-hidden="true">no</span><span class="sr">non-carrier</span></span></td>
-      <td><span class="ds-cell"><span class="ds-sq" aria-hidden="true"><i class=""></i><i class=""></i><span class="ds-sep"></span><i class=""></i><i class=""></i></span><span class="sr">2 upper, 2 deep</span></span></td>
-      <td class="ds-only-w ds-faint">V</td>
-      <td class="ds-only-w ds-faint">88 · M</td></tr>
-<tr>
-      <th scope="row">H21.33.014</th>
-      <td><span class="ds-cell"><span class="ds-step ds-caa" aria-hidden="true"><i class=""></i><i class=""></i></span><span class="sr">none</span><span aria-hidden="true" class="ds-faint ds-opt">none</span></span></td>
-      <td><span class="ds-cell"><span class="ds-step ds-ad" aria-hidden="true"><i class="ds-on"></i><i class="ds-on"></i><i class=""></i></span><span class="ds-lab ds-opt" aria-hidden="true">Intermediate</span><span class="sr">Intermediate</span></span></td>
-      <td><span class="ds-cell"><span class="ds-apoe " aria-hidden="true"></span><span class="ds-faint ds-opt" aria-hidden="true">no</span><span class="sr">non-carrier</span></span></td>
-      <td><span class="ds-cell"><span class="ds-sq" aria-hidden="true"><i class=""></i><i class=""></i><span class="ds-sep"></span><i class=""></i><i class=""></i></span><span class="sr">2 upper, 2 deep</span></span></td>
-      <td class="ds-only-w ds-faint">IV</td>
-      <td class="ds-only-w ds-faint">90+ · M</td></tr>
-<tr>
-      <th scope="row">H20.33.001</th>
-      <td><span class="ds-cell"><span class="ds-step ds-caa" aria-hidden="true"><i class=""></i><i class=""></i></span><span class="sr">none</span><span aria-hidden="true" class="ds-faint ds-opt">none</span></span></td>
-      <td><span class="ds-cell"><span class="ds-step ds-ad" aria-hidden="true"><i class="ds-on"></i><i class=""></i><i class=""></i></span><span class="ds-lab ds-opt" aria-hidden="true">Low</span><span class="sr">Low</span></span></td>
-      <td><span class="ds-cell"><span class="ds-apoe " aria-hidden="true"></span><span class="ds-faint ds-opt" aria-hidden="true">no</span><span class="sr">non-carrier</span></span></td>
-      <td><span class="ds-cell"><span class="ds-sq" aria-hidden="true"><i class=""></i><i class=""></i><span class="ds-sep"></span><i class=""></i><i class=""></i></span><span class="sr">2 upper, 2 deep</span></span></td>
-      <td class="ds-only-w ds-faint">IV</td>
-      <td class="ds-only-w ds-faint">82 · M</td></tr>
-<tr>
-      <th scope="row">H20.33.012</th>
-      <td><span class="ds-cell"><span class="ds-step ds-caa" aria-hidden="true"><i class=""></i><i class=""></i></span><span class="sr">none</span><span aria-hidden="true" class="ds-faint ds-opt">none</span></span></td>
-      <td><span class="ds-cell"><span class="ds-step ds-ad" aria-hidden="true"><i class="ds-on"></i><i class=""></i><i class=""></i></span><span class="ds-lab ds-opt" aria-hidden="true">Low</span><span class="sr">Low</span></span></td>
-      <td><span class="ds-cell"><span class="ds-apoe " aria-hidden="true"></span><span class="ds-faint ds-opt" aria-hidden="true">no</span><span class="sr">non-carrier</span></span></td>
-      <td><span class="ds-cell"><span class="ds-sq" aria-hidden="true"><i class=""></i><i class=""></i><span class="ds-sep"></span><i class=""></i><i class=""></i></span><span class="sr">2 upper, 2 deep</span></span></td>
-      <td class="ds-only-w ds-faint">III</td>
-      <td class="ds-only-w ds-faint">90+ · F</td></tr>
-<tr>
-      <th scope="row">H21.33.019</th>
-      <td><span class="ds-cell"><span class="ds-step ds-caa" aria-hidden="true"><i class=""></i><i class=""></i></span><span class="sr">none</span><span aria-hidden="true" class="ds-faint ds-opt">none</span></span></td>
-      <td><span class="ds-cell"><span class="ds-step ds-ad" aria-hidden="true"><i class="ds-on"></i><i class=""></i><i class=""></i></span><span class="ds-lab ds-opt" aria-hidden="true">Low</span><span class="sr">Low</span></span></td>
-      <td><span class="ds-cell"><span class="ds-apoe " aria-hidden="true"></span><span class="ds-faint ds-opt" aria-hidden="true">no</span><span class="sr">non-carrier</span></span></td>
-      <td><span class="ds-cell"><span class="ds-sq" aria-hidden="true"><i class=""></i><i class=""></i><span class="ds-sep"></span><i class=""></i><i class=""></i></span><span class="sr">2 upper, 2 deep</span></span></td>
-      <td class="ds-only-w ds-faint">0</td>
-      <td class="ds-only-w ds-faint">75 · M</td></tr>
-<tr>
-      <th scope="row">H21.33.038</th>
-      <td><span class="ds-cell"><span class="ds-step ds-caa" aria-hidden="true"><i class=""></i><i class=""></i></span><span class="sr">none</span><span aria-hidden="true" class="ds-faint ds-opt">none</span></span></td>
-      <td><span class="ds-cell"><span class="ds-step ds-ad" aria-hidden="true"><i class="ds-on"></i><i class=""></i><i class=""></i></span><span class="ds-lab ds-opt" aria-hidden="true">Low</span><span class="sr">Low</span></span></td>
-      <td><span class="ds-cell"><span class="ds-apoe " aria-hidden="true"></span><span class="ds-faint ds-opt" aria-hidden="true">no</span><span class="sr">non-carrier</span></span></td>
-      <td><span class="ds-cell"><span class="ds-sq" aria-hidden="true"><i class=""></i><i class=""></i><span class="ds-sep"></span><i class=""></i><i class=""></i></span><span class="sr">2 upper, 2 deep</span></span></td>
-      <td class="ds-only-w ds-faint">III</td>
-      <td class="ds-only-w ds-faint">84 · F</td></tr>
-    </tbody>
-  </table>
+  <div class="ds-main">
+    <div class="ds-wrap">
+    <table class="ds">
+      <caption class="sr">The 18 donors: CAA group and grade, Alzheimer's level (ADNC), APOE4 carrier status, squares of upper and deep cortex analysed, Braak stage, age and sex.</caption>
+      <thead><tr>
+        <th scope="col">Donor</th>
+        <th scope="col">CAA<span class="ds-only-w"> grade</span></th>
+        <th scope="col"><span class="ds-only-w">Alzheimer's level (</span>ADNC<span class="ds-only-w">)</span></th>
+        <th scope="col">APOE4</th>
+        <th scope="col">Squares<br><span class="ds-faint">up · deep</span></th>
+        <th scope="col" class="ds-only-w">Braak</th>
+        <th scope="col" class="ds-only-w">Age · sex</th>
+      </tr></thead>
+      <tbody>
+  <tr class="ds-grp "><td colspan="7">CAA<span>10 donors</span></td></tr>
+  <tr>
+        <th scope="row">H20.33.004</th>
+        <td><span class="ds-cell"><span class="ds-step ds-caa" aria-hidden="true"><i class="ds-on"></i><i class="ds-on"></i></span><span class="sr">Moderate</span><span aria-hidden="true" class="ds-lab">Mod<span class="ds-only-w">erate</span></span></span></td>
+        <td><span class="ds-cell"><span class="ds-step ds-ad" aria-hidden="true"><i class="ds-on"></i><i class="ds-on"></i><i class="ds-on"></i></span><span class="ds-lab ds-opt" aria-hidden="true">High</span><span class="sr">High</span></span></td>
+        <td><span class="ds-cell"><span class="ds-apoe ds-on" aria-hidden="true"></span><span class="ds-lab ds-opt" aria-hidden="true">carrier</span><span class="sr">carrier</span></span></td>
+        <td><span class="ds-cell"><span class="ds-sq" aria-hidden="true"><i class=""></i><i class="ds-na"></i><span class="ds-sep"></span><i class=""></i><i class=""></i></span><span class="sr">1 upper, 2 deep; 1 upper not available, no matched square</span><span class="ds-nas" aria-hidden="true">−1<span class="ds-only-w"> upper<span class="ds-only-xl">: no matched square</span></span></span></span></td>
+        <td class="ds-only-w ds-faint">V</td>
+        <td class="ds-only-w ds-faint">86 · M</td></tr>
+  <tr>
+        <th scope="row">H21.33.031</th>
+        <td><span class="ds-cell"><span class="ds-step ds-caa" aria-hidden="true"><i class="ds-on"></i><i class="ds-on"></i></span><span class="sr">Moderate</span><span aria-hidden="true" class="ds-lab">Mod<span class="ds-only-w">erate</span></span></span></td>
+        <td><span class="ds-cell"><span class="ds-step ds-ad" aria-hidden="true"><i class="ds-on"></i><i class="ds-on"></i><i class="ds-on"></i></span><span class="ds-lab ds-opt" aria-hidden="true">High</span><span class="sr">High</span></span></td>
+        <td><span class="ds-cell"><span class="ds-apoe ds-on" aria-hidden="true"></span><span class="ds-lab ds-opt" aria-hidden="true">carrier</span><span class="sr">carrier</span></span></td>
+        <td><span class="ds-cell"><span class="ds-sq" aria-hidden="true"><i class=""></i><i class=""></i><span class="ds-sep"></span><i class=""></i><i class=""></i></span><span class="sr">2 upper, 2 deep</span></span></td>
+        <td class="ds-only-w ds-faint">V</td>
+        <td class="ds-only-w ds-faint">84 · M</td></tr>
+  <tr>
+        <th scope="row">H21.33.040</th>
+        <td><span class="ds-cell"><span class="ds-step ds-caa" aria-hidden="true"><i class="ds-on"></i><i class="ds-on"></i></span><span class="sr">Moderate</span><span aria-hidden="true" class="ds-lab">Mod<span class="ds-only-w">erate</span></span></span></td>
+        <td><span class="ds-cell"><span class="ds-step ds-ad" aria-hidden="true"><i class="ds-on"></i><i class="ds-on"></i><i class="ds-on"></i></span><span class="ds-lab ds-opt" aria-hidden="true">High</span><span class="sr">High</span></span></td>
+        <td><span class="ds-cell"><span class="ds-apoe ds-on" aria-hidden="true"></span><span class="ds-lab ds-opt" aria-hidden="true">carrier</span><span class="sr">carrier</span></span></td>
+        <td><span class="ds-cell"><span class="ds-sq" aria-hidden="true"><i class=""></i><i class=""></i><span class="ds-sep"></span><i class=""></i><i class=""></i></span><span class="sr">2 upper, 2 deep</span></span></td>
+        <td class="ds-only-w ds-faint">V</td>
+        <td class="ds-only-w ds-faint">83 · M</td></tr>
+  <tr>
+        <th scope="row">H21.33.025</th>
+        <td><span class="ds-cell"><span class="ds-step ds-caa" aria-hidden="true"><i class="ds-on"></i><i class="ds-on"></i></span><span class="sr">Moderate</span><span aria-hidden="true" class="ds-lab">Mod<span class="ds-only-w">erate</span></span></span></td>
+        <td><span class="ds-cell"><span class="ds-step ds-ad" aria-hidden="true"><i class="ds-on"></i><i class="ds-on"></i><i class=""></i></span><span class="ds-lab ds-opt" aria-hidden="true">Intermediate</span><span class="sr">Intermediate</span></span></td>
+        <td><span class="ds-cell"><span class="ds-apoe " aria-hidden="true"></span><span class="ds-faint ds-opt" aria-hidden="true">no</span><span class="sr">non-carrier</span></span></td>
+        <td><span class="ds-cell"><span class="ds-sq" aria-hidden="true"><i class=""></i><i class=""></i><span class="ds-sep"></span><i class=""></i><i class=""></i></span><span class="sr">2 upper, 2 deep</span></span></td>
+        <td class="ds-only-w ds-faint">IV</td>
+        <td class="ds-only-w ds-faint">88 · F</td></tr>
+  <tr>
+        <th scope="row">H21.33.028</th>
+        <td><span class="ds-cell"><span class="ds-step ds-caa" aria-hidden="true"><i class="ds-on"></i><i class="ds-on"></i></span><span class="sr">Moderate</span><span aria-hidden="true" class="ds-lab">Mod<span class="ds-only-w">erate</span></span></span></td>
+        <td><span class="ds-cell"><span class="ds-step ds-ad" aria-hidden="true"><i class="ds-on"></i><i class=""></i><i class=""></i></span><span class="ds-lab ds-opt" aria-hidden="true">Low</span><span class="sr">Low</span></span></td>
+        <td><span class="ds-cell"><span class="ds-apoe " aria-hidden="true"></span><span class="ds-faint ds-opt" aria-hidden="true">no</span><span class="sr">non-carrier</span></span></td>
+        <td><span class="ds-cell"><span class="ds-sq" aria-hidden="true"><i class=""></i><i class=""></i><span class="ds-sep"></span><i class=""></i><i class=""></i></span><span class="sr">2 upper, 2 deep</span></span></td>
+        <td class="ds-only-w ds-faint">II</td>
+        <td class="ds-only-w ds-faint">72 · M</td></tr>
+  <tr>
+        <th scope="row">H21.33.032</th>
+        <td><span class="ds-cell"><span class="ds-step ds-caa" aria-hidden="true"><i class="ds-on"></i><i class="ds-on"></i></span><span class="sr">Moderate</span><span aria-hidden="true" class="ds-lab">Mod<span class="ds-only-w">erate</span></span></span></td>
+        <td><span class="ds-cell"><span class="ds-step ds-ad" aria-hidden="true"><i class="ds-on"></i><i class=""></i><i class=""></i></span><span class="ds-lab ds-opt" aria-hidden="true">Low</span><span class="sr">Low</span></span></td>
+        <td><span class="ds-cell"><span class="ds-apoe " aria-hidden="true"></span><span class="ds-faint ds-opt" aria-hidden="true">no</span><span class="sr">non-carrier</span></span></td>
+        <td><span class="ds-cell"><span class="ds-sq" aria-hidden="true"><i class=""></i><i class=""></i><span class="ds-sep"></span><i class=""></i><i class=""></i></span><span class="sr">2 upper, 2 deep</span></span></td>
+        <td class="ds-only-w ds-faint">IV</td>
+        <td class="ds-only-w ds-faint">90+ · F</td></tr>
+  <tr>
+        <th scope="row">H21.33.006</th>
+        <td><span class="ds-cell"><span class="ds-step ds-caa" aria-hidden="true"><i class="ds-on"></i><i class=""></i></span><span class="sr">Mild</span><span aria-hidden="true" class="ds-lab">Mild</span></span></td>
+        <td><span class="ds-cell"><span class="ds-step ds-ad" aria-hidden="true"><i class="ds-on"></i><i class="ds-on"></i><i class=""></i></span><span class="ds-lab ds-opt" aria-hidden="true">Intermediate</span><span class="sr">Intermediate</span></span></td>
+        <td><span class="ds-cell"><span class="ds-apoe ds-on" aria-hidden="true"></span><span class="ds-lab ds-opt" aria-hidden="true">carrier</span><span class="sr">carrier</span></span></td>
+        <td><span class="ds-cell"><span class="ds-sq" aria-hidden="true"><i class=""></i><i class=""></i><span class="ds-sep"></span><i class=""></i><i class=""></i></span><span class="sr">2 upper, 2 deep</span></span></td>
+        <td class="ds-only-w ds-faint">IV</td>
+        <td class="ds-only-w ds-faint">90+ · M</td></tr>
+  <tr>
+        <th scope="row">H21.33.012</th>
+        <td><span class="ds-cell"><span class="ds-step ds-caa" aria-hidden="true"><i class="ds-on"></i><i class=""></i></span><span class="sr">Mild</span><span aria-hidden="true" class="ds-lab">Mild</span></span></td>
+        <td><span class="ds-cell"><span class="ds-step ds-ad" aria-hidden="true"><i class="ds-on"></i><i class="ds-on"></i><i class=""></i></span><span class="ds-lab ds-opt" aria-hidden="true">Intermediate</span><span class="sr">Intermediate</span></span></td>
+        <td><span class="ds-cell"><span class="ds-apoe ds-on" aria-hidden="true"></span><span class="ds-lab ds-opt" aria-hidden="true">carrier</span><span class="sr">carrier</span></span></td>
+        <td><span class="ds-cell"><span class="ds-sq" aria-hidden="true"><i class="ds-na"></i><i class="ds-na"></i><span class="ds-sep"></span><i class=""></i><i class=""></i></span><span class="sr">0 upper, 2 deep; 2 upper not available, no matched square</span><span class="ds-nas" aria-hidden="true">−2<span class="ds-only-w"> upper<span class="ds-only-xl">: no matched square</span></span></span></span></td>
+        <td class="ds-only-w ds-faint">IV</td>
+        <td class="ds-only-w ds-faint">90+ · F</td></tr>
+  <tr>
+        <th scope="row">H21.33.022</th>
+        <td><span class="ds-cell"><span class="ds-step ds-caa" aria-hidden="true"><i class="ds-on"></i><i class=""></i></span><span class="sr">Mild</span><span aria-hidden="true" class="ds-lab">Mild</span></span></td>
+        <td><span class="ds-cell"><span class="ds-step ds-ad" aria-hidden="true"><i class="ds-on"></i><i class="ds-on"></i><i class=""></i></span><span class="ds-lab ds-opt" aria-hidden="true">Intermediate</span><span class="sr">Intermediate</span></span></td>
+        <td><span class="ds-cell"><span class="ds-apoe " aria-hidden="true"></span><span class="ds-faint ds-opt" aria-hidden="true">no</span><span class="sr">non-carrier</span></span></td>
+        <td><span class="ds-cell"><span class="ds-sq" aria-hidden="true"><i class=""></i><i class=""></i><span class="ds-sep"></span><i class=""></i><i class=""></i></span><span class="sr">2 upper, 2 deep</span></span></td>
+        <td class="ds-only-w ds-faint">VI</td>
+        <td class="ds-only-w ds-faint">82 · F</td></tr>
+  <tr>
+        <th scope="row">H21.33.015</th>
+        <td><span class="ds-cell"><span class="ds-step ds-caa" aria-hidden="true"><i class="ds-on"></i><i class=""></i></span><span class="sr">Mild</span><span aria-hidden="true" class="ds-lab">Mild</span></span></td>
+        <td><span class="ds-cell"><span class="ds-step ds-ad" aria-hidden="true"><i class="ds-on"></i><i class=""></i><i class=""></i></span><span class="ds-lab ds-opt" aria-hidden="true">Low</span><span class="sr">Low</span></span></td>
+        <td><span class="ds-cell"><span class="ds-apoe " aria-hidden="true"></span><span class="ds-faint ds-opt" aria-hidden="true">no</span><span class="sr">non-carrier</span></span></td>
+        <td><span class="ds-cell"><span class="ds-sq" aria-hidden="true"><i class=""></i><i class=""></i><span class="ds-sep"></span><i class=""></i><i class=""></i></span><span class="sr">2 upper, 2 deep</span></span></td>
+        <td class="ds-only-w ds-faint">IV</td>
+        <td class="ds-only-w ds-faint">90+ · M</td></tr>
+  <tr class="ds-grp ds-c"><td colspan="7">Control<span>8 donors</span></td></tr>
+  <tr>
+        <th scope="row">H20.33.025</th>
+        <td><span class="ds-cell"><span class="ds-step ds-caa" aria-hidden="true"><i class=""></i><i class=""></i></span><span class="sr">none</span><span aria-hidden="true" class="ds-faint ds-opt">none</span></span></td>
+        <td><span class="ds-cell"><span class="ds-step ds-ad" aria-hidden="true"><i class="ds-on"></i><i class="ds-on"></i><i class="ds-on"></i></span><span class="ds-lab ds-opt" aria-hidden="true">High</span><span class="sr">High</span></span></td>
+        <td><span class="ds-cell"><span class="ds-apoe " aria-hidden="true"></span><span class="ds-faint ds-opt" aria-hidden="true">no</span><span class="sr">non-carrier</span></span></td>
+        <td><span class="ds-cell"><span class="ds-sq" aria-hidden="true"><i class=""></i><i class=""></i><span class="ds-sep"></span><i class=""></i><i class=""></i></span><span class="sr">2 upper, 2 deep</span></span></td>
+        <td class="ds-only-w ds-faint">V</td>
+        <td class="ds-only-w ds-faint">90+ · M</td></tr>
+  <tr>
+        <th scope="row">H21.33.013</th>
+        <td><span class="ds-cell"><span class="ds-step ds-caa" aria-hidden="true"><i class=""></i><i class=""></i></span><span class="sr">none</span><span aria-hidden="true" class="ds-faint ds-opt">none</span></span></td>
+        <td><span class="ds-cell"><span class="ds-step ds-ad" aria-hidden="true"><i class="ds-on"></i><i class="ds-on"></i><i class="ds-on"></i></span><span class="ds-lab ds-opt" aria-hidden="true">High</span><span class="sr">High</span></span></td>
+        <td><span class="ds-cell"><span class="ds-apoe ds-on" aria-hidden="true"></span><span class="ds-lab ds-opt" aria-hidden="true">carrier</span><span class="sr">carrier</span></span></td>
+        <td><span class="ds-cell"><span class="ds-sq" aria-hidden="true"><i class=""></i><i class=""></i><span class="ds-sep"></span><i class=""></i><i class=""></i></span><span class="sr">2 upper, 2 deep</span></span></td>
+        <td class="ds-only-w ds-faint">V</td>
+        <td class="ds-only-w ds-faint">90+ · F</td></tr>
+  <tr>
+        <th scope="row">H20.33.015</th>
+        <td><span class="ds-cell"><span class="ds-step ds-caa" aria-hidden="true"><i class=""></i><i class=""></i></span><span class="sr">none</span><span aria-hidden="true" class="ds-faint ds-opt">none</span></span></td>
+        <td><span class="ds-cell"><span class="ds-step ds-ad" aria-hidden="true"><i class="ds-on"></i><i class="ds-on"></i><i class=""></i></span><span class="ds-lab ds-opt" aria-hidden="true">Intermediate</span><span class="sr">Intermediate</span></span></td>
+        <td><span class="ds-cell"><span class="ds-apoe " aria-hidden="true"></span><span class="ds-faint ds-opt" aria-hidden="true">no</span><span class="sr">non-carrier</span></span></td>
+        <td><span class="ds-cell"><span class="ds-sq" aria-hidden="true"><i class=""></i><i class=""></i><span class="ds-sep"></span><i class=""></i><i class=""></i></span><span class="sr">2 upper, 2 deep</span></span></td>
+        <td class="ds-only-w ds-faint">V</td>
+        <td class="ds-only-w ds-faint">88 · M</td></tr>
+  <tr>
+        <th scope="row">H21.33.014</th>
+        <td><span class="ds-cell"><span class="ds-step ds-caa" aria-hidden="true"><i class=""></i><i class=""></i></span><span class="sr">none</span><span aria-hidden="true" class="ds-faint ds-opt">none</span></span></td>
+        <td><span class="ds-cell"><span class="ds-step ds-ad" aria-hidden="true"><i class="ds-on"></i><i class="ds-on"></i><i class=""></i></span><span class="ds-lab ds-opt" aria-hidden="true">Intermediate</span><span class="sr">Intermediate</span></span></td>
+        <td><span class="ds-cell"><span class="ds-apoe " aria-hidden="true"></span><span class="ds-faint ds-opt" aria-hidden="true">no</span><span class="sr">non-carrier</span></span></td>
+        <td><span class="ds-cell"><span class="ds-sq" aria-hidden="true"><i class=""></i><i class=""></i><span class="ds-sep"></span><i class=""></i><i class=""></i></span><span class="sr">2 upper, 2 deep</span></span></td>
+        <td class="ds-only-w ds-faint">IV</td>
+        <td class="ds-only-w ds-faint">90+ · M</td></tr>
+  <tr>
+        <th scope="row">H20.33.001</th>
+        <td><span class="ds-cell"><span class="ds-step ds-caa" aria-hidden="true"><i class=""></i><i class=""></i></span><span class="sr">none</span><span aria-hidden="true" class="ds-faint ds-opt">none</span></span></td>
+        <td><span class="ds-cell"><span class="ds-step ds-ad" aria-hidden="true"><i class="ds-on"></i><i class=""></i><i class=""></i></span><span class="ds-lab ds-opt" aria-hidden="true">Low</span><span class="sr">Low</span></span></td>
+        <td><span class="ds-cell"><span class="ds-apoe " aria-hidden="true"></span><span class="ds-faint ds-opt" aria-hidden="true">no</span><span class="sr">non-carrier</span></span></td>
+        <td><span class="ds-cell"><span class="ds-sq" aria-hidden="true"><i class=""></i><i class=""></i><span class="ds-sep"></span><i class=""></i><i class=""></i></span><span class="sr">2 upper, 2 deep</span></span></td>
+        <td class="ds-only-w ds-faint">IV</td>
+        <td class="ds-only-w ds-faint">82 · M</td></tr>
+  <tr>
+        <th scope="row">H20.33.012</th>
+        <td><span class="ds-cell"><span class="ds-step ds-caa" aria-hidden="true"><i class=""></i><i class=""></i></span><span class="sr">none</span><span aria-hidden="true" class="ds-faint ds-opt">none</span></span></td>
+        <td><span class="ds-cell"><span class="ds-step ds-ad" aria-hidden="true"><i class="ds-on"></i><i class=""></i><i class=""></i></span><span class="ds-lab ds-opt" aria-hidden="true">Low</span><span class="sr">Low</span></span></td>
+        <td><span class="ds-cell"><span class="ds-apoe " aria-hidden="true"></span><span class="ds-faint ds-opt" aria-hidden="true">no</span><span class="sr">non-carrier</span></span></td>
+        <td><span class="ds-cell"><span class="ds-sq" aria-hidden="true"><i class=""></i><i class=""></i><span class="ds-sep"></span><i class=""></i><i class=""></i></span><span class="sr">2 upper, 2 deep</span></span></td>
+        <td class="ds-only-w ds-faint">III</td>
+        <td class="ds-only-w ds-faint">90+ · F</td></tr>
+  <tr>
+        <th scope="row">H21.33.019</th>
+        <td><span class="ds-cell"><span class="ds-step ds-caa" aria-hidden="true"><i class=""></i><i class=""></i></span><span class="sr">none</span><span aria-hidden="true" class="ds-faint ds-opt">none</span></span></td>
+        <td><span class="ds-cell"><span class="ds-step ds-ad" aria-hidden="true"><i class="ds-on"></i><i class=""></i><i class=""></i></span><span class="ds-lab ds-opt" aria-hidden="true">Low</span><span class="sr">Low</span></span></td>
+        <td><span class="ds-cell"><span class="ds-apoe " aria-hidden="true"></span><span class="ds-faint ds-opt" aria-hidden="true">no</span><span class="sr">non-carrier</span></span></td>
+        <td><span class="ds-cell"><span class="ds-sq" aria-hidden="true"><i class=""></i><i class=""></i><span class="ds-sep"></span><i class=""></i><i class=""></i></span><span class="sr">2 upper, 2 deep</span></span></td>
+        <td class="ds-only-w ds-faint">0</td>
+        <td class="ds-only-w ds-faint">75 · M</td></tr>
+  <tr>
+        <th scope="row">H21.33.038</th>
+        <td><span class="ds-cell"><span class="ds-step ds-caa" aria-hidden="true"><i class=""></i><i class=""></i></span><span class="sr">none</span><span aria-hidden="true" class="ds-faint ds-opt">none</span></span></td>
+        <td><span class="ds-cell"><span class="ds-step ds-ad" aria-hidden="true"><i class="ds-on"></i><i class=""></i><i class=""></i></span><span class="ds-lab ds-opt" aria-hidden="true">Low</span><span class="sr">Low</span></span></td>
+        <td><span class="ds-cell"><span class="ds-apoe " aria-hidden="true"></span><span class="ds-faint ds-opt" aria-hidden="true">no</span><span class="sr">non-carrier</span></span></td>
+        <td><span class="ds-cell"><span class="ds-sq" aria-hidden="true"><i class=""></i><i class=""></i><span class="ds-sep"></span><i class=""></i><i class=""></i></span><span class="sr">2 upper, 2 deep</span></span></td>
+        <td class="ds-only-w ds-faint">III</td>
+        <td class="ds-only-w ds-faint">84 · F</td></tr>
+      </tbody>
+    </table>
+    </div>
   </div>
   <figcaption class="r-fc">
     <div class="r-foot">
       <p class="r-cap"><b>Eighteen donors, and one imbalance to know about.</b> Half of the 10 CAA donors carry APOE4, the main genetic risk factor for both CAA and Alzheimer's, against 1 of the 8 controls. Allowing for it did not change the result (adjusted p = 0.49; shuffled within carriers and non-carriers p = 0.77; the same two ways for Alzheimer's level, 0.77 and 0.72), but with 1 carrier among 8 controls the study cannot separate an APOE4 effect from a CAA effect.</p>
       <a class="r-csv" href="data/figures/r3-donors.csv" download aria-label="Data for the 18 donors, CSV">Data (CSV)</a>
     </div>
-    <div class="xn" role="note" aria-label="For experts"><p class="xn-k"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5h4M6.6 2.5v3.8L3.2 12.6a1.2 1.2 0 0 0 1 1.9h7.6a1.2 1.2 0 0 0 1-1.9L9.4 6.3V2.5M5 10h6"/></svg><span>For experts</span></p><div class="xn-b"><p>From SEA-AD's donor metadata: CAA = Overall CAA Score, once per donor (none graded severe); ADNC = Alzheimer's disease neuropathologic change; Braak, APOE4, age, sex. Squares: 500 µm tiles picked by layer genes, up to two upper and two deep per donor: 69 of 72. The 3 missing are upper squares of two CAA donors (one of two, and none) with no matching tile. Adjusted p: Freedman-Lane; within groups: stratified permutation.</p></div></div>
   </figcaption>
 </figure>
-            </div>
-          
-        <div class="xn" role="note" aria-label="For experts"><p class="xn-k"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5h4M6.6 2.5v3.8L3.2 12.6a1.2 1.2 0 0 0 1 1.9h7.6a1.2 1.2 0 0 0 1-1.9L9.4 6.3V2.5M5 10h6"/></svg><span>For experts</span></p><div class="xn-b"><p>80% power only for a shift of about half the donor-to-donor spread, shared by all CAA brains. Laminar's 16–64 µm signal is weak in this data. Laminar was pretrained on Xenium and Atera data; SEA-AD is MERFISH with a 140-gene panel, outside its training data, so a weak signal here may partly reflect the model, not the tissue. CAA grades: mild 4, moderate 6, severe 0. APOE4 carriers: H20.33.004, H21.33.006, H21.33.012, H21.33.031 and H21.33.040 (CAA) and H21.33.013 (control); Alzheimer's change also varies between donors. The adjusted and stratified tests address both, but 18 donors cannot fully separate them.</p></div></div>
+        </div>
 
-        <h3 class="lim-h" id="next">What comes next</h3>
-        <p class="lim-next">This is a first release: 69 squares, 18 donors, one brain region. The pipeline can rerun as data grows: more donors, other regions, larger gene panels, amyloid scored vessel by vessel. New results will be posted here whichever way they turn out, and the analysis code is open on GitHub so others can run the same test.</p>
-        <div class="xn" role="note" aria-label="For experts"><p class="xn-k"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5h4M6.6 2.5v3.8L3.2 12.6a1.2 1.2 0 0 0 1 1.9h7.6a1.2 1.2 0 0 0 1-1.9L9.4 6.3V2.5M5 10h6"/></svg><span>For experts</span></p><div class="xn-b"><p>Any new test will be written down before its data is mapped, as this one was.</p></div></div>
+        <div class="lim-nx">
+          <h3 class="lim-h" id="next">What comes next</h3>
+          <p class="lim-next">This is a first release: 69 squares, 18 donors, one brain region. The pipeline can rerun as data grows: more donors, other regions, larger gene panels, amyloid scored vessel by vessel. New results will be posted here whichever way they turn out, and the analysis code is open on GitHub so others can run the same test.</p>
+          <div class="xn" role="note" aria-label="Technical detail"><p class="xn-k"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5h4M6.6 2.5v3.8L3.2 12.6a1.2 1.2 0 0 0 1 1.9h7.6a1.2 1.2 0 0 0 1-1.9L9.4 6.3V2.5M5 10h6"/></svg><span>Technical detail</span></p><div class="xn-b"><p>Any new test will be written down before its data is mapped, as this one was.</p></div></div>
+        </div>
         <p class="oq-lede" id="questions">The next questions worth asking. If you have data, methods or ideas for any of them, we'd like to hear from you.</p>
     <ol class="oq-list">
       <li><h3>A bigger, CAA-focused dataset</h3><p>The Brain CASCADE CAA pilot is a larger CAA-focused spatial dataset on the AD Knowledge Portal (controlled access). The same test could be run on it with permission.</p></li>
@@ -1022,7 +1038,7 @@ window.__get=function(u){var k=K(u);return C[k]||(C[k]=(window.__take(u)||fetch(
             <h3 class="about-h">Built with Laminar</h3>
             <p class="lead">Laminar turned every molecule in our 69 squares into a description of its neighbourhood. Every map on this page, Find similar and the CAA test are built on those descriptions.</p>
             <p>Laminar is an AI model developed in the Gerstung and Stegle labs at DKFZ. It reads each molecule with its surroundings and can describe any patch of tissue as one list of numbers. We ran it unchanged on a desktop PC and coloured its descriptions with the rule shipped with it, the same for every square.</p>
-            <div class="xn" role="note" aria-label="For experts"><p class="xn-k"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5h4M6.6 2.5v3.8L3.2 12.6a1.2 1.2 0 0 0 1 1.9h7.6a1.2 1.2 0 0 0 1-1.9L9.4 6.3V2.5M5 10h6"/></svg><span>For experts</span></p><div class="xn-b"><div>
+            <div class="xn" role="note" aria-label="Technical detail"><p class="xn-k"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5h4M6.6 2.5v3.8L3.2 12.6a1.2 1.2 0 0 0 1 1.9h7.6a1.2 1.2 0 0 0 1-1.9L9.4 6.3V2.5M5 10h6"/></svg><span>Technical detail</span></p><div class="xn-b"><div>
               <p>Laminar (laminar-b) was run unchanged on each square plus a 100 µm margin, with its default of 8 shifted placements and an 8 µm lattice set explicitly (Laminar's own default lattice depends on input size). Colours use the colour map shipped with the weights (<span class="mono">basis="shared"</span>), with one fixed contrast for every square; nothing is fitted per square.</p>
               <p class="xn-sub">How the maps are drawn</p>
               <ul class="caveats">
@@ -1034,22 +1050,24 @@ window.__get=function(u){var k=K(u);return C[k]||(C[k]=(window.__take(u)||fetch(
             </div></div></div>
             <p>We used the model exactly as released, on a home desktop PC. Thank you to its authors for sharing the model and its weights openly; this study would not exist without them.</p>
             <p class="cite">Heidari, Tinati, Jin, Balazadeh-Meresht, Calafato, Stegle and Gerstung. <a href="https://arxiv.org/abs/2612.12003" rel="noopener">Laminar: Querying Biology at Any Scale with Tissue Embedding Fields</a>. arXiv:2612.12003 (2026). Model weights CC BY-NC 4.0 (non-commercial use).</p>
+          </div>
+          <div class="thanks-r">
+          <div class="thanks-data">
+            <h3>The tissue: Allen Institute, SEA-AD</h3>
+            <p>The tissue comes from the Seattle Alzheimer's Disease Brain Cell Atlas (SEA-AD) of the Allen Institute for Brain Science, which maps single <span class="gl" data-g="rna" tabindex="0">RNA molecules</span> of 140 genes (<span class="gl" data-g="merfish" tabindex="0">MERFISH</span>) and gives each cell a type. Each donor's brain was also examined after death for CAA and Alzheimer's changes.</p>
+            <div class="xn" role="note" aria-label="Technical detail"><p class="xn-k"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5h4M6.6 2.5v3.8L3.2 12.6a1.2 1.2 0 0 0 1 1.9h7.6a1.2 1.2 0 0 0 1-1.9L9.4 6.3V2.5M5 10h6"/></svg><span>Technical detail</span></p><div class="xn-b"><p>SEA-AD: MERFISH, middle temporal gyrus, 140-gene panel, cell-type labels for cells that pass QC. Overall CAA Score per donor: 4 mild, 6 moderate, 8 not identified. 0.5 mm tiles scored by CUX2 : RORB : FEZF2; those closest to a cohort-wide upper or deep profile are cut, skipping gaps and white matter (full rules under "How the squares were chosen"). Each molecule is matched to its cell, and each cell to SEA-AD's label.</p></div></div>
+            <p>Our thanks to the Allen Institute and its partners for sharing it openly, and above all to the donors and their families, whose gift made this possible.</p>
+            <p class="cite">Data: Allen Institute for Brain Science, SEA-AD (Gabitto et al., Nature Neuroscience 2024), used under the Allen Institute terms of use.</p>
+          </div>
             <div class="try">
               <p>Laminar and its weights are open for non-commercial research. Its authors run a demo hosted on Hugging Face: upload a transcript table, download the embeddings.</p>
               <div class="btns"><a class="pill" href="https://elihei-laminar.hf.space/" rel="noopener">Try Laminar on your own data <span class="arr" aria-hidden="true">↗</span></a><a class="pill" href="https://elihei2.github.io/laminar" rel="noopener">Laminar project site <span class="arr" aria-hidden="true">↗</span></a></div>
             </div>
           </div>
-          <div class="thanks-data">
-            <h3>The tissue: Allen Institute, SEA-AD</h3>
-            <p>The tissue comes from the Seattle Alzheimer's Disease Brain Cell Atlas (SEA-AD) of the Allen Institute for Brain Science, which maps single <span class="gl" data-g="rna" tabindex="0">RNA molecules</span> of 140 genes (<span class="gl" data-g="merfish" tabindex="0">MERFISH</span>) and gives each cell a type. Each donor's brain was also examined after death for CAA and Alzheimer's changes.</p>
-            <div class="xn" role="note" aria-label="For experts"><p class="xn-k"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5h4M6.6 2.5v3.8L3.2 12.6a1.2 1.2 0 0 0 1 1.9h7.6a1.2 1.2 0 0 0 1-1.9L9.4 6.3V2.5M5 10h6"/></svg><span>For experts</span></p><div class="xn-b"><p>SEA-AD: MERFISH, middle temporal gyrus, 140-gene panel, cell-type labels for cells that pass QC. Overall CAA Score per donor: 4 mild, 6 moderate, 8 not identified. 0.5 mm tiles scored by CUX2 : RORB : FEZF2; those closest to a cohort-wide upper or deep profile are cut, skipping gaps and white matter (full rules under "How the squares were chosen"). Each molecule is matched to its cell, and each cell to SEA-AD's label.</p></div></div>
-            <p>Our thanks to the Allen Institute and its partners for sharing it openly, and above all to the donors and their families, whose gift made this possible.</p>
-            <p class="cite">Data: Allen Institute for Brain Science, SEA-AD (Gabitto et al., Nature Neuroscience 2024), used under the Allen Institute terms of use.</p>
-          </div>
         </div>
         <section class="about-p" id="abp-3" aria-labelledby="abp-3-h"><h3 class="about-h" id="abp-3-h">Things to keep in mind</h3>
           <div><ul class="caveats"><li>Each square is one person's tissue. Two squares can differ because of the person, the tissue or data quality rather than CAA.</li><li>The maps show nothing finer than 8 µm, a bit smaller than a cell.</li><li>Find similar scores are best compared within one square, or between squares from the same depth.</li><li>Cell outlines are drawn around each cell's molecules (cells with 20 or more), so they are approximate.</li><li>Grey on the left side means a molecule outside any labelled cell, or in a cell SEA-AD removed in quality control.</li></ul></div>
-          <div class="xn" role="note" aria-label="For experts"><p class="xn-k"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5h4M6.6 2.5v3.8L3.2 12.6a1.2 1.2 0 0 0 1 1.9h7.6a1.2 1.2 0 0 0 1-1.9L9.4 6.3V2.5M5 10h6"/></svg><span>For experts</span></p><div class="xn-b"><div>
+          <div class="xn" role="note" aria-label="Technical detail"><p class="xn-k"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5h4M6.6 2.5v3.8L3.2 12.6a1.2 1.2 0 0 0 1 1.9h7.6a1.2 1.2 0 0 0 1-1.9L9.4 6.3V2.5M5 10h6"/></svg><span>Technical detail</span></p><div class="xn-b"><div>
         <ul class="caveats">
           <li>The field is stored on an 8 µm grid, so the 8 µm view is its finest detail; nothing finer is invented. Discs weight each grid cell by the share of it inside the disc; Laminar's own disc query counts a grid cell fully when its centre is inside. The two agree closely (cosine, over 15,200 random points in 19 squares): median 0.997 at 14 µm, 0.999 at 25 µm and 0.9998 at 45 µm; 99% of points are above 0.88, 0.97 and 0.99. At single sparse points, where only one or two grid cells hold molecules, they can differ a lot (at 14 and 25 µm even close to 0), because the centre rule jumps when one grid cell enters or leaves the disc.</li>
           <li><b>Find similar</b> describes every place by its 14 µm neighbourhood (a disc with the area of a 25 µm square). Similarity is the cosine between two descriptions after removing the average neighbourhood: <b>1 = the same as the selection; 0 or below = no more like it than an average neighbourhood</b> (all shown in the darkest colour), on one scale for every square and selection. It is computed in 32 leading directions of Laminar's descriptions, fitted once on all 69 squares (33 upper, 36 deep) and then fixed; the zero point is the average neighbourhood of those squares. Two random places in the same square score about 0.12 on average in upper squares and 0.17 in deep squares (0.04 to 0.39, square by square). The 32 directions reproduce the full 1024-number similarities with a correlation of <span id="cav-basis">0.997 or better (typically 0.999)</span> on squares left out of the fit.</li>
@@ -1081,7 +1099,7 @@ window.__get=function(u){var k=K(u);return C[k]||(C[k]=(window.__take(u)||fetch(
     <h2 id="cite-h">Using this work</h2>
     <div class="cite-grid">
       <div>
-        <p class="cite-txt" id="cite-txt">DeRiseis, C. (2026). CAA Tissue Explorer: Laminar neighbourhoods around blood vessels in cerebral amyloid angiopathy (Version 1). Independent research. https://deriseis.github.io/caa-tissue-explorer/</p>
+        <p class="cite-txt" id="cite-txt">DeRiseis, C. (2026). CAA Tissue Explorer: Laminar neighbourhoods around blood vessels in cerebral amyloid angiopathy (Version 1.1). <a href="https://deriseis.github.io/caa-tissue-explorer/">https://deriseis.github.io/caa-tissue-explorer/</a></p>
         <div class="cite-tools">
           <button type="button" class="ghost" id="cite-copy" data-copy="cite-txt">Copy citation</button>
           <span class="cite-ok" id="cite-ok" role="status" aria-live="polite"></span>
@@ -1092,32 +1110,43 @@ window.__get=function(u){var k=K(u);return C[k]||(C[k]=(window.__take(u)||fetch(
   author       = {DeRiseis, Christopher},
   title        = {CAA Tissue Explorer: Laminar neighbourhoods around blood vessels in cerebral amyloid angiopathy},
   year         = {2026},
-  version      = {1},
-  note         = {Independent research}
+  version      = {1.1},
+  url          = {https://deriseis.github.io/caa-tissue-explorer/}
 }</pre>
           <button type="button" class="ghost" data-copy="cite-bib">Copy BibTeX</button>
         </div>
-        <p class="cite-also">When you use the data or the model, please also cite them:</p>
-        <ul class="refs">
-          <li>Heidari, E. et al. Laminar: Querying Biology at Any Scale with Tissue Embedding Fields. <a href="https://arxiv.org/abs/2612.12003" rel="noopener">arXiv:2612.12003</a> (2026).</li>
-          <li>Gabitto, M. I. et al. Integrated multimodal cell atlas of Alzheimer's disease. <i>Nature Neuroscience</i> 27, 2366–2383 (2024). <a href="https://doi.org/10.1038/s41593-024-01774-5" rel="noopener">doi:10.1038/s41593-024-01774-5</a></li>
-          <li>SEA-AD dataset, Allen Institute for Brain Science. <a href="https://portal.brain-map.org/explore/seattle-alzheimers-disease" rel="noopener">portal.brain-map.org/explore/seattle-alzheimers-disease</a></li>
-        </ul>
       </div>
-      <div class="changelog" id="changelog">
-        <h3>Version 1 · December 2026</h3>
-        <ul>
-          <li>First release: 69 squares of middle temporal gyrus from 18 SEA-AD donors (10 with CAA, 8 without), every molecule in place.</li>
-          <li>Laminar neighbourhood maps at 45, 25, 14 and 8 µm, per cell and per molecule, with Find similar.</li>
-          <li>The pre-specified vessel-neighbourhood test, its controls and its result.</li>
-          <li>Explainers on how Laminar works and how the study used it.</li>
-        </ul>
+      <div class="cite-r">
+        <div class="changelog" id="changelog">
+          <h3>Version 1.1 · 23 December 2026</h3>
+          <ul>
+            <li>Tighter, more balanced layout; "Technical detail" notes; clickable squares on the slice locator.</li>
+            <li>A plain answer to "where is the CAA?" beside the tissue, and a vessel finder on Compare two donors.</li>
+            <li>A note on the per-gene tables (one exploratory CALB1 row; not a result). The study's result is unchanged.</li>
+          </ul>
+          <h3>Version 1 · 22 December 2026</h3>
+          <ul>
+            <li>First release: 69 squares of middle temporal gyrus from 18 SEA-AD donors (10 with CAA, 8 without), every molecule in place.</li>
+            <li>Laminar neighbourhood maps at 45, 25, 14 and 8 µm, per cell and per molecule, with Find similar.</li>
+            <li>The pre-specified vessel-neighbourhood test, its controls and its result.</li>
+            <li>Explainers on how Laminar works and how the study used it.</li>
+          </ul>
+        </div>
+        <div class="cite-side">
+          <p class="cite-also">When you use the data or the model, please also cite them:</p>
+          <ul class="refs">
+            <li>Heidari, E. et al. Laminar: Querying Biology at Any Scale with Tissue Embedding Fields. <a href="https://arxiv.org/abs/2612.12003" rel="noopener">arXiv:2612.12003</a> (2026).</li>
+            <li>Gabitto, M. I. et al. Integrated multimodal cell atlas of Alzheimer's disease. <i>Nature Neuroscience</i> 27, 2366–2383 (2024). <a href="https://doi.org/10.1038/s41593-024-01774-5" rel="noopener">doi:10.1038/s41593-024-01774-5</a></li>
+            <li>SEA-AD dataset, Allen Institute for Brain Science. <a href="https://portal.brain-map.org/explore/seattle-alzheimers-disease" rel="noopener">portal.brain-map.org/explore/seattle-alzheimers-disease</a></li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ============ a note from the author ============ -->
-  <section class="note wrap" id="note" aria-labelledby="note-h">
+  <!-- ============ a note from the author, and the closing line beside it ============ -->
+  <div class="end-row wrap">
+  <section class="note" id="note" aria-labelledby="note-h">
     <p class="kicker">A note from the author</p>
     <h2 class="sr" id="note-h">A note from the author</h2>
     <div class="note-body">
@@ -1125,15 +1154,16 @@ window.__get=function(u){var k=K(u);return C[k]||(C[k]=(window.__take(u)||fetch(
       <p>I built this study and this explorer to find out, with AI assistance throughout, and with every key number re-checked in separate reviews before it went up here. The answer this time was "no clear difference," and I've tried to report that as carefully as a "yes" would deserve. It still tells us something about where today's tools and data stop being able to see, and what a stronger study would need.</p>
       <p>This is a first release, not a finished project. If you work on CAA, vascular biology or spatial data, I'd love to hear from you, whether you spot a mistake, know a dataset we should test next, or want to collaborate. Everything here is meant to be open, credited and built on.</p>
       <p>You can reach me through the project on GitHub: <a href="https://github.com/deriseis/caa-tissue-explorer/issues">open an issue</a> or <a href="https://github.com/deriseis/caa-tissue-explorer/discussions">start a discussion</a>.</p>
-      <p class="note-sig">Christopher DeRiseis</p>
+      <p class="note-sig">Christopher DeRiseis · <a href="https://orcid.org/0009-0009-2706-0082" rel="noopener">ORCID 0009-0009-2706-0082</a></p>
     </div>
   </section>
 
   <!-- ============ closing ============ -->
-  <section class="closing wrap" aria-label="Closing">
+  <section class="closing" aria-label="Closing">
     <p class="close-st">Every square the test used is here. Zoom in, switch donors, ask the model what else looks like a vessel, and judge for yourself.</p>
     <a class="pill" href="#explore">Back to the tissue <span aria-hidden="true">↑</span></a>
   </section>
+  </div>
 
 </main>
 
@@ -1141,7 +1171,7 @@ window.__get=function(u){var k=K(u);return C[k]||(C[k]=(window.__take(u)||fetch(
   <div class="wrap foot-in">
     <div class="foot-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="m-ring" cx="12" cy="12" r="10.5"/><path class="m-vessel" d="M4 15c3-1 4-5 8-5s5 3 8 2"/><circle class="m-dot" cx="9" cy="7.6" r="1.3"/><circle class="m-dot" cx="15.5" cy="16.2" r="1.3"/></svg><span>CAA Tissue Explorer</span></div>
     <div class="foot-txt">
-      <p>By Christopher DeRiseis, independent researcher. <a href="#changelog">Version 1 · December 2026 · 69 squares · 18 donors</a>.</p>
+      <p>By Christopher DeRiseis (<a href="https://orcid.org/0009-0009-2706-0082" rel="noopener">ORCID</a>), independent researcher. <a href="#changelog">Version 1.1 · December 2026 · 69 squares · 18 donors</a>.</p>
       <p>Tissue data: Allen Institute for Brain Science, SEA-AD (Gabitto et al., <i>Nature Neuroscience</i> 2024), under the Allen Institute <a href="https://alleninstitute.org/legal/terms-use/" rel="noopener">Terms of Use</a>. Neighbourhood maps: Laminar, Heidari et al., DKFZ; model weights CC BY-NC 4.0. Our maps and derived data: CC BY-NC 4.0, noncommercial research use. <a href="#licences">Licences</a> · <a href="#cite">How to cite</a></p>
       <p>Research use only. This site is not medical advice and is not a basis for diagnosis or treatment.</p>
     </div>

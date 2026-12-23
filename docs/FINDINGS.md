@@ -152,3 +152,19 @@ their average, would not be caught at all. With no planted effect the test fired
 middle temporal gyrus only; SEA-AD's 140-gene MERFISH panel (few vessel-wall and amyloid-response genes);
 CAA is one overall score per brain, so vessels with and without amyloid are mixed; Laminar's 16-64 um signal is
 weak in this data.
+
+## Addendum 2026-12-23: CALB1 gene-table row (exploratory composition observation)
+
+Found while drafting the paper; not part of the pre-specified result, which is unchanged (p = 0.7378). Verdict of
+review 19, numbers re-run in `analysis/vessel-niche/review-19/calb1_check.txt`: **an exploratory, descriptive
+observation about tissue composition. Not a lead (the lead rule does not cover gene tables), not a finding, and not
+evidence about the vessel neighbourhood.**
+
+Deep-cortex CALB1 share of ring molecules is higher in CAA donors (0.00084 vs 0.00049, p = 0.00018, q = 0.025
+within its family; 1 of 790 bins rows). The cells unit agrees in direction (p 0.002, q 0.28). It is not specific to
+the ring: ring-vs-far p 0.24, and the whole analysed box shows the difference too (p 0.012). It is fragile: a median
+of 18.5 CALB1 molecules per donor in the ring, 6 of 18 leave-one-donor-out removals lose q < 0.05, q 0.17 without the
+3 worst-quality donors. Counted across the whole gene table it is not significant: max-statistic donor-label
+permutation p = 0.11 over 790 rows (0.19 over both units' 1,526 rows). (Review 19 had ≈ 0.10 / ≈ 0.17 from 5,000
+random permutations; the re-run by exact enumeration is used.) Disclosed on the site (Results, "Gene tables") and in the paper draft. Review 19 itself is not in this repository yet: it
+also reviews the unpublished paper draft.

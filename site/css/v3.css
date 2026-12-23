@@ -13,7 +13,7 @@
   /* type scale: nine sizes, the three largest fluid */
   --fs-xs: 10.5px; --fs-s: 12px; --fs-m: 13.5px; --fs-b: 15px; --fs-l: 17px; --fs-xl: 20px;
   --fs-2: clamp(22px, 2.1vw, 26px); --fs-3: clamp(26px, 2.7vw, 34px); --fs-4: clamp(31px, 3.4vw, 49px);
-  --sec: 88px; --sec-major: 112px;
+  --sec: 72px; --sec-major: 88px;
   --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 72px; --s9: 112px;
   --ctl: 32px; --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --display: var(--sans); --surface: #19191c; --r: 14px;
@@ -415,7 +415,7 @@ kbd { font: var(--fs-xs) var(--mono); border: 1px solid var(--line-2); border-bo
 .stats-row span { font: 400 var(--fs-m)/1.4 var(--sans); color: var(--muted); }
 
 /* accordion */
-.acc { border-top: 1px solid var(--line-2); margin-bottom: var(--s8); }
+.acc { border-top: 1px solid var(--line-2); }
 .acc-item { border-bottom: 1px solid var(--line-2); scroll-margin-top: 64px; }
 .acc-item { padding-block: var(--sec); }
 .acc-item:last-child { border-bottom: 0; }
@@ -545,7 +545,7 @@ kbd { font: var(--fs-xs) var(--mono); border: 1px solid var(--line-2); border-bo
 .cite-sec .refs { font-size: var(--fs-m); }
 .changelog { padding: var(--s5); border: 1px solid var(--line); border-radius: 12px; scroll-margin-top: 80px; }
 .changelog h3 { font: var(--card-h); }
-.changelog h3::before { content: "Changelog"; display: block; font: 400 var(--fs-xs)/1 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); margin-bottom: 10px; }
+.changelog h3:first-child::before { content: "Changelog"; display: block; font: 400 var(--fs-xs)/1 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); margin-bottom: 10px; }
 .changelog ul { margin: var(--s3) 0 0; padding-left: 1.1em; display: grid; gap: 6px; }
 .changelog li { font: 400 var(--fs-b)/1.5 var(--sans); }
 
@@ -965,7 +965,7 @@ body:not([data-ready="1"]) .callout, body:not([data-ready="1"]) .scalebar2, body
 @media (min-width: 1024px) and (hover: hover) { .mx-block + .mx-block .mx-rl { display: none; } }
 .howto-grid .mini-k { font: 500 var(--fs-m)/1.3 var(--sans); letter-spacing: 0; text-transform: none; color: var(--head); }
 kbd { white-space: nowrap; }
-@media (max-width: 760px) { :root { --sec: 56px; --sec-major: 72px; } }
+@media (max-width: 760px) { :root { --sec: 48px; --sec-major: 56px; } }
 #about .acc-panel > .ai-note + .ai-note { margin-top: var(--s3); padding-top: 0; border-top: 0; }
 /* M16: BibTeX wraps instead of clipping; copying still gives valid BibTeX */
 .bib pre { overflow-x: visible; white-space: pre-wrap; overflow-wrap: anywhere; }
@@ -1014,11 +1014,225 @@ main p { max-width: 72ch; }
 }
 /* figures in their sections: R4 under the numbers in the question's right column; the donor table under the
    Limits list; R2 + R2b inside the "tool sees vessels" block */
-@media (min-width: 1024px) {
-  .q-grid { grid-template-rows: auto 1fr; }
-  .q-grid > div:first-child { grid-row: 1 / span 2; }
-  .q-grid > .q-fig { grid-column: 2; grid-row: 2; margin-top: var(--s6); }
-}
 .lim-fig { margin-top: var(--s6); max-width: 760px; }
 .res-block .res-figs { margin-top: var(--s5); }
 .xn.xn-in .xn-b, .xn.xn-in .xn-b p { font: inherit; }
+
+/* ------------------------------------------------------------------ round 5: tighter rhythm, no lopsided columns
+   The question: lead beside the numbers; the ring figure on its own full row (map left, bands + caption right);
+   the technical note full width in two balanced columns, the references flowing with it. */
+.q-grid { align-items: start; }
+.q-grid .q-text > :first-child { margin-top: 0; }
+.q-grid > .q-fig, .q-grid > .q-xn { grid-column: 1 / -1; margin-top: 0; }
+.q-xn { max-width: none; }
+.q-xn .refs { display: block; }
+.q-xn .refs li { break-inside: avoid; margin-top: 6px; }
+@media (min-width: 1024px) {
+  .q-grid { row-gap: var(--s6); }
+  .q-grid .stats-row { align-self: center; }
+  .q-xn .xn-b { columns: 2; column-gap: var(--s7); }
+  .q-xn .xn-b > p { margin-top: 0; margin-bottom: var(--s3); }
+  .q-xn .refs { margin-top: 0; }
+  .q-xn .refs li:first-child { margin-top: 0; }
+  .q-fig .r-fg { display: grid; grid-template-columns: minmax(0, 600px) minmax(320px, 1fr); column-gap: var(--g2); align-items: start; }
+  .q-fig .rg { display: contents; }
+  .q-fig .rg > div:first-child { grid-column: 1; grid-row: 1 / span 2; }
+  .q-fig .rg > div:nth-child(2) { grid-column: 2; grid-row: 1; }
+  .q-fig .r-fc { grid-column: 2; grid-row: 2; margin-top: var(--s5); }
+  .q-fig .rg-bands div:first-child { border-top: 0; padding-top: 0; }
+  .q-fig .rg .rg-map { width: 100%; }
+}
+/* the result: headline and link left, the four numbers right */
+@media (min-width: 1024px) {
+  .res-band .wrap { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); column-gap: var(--g2); align-items: center; }
+  .res-band .wrap > * { grid-column: 1; }
+  .res-band .sec-k { grid-row: 1; }
+  .res-band .res-band-h { grid-row: 2; }
+  .res-band .res-band-more { grid-row: 3; margin-top: var(--s5); }
+  .res-band .res-nums { grid-column: 2; grid-row: 1 / span 3; margin: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); border-block: 0; }
+  .res-band .res-nums div { padding: var(--s4) var(--s4) var(--s4) 0; border-top: 1px solid var(--line); }
+  .res-band .res-nums div:nth-child(even) { padding-left: var(--s5); border-left: 1px solid var(--line); }
+  .res-band .res-nums div:nth-child(odd) { padding-left: 0; border-left: 0; }
+  .res-band .res-nums div:nth-child(n + 3) { border-bottom: 1px solid var(--line); }
+}
+/* 69 squares: text beside the matrix, the technical note a full-width row under both */
+.dock > .dock-x { grid-column: 1 / -1; max-width: none; margin-top: 0; }
+@media (min-width: 1024px) { .dock-x .xn-b p { max-width: 120ch; } }
+/* About this square: facts + the CAA note left, a larger locator right */
+.sq-facts { min-width: 0; }
+.caa-where { margin: var(--s4) 0 0; max-width: 72ch; font: 400 var(--fs-m)/1.55 var(--sans); color: var(--muted); }
+.caa-where b { color: var(--text); font-weight: 500; }
+.loc-map { position: relative; width: min(100%, 360px); aspect-ratio: 1; }
+.locator .loc-map canvas { width: 100%; height: 100%; }
+.locator figcaption { max-width: 360px; }
+.loc-map.loc-wait canvas { background: var(--stage) linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.04) 50%, transparent 70%) 0 0 / 250% 100%; animation: loc-sk 1.6s linear infinite; }
+@keyframes loc-sk { to { background-position: -250% 0; } }
+@media (prefers-reduced-motion: reduce) { .loc-map.loc-wait canvas { animation: none; } }
+.loc-b { position: absolute; padding: 0; border: 0; background: transparent; cursor: pointer; border-radius: 4px; transform: translate(-50%, -50%); width: 40px; height: 40px; }
+.loc-b::after { content: ""; position: absolute; left: 50%; top: 50%; width: var(--ds, 8px); height: var(--ds, 8px); transform: translate(-50%, -50%); border-radius: 2px; }
+.loc-b:hover::after, .loc-b.hot::after { box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.55); }
+.loc-b:focus-visible { outline: none; }
+.loc-b:focus-visible::after { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--cyan); }
+.loc-b[aria-current="true"] { cursor: default; }
+.loc-tip { position: absolute; z-index: 2; pointer-events: none; transform: translate(-50%, calc(-100% - 10px)); padding: 5px 9px; border-radius: 4px; background: var(--raise); border: 1px solid var(--line-2); font: 400 var(--fs-s)/1.35 var(--mono); color: var(--head); white-space: nowrap; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45); }
+@media (max-width: 760px) {
+  .locator { grid-template-columns: 160px minmax(0, 1fr); }
+  .loc-map { width: 160px; }
+  .locator .loc-map canvas { width: 160px; height: 160px; }
+  .loc-tip { font-size: 11px; }
+}
+.dock-x .xn-b p { max-width: none; }
+/* Results: the two figures side by side; their one technical note sits under the shorter (right) figure */
+.res-figs > .xn { margin-top: 0; max-width: none; }
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .res-figs { grid-template-columns: minmax(0, 1fr); }
+  .res-figs > .xn .xn-b > div { columns: 2; column-gap: var(--s7); }
+  .res-figs > .xn .xn-b p { margin: 0 0 var(--s3); }
+}
+@media (min-width: 1280px) {
+  .res-figs { align-items: start; grid-template-columns: minmax(0, 10fr) minmax(0, 11fr); }
+  .res-figs > .res-fig:first-child { grid-row: 1 / span 2; }
+  .res-figs > .res-fig:nth-child(2) { grid-column: 2; grid-row: 1; }
+  .res-figs > .xn { grid-column: 2; grid-row: 2; }
+}
+/* "What was run" and its neighbours flow in two balanced columns instead of a lopsided grid */
+@media (min-width: 1024px) {
+  .res .xn .res-grid-x { display: block; columns: 2; column-gap: var(--s7); }
+  .res .xn .res-grid-x > div { break-inside: avoid-column; margin: 0 0 var(--s5); }
+  .res .xn .res-grid-x > div:first-child { break-inside: auto; }
+  .res .xn .res-grid-x h3 { break-after: avoid; }
+}
+/* Using this work: changelog and the data/model references share the right column */
+.cite-r { display: grid; gap: var(--s5); align-content: start; min-width: 0; }
+.cite-side .cite-also { margin-top: 0; }
+/* Data and credits: the SEA-AD card and the Laminar demo share the right column */
+.thanks-r { display: grid; align-content: start; min-width: 0; }
+.thanks-r > .try { margin-top: var(--s5); }
+/* How it works, "In more detail": no half-empty rows */
+.xp-rules { grid-template-columns: minmax(0, 1fr); }
+.xp-rules .xn { max-width: none; }
+.xp-bands .xp-text > .xn-src { margin-top: var(--s5); }
+.xp-notes { display: grid; gap: var(--s4) var(--s5); margin-top: var(--s5); }
+.xp-notes > .xn { margin-top: 0; max-width: none; }
+@media (min-width: 1024px) {
+  .xp-rules .xn-b { columns: 2; column-gap: var(--s7); }
+  .xp-rules .xn-b > p { margin: 0 0 var(--s3); }
+  .xp-bands .xp-fig { max-width: 560px; }
+  .xp-test .xp-text { display: contents; }
+  .xp-test .xp-text > h4, .xp-test .xp-text > .xp-plain { grid-column: 1; }
+  .xp-test { grid-template-rows: auto 1fr; }
+  .xp-test .xp-text > h4 { align-self: start; }
+  .xp-test > .xp-fig { grid-column: 2; grid-row: 1 / span 2; }
+  .xp-test .xp-text > .xn { grid-column: 1 / span 2; max-width: none; margin-top: 0; }
+  .xp-test .xp-text > .xn .xn-b { columns: 2; column-gap: var(--s7); }
+  .xp-test .xp-text > .xn .xn-b > p { margin: 0 0 var(--s3); }
+  .xp-notes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 761px) and (max-width: 1023px) {
+  .sq-facts { display: contents; }
+  .sq-info .facts2 { grid-column: 1; grid-row: 1; }
+  .sq-info .locator { grid-column: 2; grid-row: 1; }
+  .sq-info .caa-where { grid-column: 1 / -1; grid-row: 2; margin-top: 0; }
+}
+@media (min-width: 1024px) and (max-width: 1279px) { .cite-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+
+/* ------------------------------------------------------------------ round 6 (review 20): no one-sided blocks
+   Every block that left the right half empty now uses the page split (7/5) from 1024 px, or from 1280 px where
+   the left side needs the room (Limits donor table). Nothing collapses or hides; the stacked order below 1024 is
+   unchanged. */
+/* M7: one "Changelog" label, room above the older version */
+.changelog ul + h3 { margin-top: var(--s5); }
+/* M3: the CALB1 row is a side note, set apart from the result */
+.res-note { margin-top: var(--s4); font: 400 var(--fs-m)/1.6 var(--sans); color: var(--text-2); }
+.res-note::before { content: "Outside the test"; display: block; margin-bottom: 8px; font: 400 var(--fs-xs)/1 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); }
+/* Limits: "What comes next" with its one-line note */
+.lim-nx { margin-top: var(--s8); }
+.lim-nx > .lim-h { margin-top: 0; }
+/* L10 */
+.cite-txt { max-width: none; }
+/* L2: the open square on the locator reads at a glance */
+.loc-b[aria-current="true"]::after { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px #fff, 0 0 12px 3px rgba(255, 255, 255, 0.35); }
+.loc-b[aria-current="true"]:focus-visible::after { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--cyan), 0 0 12px 3px rgba(62, 232, 255, 0.35); }
+/* L6: Find similar map capped on very wide screens */
+#xp-more .xp-pair.search { max-width: 860px; }
+@media (min-width: 1024px) {
+  /* M2: What is CAA: the two paragraphs side by side (what it is | what it does), the technical note a full row in
+     two columns, then the figure */
+  .caa-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--s5); }
+  .caa-grid > div:first-child { display: contents; }
+  .caa-grid > div:first-child > p { grid-row: 1; margin-top: 0; }
+  .caa-grid > div:first-child > p + p { grid-column: 2; margin-top: 0; }
+  .caa-grid > div:first-child > .xn { grid-column: 1 / -1; grid-row: 2; margin-top: 0; max-width: none; }
+  .caa-grid > div:first-child > .xn .xn-b { columns: 2; column-gap: var(--s7); }
+  .caa-grid > div:first-child > .xn .xn-b > * { break-inside: avoid; }
+  .caa-grid > div:first-child > .xn .xn-b > p { margin: 0 0 var(--s3); }
+  .caa-grid > .fig-b { grid-column: 1 / -1; grid-row: 3; margin-top: var(--s5); }
+  /* M5: How it works opening: caption left, sources right; lede left, its note right */
+  .r-fg[data-fig="p1"] .r-fc { display: grid; grid-template-columns: var(--split); column-gap: var(--g2); align-items: start; }
+  .r-fg[data-fig="p1"] .r-fc > .r-cap { max-width: none; }
+  .r-fg[data-fig="p1"] .r-fc > .r-src { margin-top: 0; max-width: none; }
+  .how-intro { display: grid; grid-template-columns: var(--split); column-gap: var(--g2); align-items: start; }
+  .how-intro > .xp-lede { max-width: none; }
+  .how-intro > .xn { margin-top: 0; max-width: none; }
+  /* M3: Results opens with the question and "The test" left, the CALB1 side note right */
+  .res-plain { display: grid; grid-template-columns: var(--split); column-gap: var(--g2); align-items: start; }
+  .res-plain > * { grid-column: 1 / -1; min-width: 0; }
+  .res-plain > .res-lead { grid-column: 1; grid-row: 1; }
+  .res-plain > .res-block:first-of-type { display: contents; }
+  .res-plain > .res-block:first-of-type > h3 { grid-column: 1; grid-row: 2; margin-top: var(--s6); }
+  .res-plain > .res-block:first-of-type > p:not(.res-note) { grid-column: 1; grid-row: 3; }
+  .res-plain > .res-block:first-of-type > .res-note { grid-column: 2; grid-row: 1 / span 3; margin-top: 0; padding-left: var(--s5); border-left: 1px solid var(--line); }
+  .res-plain > .res-block:first-of-type > .res-fig { grid-column: 1 / -1; grid-row: 4; }
+  .res-plain > .res-block:nth-of-type(2) { margin-top: var(--s7); }
+  /* M4: the re-run chart's technical note across the full width, in two columns */
+  .res-fig[data-slot="r1"] .xn { max-width: none; }
+  .res-fig[data-slot="r1"] .xn .xn-b { columns: 2; column-gap: var(--s7); }
+  .res-fig[data-slot="r1"] .xn .xn-b > p { margin: 0 0 var(--s3); }
+  /* Limits: heading + text left, the note right */
+  .lim-nx { display: grid; grid-template-columns: var(--split); column-gap: var(--g2); align-items: start; }
+  .lim-nx > .lim-h, .lim-nx > .lim-next { grid-column: 1; }
+  .lim-nx > .xn { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; max-width: none; }
+  /* M1: Things to keep in mind in two columns, the note's list too */
+  #abp-3 > div > .caveats, #abp-3 .xn .caveats { columns: 2; column-gap: var(--s7); display: block; max-width: none; }
+  #abp-3 .caveats > li { break-inside: avoid; margin-bottom: 8px; }
+  #abp-3 .xn { max-width: none; }
+  /* M6: the also-cite references a full-width row of three under the citation and the changelog */
+  .cite-r { display: contents; }
+  .cite-side { grid-column: 1 / -1; padding-top: var(--s5); border-top: 1px solid var(--line); }
+  .cite-side .refs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s5) var(--g2); }
+  .cite-side .refs li { max-width: none; margin: 0; }
+  .cite-grid { row-gap: var(--s6); }
+  /* L1: the author's note and the closing line share one row */
+  .end-row { display: grid; grid-template-columns: var(--split); column-gap: var(--g2); align-items: end; border-top: 1px solid var(--line); }
+  .end-row > .note, .end-row > .closing { border-top: 0; min-width: 0; }
+  .end-row > .note-body, .end-row .note-body { max-width: 72ch; }
+  .end-row > .closing { padding-left: var(--s6); border-left: 1px solid var(--line); margin-block: var(--sec); padding-block: 0; }
+}
+/* H2: Limits donor block in two columns from 1280: table and caption left; the three summaries, the key and the
+   technical note right */
+@media (min-width: 1280px) {
+  #limits .lim-fig { max-width: none; }
+  #limits .r-fg[data-fig="r3"] { grid-template-columns: minmax(700px, 7fr) minmax(0, 5fr); grid-template-rows: auto 1fr; column-gap: var(--g2); align-items: start; }
+  #limits .ds-side { display: block; grid-column: 2; grid-row: 1 / span 2; }
+  #limits .ds-main { grid-column: 1; grid-row: 1; }
+  #limits .r-fg[data-fig="r3"] > .r-fc { grid-column: 1; grid-row: 2; }
+  #limits .ds-side .ds-tal { grid-template-columns: minmax(0, 1fr); gap: var(--s5); }
+  #limits .ds-side > .xn { margin-top: var(--s6); max-width: none; }
+  #limits .ds-side > .r-key { margin-top: var(--s5); }
+}
+/* very wide: the table takes two thirds so the right column (summaries, key, note) ends with it */
+@media (min-width: 1920px) { #limits .r-fg[data-fig="r3"] { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); } }
+@media (min-width: 1024px) and (max-width: 1279px) {
+  #limits .lim-fig { max-width: none; }
+  #limits .ds-side > .xn { max-width: none; }
+  #limits .ds-side .ds-tal { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--s5); }
+  #limits .ds-side > .xn .xn-b { columns: 2; column-gap: var(--s7); }
+  #limits .ds-side > .xn .xn-b > p { margin: 0 0 var(--s3); }
+}
+/* L3: phones: the locator map gets the full row (bigger squares, easier taps), the caption under it */
+@media (max-width: 760px) {
+  .locator { grid-template-columns: minmax(0, 1fr); }
+  .loc-map { width: min(100%, 300px); }
+  .locator .loc-map canvas { width: 100%; height: 100%; }
+  .locator figcaption { max-width: 300px; }
+}

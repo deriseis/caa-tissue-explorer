@@ -113,6 +113,25 @@
 
 /* ------------------------------------------------------------------ under the panels: how to, cell-type key, genes */
 .cmp-under { padding: var(--s4) 0 var(--s8); }
+/* "Where is the CAA?": the answer sits right under the squares, with the button that finds the vessel cells */
+.cmp-where { display: grid; grid-template-columns: var(--g7) var(--g5); gap: var(--s4) var(--ggap); margin: var(--s2) 0 var(--s5); padding: var(--s5) var(--s5) var(--s5) var(--s5); border: 1px solid var(--line-2); border-radius: var(--r); background: rgba(255, 255, 255, 0.025); }
+.cw-txt { display: grid; gap: var(--s3); align-content: start; min-width: 0; }
+.cw-h { font: 500 var(--fs-xl)/1.25 var(--sans); letter-spacing: -0.015em; color: var(--head); }
+.cw-p { font: 400 var(--fs-b)/1.6 var(--sans); color: var(--text); max-width: 68ch; }
+.cw-next { font: 400 var(--fs-m)/1.55 var(--sans); color: var(--muted); max-width: 68ch; }
+.cw-nk { margin-right: 8px; font: 400 var(--fs-xs)/1 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); }
+.cw-act { display: grid; gap: var(--s3); align-content: start; justify-items: start; min-width: 0; padding-left: var(--s5); border-left: 1px solid var(--line); }
+.cw-key { display: flex; align-items: flex-start; gap: 12px; font: 400 var(--fs-m)/1.5 var(--sans); color: var(--text); }
+.cw-dots { display: inline-flex; gap: 4px; flex: none; padding-top: 5px; }
+.cw-dots i { width: 11px; height: 11px; border-radius: 50%; background: var(--c); box-shadow: 0 0 8px -1px var(--c); }
+.cw-btn { gap: 9px; border-color: rgba(62, 232, 255, 0.5); color: var(--head); }
+.cw-btn:hover { border-color: var(--cyan); background: rgba(62, 232, 255, 0.08); }
+.cw-btn:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+.cw-btn svg { width: 16px; height: 16px; fill: none; stroke: var(--cyan); stroke-width: 1.6; stroke-linecap: round; }
+.cw-status { font: 400 var(--fs-s)/1.5 var(--mono); color: var(--muted); min-height: 3em; }
+.panel { scroll-margin-top: 64px; }
+/* legend: the vessel row says what it is for */
+.ck-ks { display: block; margin-top: 4px; font: 400 var(--fs-s)/1.3 var(--sans); letter-spacing: 0; text-transform: none; color: var(--muted); }
 .cmp-under .howto { padding-bottom: var(--s5); max-width: 110ch; }
 .ht-coarse { display: none; }
 .kk { white-space: nowrap; }
@@ -194,6 +213,8 @@
   .cb-gene { flex: 1 1 280px; margin: 0; }
   .cmp-panels { column-gap: var(--s4); }
   .cmp-key { grid-template-columns: minmax(0, 1fr); gap: var(--s6); }
+  .cmp-where { grid-template-columns: minmax(0, 1fr); }
+  .cw-act { padding: var(--s4) 0 0; border-left: 0; border-top: 1px solid var(--line); }
   .ck-genes { padding: var(--s5) 0 0; border-left: 0; border-top: 1px solid var(--line); }
   .cmp-more { grid-template-columns: minmax(0, 1fr); }
   .nf { grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr); gap: var(--s6); }
@@ -232,6 +253,8 @@
   .p-readout { min-height: 3.1em; }
   .loading.err .ghost { width: min(100%, 260px); height: 44px; }
   .cmp-under { padding-bottom: var(--s7); }
+  .cmp-where { padding: var(--s4); margin-top: 0; }
+  .cw-btn { width: 100%; justify-content: center; height: 44px; }
   .ck-quick { margin-left: 0; width: 100%; }
   .cmp-more { padding: var(--s6) 0; }
   .cmp-more .btns { width: 100%; }
@@ -253,6 +276,7 @@
   .gene-clear { width: 38px; height: 38px; }
   .cmp-bar .seg button { min-height: 40px; }
   .cb-reset, .ck-quick .ghost { min-height: 40px; }
+  .cw-btn { min-height: 44px; }
   .cmp .skip { padding: 12px 16px; }
   /* inline links: vertical padding on an inline box grows the tap area without moving the text */
   .nf-also a, .cmp-about .caveats a { padding: 11px 0; }
@@ -260,3 +284,34 @@
 }
 
 [tabindex="-1"]:focus { outline: none; }
+
+/* ------------------------------------------------------------------ round 6: the vessel finder stays with the squares
+   After "Show me the vessels" a bar under the squares names the group and offers the next one. It is sticky to the
+   bottom of the window while the squares are on screen, so it never needs a scroll back; the found vessel cells are
+   ringed in the square(s) that hold them. */
+.vbar { grid-column: 1 / -1; position: sticky; bottom: 12px; z-index: 6; justify-self: center; width: min(100%, 960px); margin-top: var(--s4);
+  display: flex; align-items: center; gap: var(--s3) var(--s5); padding: 10px 10px 10px var(--s5); border: 1px solid rgba(62, 232, 255, 0.35); border-radius: 14px;
+  background: rgba(24, 26, 30, 0.97); box-shadow: 0 10px 32px rgba(0, 0, 0, 0.55); }
+.vbar[hidden], .vbar-next[hidden] { display: none; }
+.vbar-t { flex: 1 1 auto; min-width: 0; font: 400 var(--fs-m)/1.45 var(--sans); color: var(--text); }
+.vbar-t b { font-weight: 500; color: var(--head); margin-right: 6px; }
+.vbar-t .vbar-d { color: var(--muted); }
+.vbar-b { display: flex; align-items: center; gap: 8px; flex: none; }
+.vbar-next { gap: 6px; border-color: rgba(62, 232, 255, 0.5); }
+.vbar-next:hover { border-color: var(--cyan); background: rgba(62, 232, 255, 0.08); }
+.vbar-next:focus-visible, .vbar-x:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+.vbar-next svg { width: 16px; height: 16px; fill: none; stroke: var(--cyan); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.vbar-x { width: 40px; height: 40px; padding: 0; display: grid; place-items: center; color: var(--muted); }
+.vbar-x:hover { color: var(--head); }
+.vbar-x svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
+.overlay .vring { fill: none; stroke: #fff; stroke-width: 1.5; opacity: 0.9; }
+.overlay .vring-h { fill: none; stroke: rgba(0, 0, 0, 0.55); stroke-width: 3.5; }
+@media (max-width: 640px) {
+  .vbar { flex-wrap: wrap; padding: var(--s3); gap: 10px; bottom: 8px; }
+  .vbar-t { flex-basis: 100%; font-size: var(--fs-s); }
+  .vbar-b { width: 100%; }
+  .vbar-next { flex: 1 1 auto; justify-content: center; height: 44px; }
+  .vbar-x { width: 44px; height: 44px; }
+}
+/* L9: the callout text runs to its divider */
+.cw-p, .cw-next { max-width: none; }

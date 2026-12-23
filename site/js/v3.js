@@ -591,21 +591,78 @@
   });
 
   // ---------------------------------------------------------------- the square's place in its donor's slice
-  const loc = $("#loc-sec"), locCap = $("#loc-cap"), more = $("#sq-more");
-  let locFor = null;
+  // Drawn as soon as the explorer and the slice outlines are both in (v3.json is fetched once the first square is
+  // ready, or earlier when this panel comes near); until then a quiet skeleton in the stage colour. Each square on
+  // the map is a button: click, tap or Enter opens it, like picking it from the list.
+  const loc = $("#loc-sec"), locCap = $("#loc-cap"), more = $("#sq-more"), locMap = $("#loc-map"), locTip = $("#loc-tip");
+  let locFor = null, locW = 0, locTiles = [];
   function drawLocator(force) {
     if (!loc || !window.__where || !window.__where.ready() || !ready()) return;
-    const sq = E().state.sq; if (!force && sq === locFor) return;
+    const sq = E().state.sq, w = loc.getBoundingClientRect().width;
+    if (!force && sq === locFor && w === locW) return;
     const cap = window.__where.draw(loc, sq);
-    if (cap) { locFor = sq; locCap.textContent = cap; }
+    if (!cap) return;
+    locFor = sq; locW = w; locCap.textContent = `${cap} ${matchMedia("(hover: none)").matches ? "Tap" : "Click"} another square to open it.`;
+    if (locMap) { locMap.classList.remove("loc-wait"); locButtons(sq); }
   }
+  const locLabel = t => `Donor ${t.donor}, ${t.depth} square ${t.n}`;
+  function locButtons(sq) {
+    const had = document.activeElement && document.activeElement.classList.contains("loc-b") ? document.activeElement.dataset.sq : null;
+    for (const b of $$(".loc-b", locMap)) locMap.removeChild(b);
+    locTiles = window.__where.tiles(loc, sq);
+    for (const t of locTiles) {
+      const b = document.createElement("button"), cur = t.name === sq;
+      b.type = "button"; b.className = "loc-b"; b.dataset.sq = t.name;
+      b.style.left = `${t.cx}px`; b.style.top = `${t.cy}px`; b.style.setProperty("--ds", `${Math.max(6, t.s)}px`);
+      b.setAttribute("aria-label", cur ? `${locLabel(t)}, open now` : `Open ${locLabel(t)}`);
+      if (cur) b.setAttribute("aria-current", "true");
+      t.b = b; locMap.insertBefore(b, locTip);
+    }
+    if (had) { const t = locTiles.find(x => x.name === had); if (t) t.b.focus({ preventScroll: true }); }
+  }
+  function locNear(e) {                 // the nearest square whose hit box (40 px or more) holds the pointer; boxes can overlap
+    const r = locMap.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    let best = null, bd = Infinity;
+    for (const t of locTiles) {
+      const dx = Math.abs(x - t.cx), dy = Math.abs(y - t.cy), h = Math.max(20, t.s / 2);
+      if (dx <= h && dy <= h && dx * dx + dy * dy < bd) { bd = dx * dx + dy * dy; best = t; }
+    }
+    return best;
+  }
+  function locShow(t) {
+    for (const x of locTiles) x.b.classList.toggle("hot", x === t);
+    if (!t) { locTip.hidden = true; return; }
+    locTip.textContent = `${t.donor} · ${t.depth} ${t.n}${t.name === locFor ? " · open now" : ""}`;
+    locTip.hidden = false;
+    const mr = locMap.getBoundingClientRect(), tw = locTip.offsetWidth, th = locTip.offsetHeight, m = 8;
+    locTip.style.left = `${Math.min(Math.max(t.cx, m - mr.left + tw / 2), innerWidth - m - mr.left - tw / 2)}px`;
+    const above = mr.top + t.cy - t.s / 2 - th - 12 > 64;   // keep clear of the fixed nav
+    locTip.style.top = above ? `${t.cy - t.s / 2}px` : `${t.cy + t.s / 2 + th + 20}px`;
+  }
+  if (locMap) {
+    locMap.addEventListener("pointermove", e => { const t = locNear(e); locShow(t); locMap.style.cursor = t && t.name !== locFor ? "pointer" : ""; });
+    locMap.addEventListener("pointerleave", () => locShow(locTiles.find(t => t.b === document.activeElement) || null));
+    locMap.addEventListener("focusin", e => { const t = locTiles.find(x => x.b === e.target); if (t) locShow(t); });
+    locMap.addEventListener("focusout", () => locShow(null));
+    locMap.addEventListener("click", e => {
+      const t = e.detail === 0 ? locTiles.find(x => x.b === e.target.closest(".loc-b")) : locNear(e);
+      if (!t || t.name === locFor) return;
+      clearTimeout(stepT); stepTo = null;
+      open(t.name);
+    });
+    if ("ResizeObserver" in window) new ResizeObserver(() => drawLocator()).observe(locMap);
+  }
+  let locAsked = false;
+  const locLoad = () => {
+    if (locAsked) return;
+    if (!window.__where) { addEventListener("load", locLoad, { once: true }); return; }   // explainers.js not run yet
+    locAsked = true; window.__where.load().then(() => drawLocator(true)).catch(err => console.error(err)); };
   if (more && "IntersectionObserver" in window) {
-    const io = new IntersectionObserver(es => {
-      if (!es.some(e => e.isIntersecting) || !window.__where) return;
-      io.disconnect(); window.__where.load().then(() => drawLocator(true)).catch(err => console.error(err));
-    }, { rootMargin: "300px 0px" });
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); locLoad(); } }, { rootMargin: "300px 0px" });
     io.observe(more);
   }
+  if (document.body.dataset.ready) locLoad();
+  else { const mo = new MutationObserver(() => { if (document.body.dataset.ready) { mo.disconnect(); locLoad(); } }); mo.observe(document.body, { attributes: true, attributeFilter: ["data-ready"] }); }
 
   // ---------------------------------------------------------------- phones: one row under the picture
   const ssel = $("#scale-sel"), optsBtn = $("#opts-btn"), sheet = $("#view-sheet"), sheetBg = $("#sheet-bg"), frame = $(".ex-frame");
@@ -688,7 +745,7 @@
       if (stage) annotate();
       const sq = E().state.sq;
       if (sq && sq !== lastSq && tiles.length) { lastSq = sq; syncMatrix(sq); drawLocator(); }
-      if ((n++ & 7) === 0) syncSheet();
+      if ((n++ & 7) === 0) { syncSheet(); if (locFor !== sq) drawLocator(); }   // catches any load-order race
     }
     requestAnimationFrame(tick);
   }

@@ -68,7 +68,6 @@ function initGL(p) {
   if (!gl.getProgramParameter(prog, gl.LINK_STATUS) && !gl.isContextLost()) throw new Error(gl.getProgramInfoLog(prog));
   gl.useProgram(prog);
   const u = {}; for (const k of ["u_c", "u_half", "u_s", "u_pt", "u_dpr", "u_mode", "u_gene", "u_cellSel", "u_alpha", "u_big", "u_col"]) u[k] = gl.getUniformLocation(prog, k);
-  gl.uniform3fv(u.u_col, META.groups.flatMap(g => hex(g.color)));
   gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
   p.gl = gl; p.u = u; p.prog = prog; p.buf = gl.createBuffer(); p.uploaded = null;
 }
@@ -92,11 +91,20 @@ function bindContextLoss(p) {
 function groupAlpha() {
   return META.groups.map(g => {
     if (state.hidden.has(g.key)) return 0;
-    if (state.emph === "vessels") return g.vessel ? 1 : g.key === "none" ? 0.34 : 0.5;
+    if (state.emph === "vessels") return g.vessel ? 1 : g.key === "none" ? 0.3 : 0.4;
     return g.key === "none" ? 0.45 : 0.85;
   });
 }
-function groupBig() { return META.groups.map(g => (state.emph === "vessels" && g.vessel ? 1.6 : 1)); }
+function groupBig() { return META.groups.map(g => (state.emph === "vessels" && g.vessel ? 1.75 : 1)); }
+// "Highlight vessels" also greys the other cell colours part way, so the four vessel colours stand out
+function groupColors() {
+  return META.groups.flatMap(g => {
+    const c = hex(g.color);
+    if (state.emph !== "vessels" || g.vessel) return c;
+    const l = 0.3 * c[0] + 0.59 * c[1] + 0.11 * c[2];
+    return c.map(v => v * 0.55 + l * 0.45);
+  });
+}
 
 function draw(p) {
   if (p.lost) return;
@@ -106,7 +114,7 @@ function draw(p) {
   gl.clearColor(0.02, 0.024, 0.031, 1); gl.clear(gl.COLOR_BUFFER_BIT);
   gl.uniform2f(u.u_c, state.cx, state.cy); gl.uniform2f(u.u_half, p.w / 2, p.h / 2); gl.uniform1f(u.u_s, s);
   gl.uniform1f(u.u_pt, Math.min(Math.max(BASE_UM * s, 1.15), 9) * dpr); gl.uniform1f(u.u_dpr, dpr);
-  gl.uniform1fv(u.u_alpha, groupAlpha()); gl.uniform1fv(u.u_big, groupBig());
+  gl.uniform1fv(u.u_alpha, groupAlpha()); gl.uniform1fv(u.u_big, groupBig()); gl.uniform3fv(u.u_col, groupColors());
   gl.uniform1f(u.u_gene, state.gene); gl.uniform1f(u.u_cellSel, p.hoverCell);
   gl.uniform1f(u.u_mode, 0); gl.drawArrays(gl.POINTS, 0, n);
   if (state.gene >= 0) { gl.uniform1f(u.u_mode, 1); gl.drawArrays(gl.POINTS, 0, n); }
@@ -124,6 +132,7 @@ function overlays(p) {
   const um = NICE.reduce((best, v) => (v * s <= p.w * 0.22 ? v : best), NICE[0]);
   $(".scalebar .bar", p.el).style.width = `${um * s}px`;
   $(".scalebar .lbl", p.el).textContent = `${um} µm`;
+  vrings(p, s, toPx);
 }
 function frame() {
   if (dirty) { dirty = false; for (const p of panels) { draw(p); overlays(p); } }
@@ -188,7 +197,11 @@ function clampView() {
   const lo = -0.1 * SIZE, hi = 1.1 * SIZE;
   state.cx = Math.min(Math.max(state.cx, lo), hi); state.cy = Math.min(Math.max(state.cy, lo), hi);
 }
-function resetView() { state.cx = SIZE / 2; state.cy = SIZE / 2; state.z = 1; redraw(); }
+function resetView() {
+  stopFly(); state.cx = SIZE / 2; state.cy = SIZE / 2; state.z = 1; redraw();
+  if (spotIdx >= 0) { spotIdx = -1; $("#vessel-status").textContent = VESSEL_HINT; }   // the next press starts at group 1
+  closeFinder(false);
+}
 function zoomAt(p, mx, my, f) {
   const s = fitScale * state.z, wx = state.cx + (mx - p.w / 2) / s, wy = state.cy + (my - p.h / 2) / s;
   state.z *= f; clampView();
@@ -235,13 +248,13 @@ function bindStage(p) {
   const rel = e => { const r = st.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
   st.addEventListener("wheel", e => {
     if (!(e.ctrlKey || e.metaKey || activeStage === p)) { hint(p, "Click the tissue or hold Ctrl to zoom with the wheel"); return; }
-    e.preventDefault(); const [mx, my] = rel(e); zoomAt(p, mx, my, Math.exp(-e.deltaY * (e.deltaMode ? 0.05 : 0.0016))); hover(p, mx, my);
+    e.preventDefault(); stopFly(); const [mx, my] = rel(e); zoomAt(p, mx, my, Math.exp(-e.deltaY * (e.deltaMode ? 0.05 : 0.0016))); hover(p, mx, my);
   }, { passive: false });
   // two-finger gestures belong to the explorer; one finger still scrolls the page vertically until the panel is tapped
   st.addEventListener("touchstart", e => { if (e.touches.length >= 2) e.preventDefault(); }, { passive: false });
   st.addEventListener("touchmove", e => { if (e.touches.length >= 2) e.preventDefault(); }, { passive: false });
   st.addEventListener("pointerdown", e => {
-    setActive(p);
+    stopFly(); setActive(p);
     try { st.setPointerCapture(e.pointerId); } catch { /* pointer already gone */ }
     pts.set(e.pointerId, rel(e)); last = rel(e); st.classList.add("dragging");
     if (e.pointerType !== "mouse") hover(p, last[0], last[1]);   // a tap reads the molecule under the finger
@@ -274,7 +287,7 @@ function bindStage(p) {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     const step = (p.w * 0.1) / (fitScale * state.z), d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
     if (!d) return;
-    e.preventDefault(); state.cx += d[0] * step; state.cy += d[1] * step; clampView(); redraw();
+    e.preventDefault(); stopFly(); state.cx += d[0] * step; state.cy += d[1] * step; clampView(); redraw();
   });
 }
 
@@ -291,6 +304,99 @@ function resize() {
 }
 function watchDpr() {  // browser zoom or moving to another monitor changes devicePixelRatio without a resize
   matchMedia(`(resolution: ${window.devicePixelRatio || 1}dppx)`).addEventListener("change", () => { resize(); watchDpr(); }, { once: true });
+}
+
+// ---------- "Show me the vessels": fly both linked squares to spots with vessel cells ----------
+// Spots are found once per depth from vessel-cell centres (mean position of each vessel cell's molecules).
+// A spot scores the vessel cells within SPOT_R of it in both squares; spots with vessel cells in both squares
+// come first (the squares are linked, so both show the same coordinates), then by count. Spots don't overlap.
+const SPOT_R = 45, SPOT_VIEW_UM = 170, N_SPOTS = 3;
+const REDUCED = matchMedia("(prefers-reduced-motion: reduce)");
+const spots = {};
+let spotIdx = -1, spotDepth = null, flyId = 0;
+const VESSEL_HINT = $("#vessel-status") ? $("#vessel-status").textContent : "";
+function vesselCentres(t) {
+  const acc = new Map();
+  for (let i = 0; i < t.n; i++) {
+    const c = t.cell[i];
+    if (c === NONE_CELL || !META.groups[t.grp[i]].vessel) continue;
+    const a = acc.get(c) || [0, 0, 0]; a[0] += t.x[i]; a[1] += t.y[i]; a[2]++; acc.set(c, a);
+  }
+  return [...acc.values()].filter(a => a[2] >= 5).map(a => [a[0] / a[2], a[1] / a[2]]);
+}
+function findSpots(depth) {
+  const sets = panels.map(p => vesselCentres(tiles[`${p.el.dataset.key}-${depth}`]));
+  const near = (set, x, y) => set.filter(([a, b]) => (a - x) ** 2 + (b - y) ** 2 <= SPOT_R * SPOT_R);
+  const cands = sets.flat().map(([x, y]) => {
+    const hits = sets.map(set => near(set, x, y)), all = hits.flat();
+    const cx = all.reduce((s, h) => s + h[0], 0) / all.length, cy = all.reduce((s, h) => s + h[1], 0) / all.length;
+    return { x: cx, y: cy, both: hits.every(h => h.length > 0), n: all.length, left: hits[0].length, right: hits[1].length, cells: hits };
+  }).sort((a, b) => (b.both - a.both) || (b.n - a.n) || (b.left - a.left));
+  const out = [];
+  for (const c of cands) {
+    if (out.length >= N_SPOTS) break;
+    if (out.every(o => Math.hypot(o.x - c.x, o.y - c.y) > 2 * SPOT_R)) out.push(c);
+  }
+  return out;
+}
+function stopFly() { flyId++; }
+// the found vessel cells, ringed in the square(s) that hold them (drawn with the other overlays, so they follow pan/zoom)
+function vrings(p, s, toPx) {
+  let g = p.svg.querySelector(".vrings");
+  if (!g) { g = document.createElementNS("http://www.w3.org/2000/svg", "g"); g.setAttribute("class", "vrings"); p.svg.append(g); }
+  const sp = $("#vbar") && !$("#vbar").hidden && spotDepth === state.depth && spots[state.depth] ? spots[state.depth][spotIdx] : null;
+  const cells = sp ? sp.cells[panels.indexOf(p)] : [];
+  const r = Math.max(9, 7 * s);
+  g.innerHTML = cells.map(([x, y]) => { const [px, py] = toPx(x, y); return `<circle class="vring-h" cx="${px}" cy="${py}" r="${r}"/><circle class="vring" cx="${px}" cy="${py}" r="${r}"/>`; }).join("");
+}
+function closeFinder(refocus) {
+  const bar = $("#vbar");
+  if (!bar || bar.hidden) return;
+  const had = bar.contains(document.activeElement);
+  bar.hidden = true; dirty = true;
+  if (refocus || had) panels[0].stage.focus({ preventScroll: true });
+}
+function flyTo(x, y, z) {
+  const id = ++flyId, a = { x: state.cx, y: state.cy, z: state.z };
+  if (REDUCED.matches) { state.cx = x; state.cy = y; state.z = z; clampView(); redraw(); return; }
+  const t0 = performance.now(), dur = 650, ease = k => (k < 0.5 ? 4 * k * k * k : 1 - (-2 * k + 2) ** 3 / 2);
+  const step = now => {
+    if (id !== flyId) return;
+    const k = ease(Math.min(1, (now - t0) / dur));
+    state.cx = a.x + (x - a.x) * k; state.cy = a.y + (y - a.y) * k; state.z = Math.exp(Math.log(a.z) + (Math.log(z) - Math.log(a.z)) * k);
+    clampView(); redraw();
+    if (k < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+function showVessels() {
+  // make sure the vessel cells are what stands out: vessel emphasis, vessel types visible, no gene highlight
+  state.emph = "vessels";
+  for (const g of META.groups) if (g.vessel) state.hidden.delete(g.key);
+  if (state.gene >= 0) setGene(-1); else syncControls();
+  if (!spots[state.depth]) spots[state.depth] = findSpots(state.depth);
+  const list = spots[state.depth], status = $("#vessel-status"), dl = META.depths.find(d => d.key === state.depth).label.toLowerCase();
+  if (!list.length) { status.textContent = "No vessel cells were found in these squares."; return; }
+  if (spotDepth !== state.depth) { spotDepth = state.depth; spotIdx = -1; }
+  spotIdx = (spotIdx + 1) % list.length;
+  const s = list[spotIdx], z = SIZE / (0.94 * SPOT_VIEW_UM), sc = fitScale * z;
+  // keep the view inside the square (a group near an edge sits off-centre rather than next to empty space)
+  const fit = (v, half) => (2 * half >= SIZE ? SIZE / 2 : Math.min(Math.max(v, half), SIZE - half));
+  flyTo(fit(s.x, panels[0].w / 2 / sc), fit(s.y, panels[0].h / 2 / sc), z);
+  const where = s.both ? "found in both squares" : `found in the ${s.left ? "no-CAA" : "CAA"} square; the other square shows the same spot`;
+  status.textContent = `Vessel group ${spotIdx + 1} of ${list.length} (${dl}), ${where}.` + (list.length > 1 ? " Press again for the next." : "");
+  // the bar under the squares (sticky while they are on screen) repeats this and offers the next group
+  const bar = $("#vbar"), next = $("#vbar-next");
+  $("#vbar-t").innerHTML = `<b>Vessels ${spotIdx + 1} of ${list.length}</b><span class="vbar-d">${dl} · </span>` +
+    (s.both ? "found in both squares, ringed." : `ringed in the ${s.left ? "no-CAA" : "CAA"} square; the ${s.left ? "CAA" : "no-CAA"} square shows the same spot.`);
+  next.hidden = list.length < 2;
+  bar.hidden = false; dirty = true;
+  // the callout button sits below both squares: bring the first square into view, and keep keyboard focus with the squares
+  const r = panels[0].stage.getBoundingClientRect();
+  if (r.top < 56 || r.bottom > innerHeight) {
+    panels[0].el.scrollIntoView({ block: "start", behavior: REDUCED.matches ? "auto" : "smooth" });
+    if (document.activeElement === $("#btn-find-vessels")) (list.length > 1 ? next : $("#vbar-x")).focus({ preventScroll: true });
+  }
 }
 
 // ---------- controls ----------
@@ -324,6 +430,10 @@ function buildControls() {
   $("#btn-vessels-only").addEventListener("click", () => { state.hidden = new Set(META.groups.filter(g => !g.vessel).map(g => g.key)); syncControls(); redraw(); });
   $("#btn-show-all").addEventListener("click", () => { state.hidden.clear(); syncControls(); redraw(); });
   $("#btn-reset").addEventListener("click", resetView);
+  $("#btn-find-vessels").addEventListener("click", showVessels);
+  $("#vbar-next").addEventListener("click", showVessels);
+  $("#vbar-x").addEventListener("click", () => closeFinder(true));
+  $("#cw-dots").innerHTML = META.groups.filter(g => g.vessel).map(g => `<i style="--c:${g.color}"></i>`).join("");
 
   // gene search: real panel genes only (build_data.py already drops Blank-* control barcodes)
   realGenes = META.genes.map((g, i) => [g, i]).filter(([g]) => !/^blank/i.test(g));
@@ -377,6 +487,7 @@ function setDepth(d) {
     if (!p.lost) upload(p);
     $("[data-tilelabel]", p.el).textContent = `${p.t.win.depth_label.toLowerCase()} square`;
   }
+  if (spotDepth && spotDepth !== d) { spotDepth = null; spotIdx = -1; $("#vessel-status").textContent = VESSEL_HINT; closeFinder(false); }
   const lbl = META.depths.find(x => x.key === d).label;
   for (const p of panels) $("canvas", p.el).setAttribute("aria-label",
     `${p.t.win.title} donor, ${lbl.toLowerCase()} square, 0.5 by 0.5 mm, every RNA molecule drawn as a dot coloured by cell type`);
