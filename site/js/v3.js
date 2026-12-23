@@ -7,15 +7,18 @@
   const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const SIZE = 500;                                        // square side in µm (squares.json size_um)
   const clamp = (v, lo, hi) => Math.min(Math.max(v, lo), Math.max(lo, hi));
-  // one shared JSON loader: squares.json and v3.json are fetched once however many scripts ask (explore.js and
-  // explainers.js use it when it is there). A fetch the head script already started (window.__pre) is taken once.
-  const cache = new Map();
-  window.__take = url => { const p = window.__pre && window.__pre[url]; if (p) delete window.__pre[url]; return p || null; };
-  window.__get = url => {
-    if (!cache.has(url)) cache.set(url, (window.__take(url) || fetch(url)).then(r => { if (!r.ok) throw new Error(`${url} returned ${r.status}`); return r.json(); })
-      .catch(err => { cache.delete(url); throw err; }));
-    return cache.get(url);
-  };
+  // one shared JSON loader (window.__get / __take): defined by the head script in tools/build_page.py, keyed by the
+  // resolved URL, so every JSON file is fetched once however many scripts ask. This fallback only runs without it.
+  if (!window.__get) {
+    const cache = new Map(), key = u => new URL(u, location.href).href;
+    window.__take = url => { const P = window.__pre, k = key(url), p = P && P[k]; if (p) delete P[k]; return p || null; };
+    window.__get = url => {
+      const k = key(url);
+      if (!cache.has(k)) cache.set(k, (window.__take(url) || fetch(url)).then(r => { if (!r.ok) throw new Error(`${url} returned ${r.status}`); return r.json(); })
+        .catch(err => { cache.delete(k); throw err; }));
+      return cache.get(k);
+    };
+  }
 
   // ---------------------------------------------------------------- nav: mobile menu, progress line, current section
   const nav = $(".nav"), menu = $("#nav-menu");

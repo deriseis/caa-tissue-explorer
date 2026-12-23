@@ -32,7 +32,7 @@
 .r-fig { position: relative; margin: var(--s5) 0 0; }
 .r-fig svg { display: block; overflow: visible; }
 .r-fig[data-r="hist"] { min-height: calc(140px + clamp(190px, 30cqw, 300px)); }
-.r-fig[data-r="gates"] { min-height: 338px; }
+.r-fig[data-r="gates"] { min-height: 446px; }   /* 34 + 9 rows x 40 + 4 + 48 (fig-r.js r1gates, narrow) */
 .r-fig[data-r="fall"] { min-height: calc(156px + clamp(330px, 36cqw, 460px)); }
 .r-fig[data-r="fl"] { min-height: 296px; }
 .r-fig[data-r="ruler"] { min-height: calc(104px + 9.3cqw); }
@@ -49,8 +49,11 @@
 .r-fig .grid { stroke: var(--line); stroke-width: 1; shape-rendering: crispEdges; }
 .r-fig .ref { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 6 4; }
 .r-fig [data-tip] { cursor: default; outline: none; }
-.r-fig [data-tip]:focus-visible .hit, .r-fig [data-tip]:hover .hit { stroke: var(--head); stroke-width: 1; fill: rgba(255, 255, 255, 0.04); }
-.r-fig .hit { fill: transparent; stroke: none; }
+/* focus ring on the mark's own hit box: WebKit paints no outline on SVG, so the ring is the box's stroke (currentColor
+   turns from transparent to white on hover and keyboard focus) */
+.r-fig .hit { fill: transparent; stroke: currentColor; stroke-width: 1; color: transparent; }
+.r-fig [data-tip]:focus-visible .hit, .r-fig [data-tip]:hover .hit { color: var(--head); fill: rgba(255, 255, 255, 0.04); }
+.r-fig [data-tip]:focus-visible .hit { stroke-width: 1.5; }
 
 /* readout: one floating line; enhances only (values are also in the labels, aria labels and the CSV) */
 .r-tip { position: absolute; z-index: 5; pointer-events: none; max-width: 260px; padding: 8px 10px; border-radius: 8px; background: rgba(12, 12, 14, 0.94); border: 1px solid var(--line-2); font: 400 12px/1.45 var(--mono); color: var(--text); opacity: 0; transform: translateY(4px); transition: opacity 0.15s, transform 0.15s; }

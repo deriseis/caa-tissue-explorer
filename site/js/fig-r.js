@@ -18,7 +18,12 @@
     return n;
   };
   const q = (root, k) => root.querySelector(`[data-r="${k}"]`);
-  const getJSON = u => fetch(u).then(r => { if (!r.ok) throw new Error(u + " " + r.status); return r.json(); });
+  // hit box sized to what a label group really draws (+5 px), kept inside the chart (0..W); goes under the text
+  const fitHit = (g, W) => {
+    const b = g.getBBox(), x0 = Math.max(0, b.x - 5), x1 = Math.min(W, b.x + b.width + 5);
+    g.insertBefore(el("rect", { class: "hit", x: x0, y: b.y - 3, width: Math.max(0, x1 - x0), height: b.height + 6, rx: 4 }), g.firstChild);
+  };
+  const getJSON = u => window.__get ? window.__get(u) : fetch(u).then(r => { if (!r.ok) throw new Error(u + " " + r.status); return r.json(); });   // shared cache (head script)
 
   // re-draw on width change; draw(svg, width) returns the height it used
   const mount = (host, draw) => {
@@ -33,7 +38,14 @@
       const h = draw(svg, w);
       svg.setAttribute("height", h);
       svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
-      svg.querySelectorAll("[data-tip][tabindex]").forEach(g => { g.setAttribute("role", "img"); g.setAttribute("aria-label", plain(g.dataset.tip)); });
+      svg.querySelectorAll("[data-tip][tabindex]").forEach(g => {
+        g.setAttribute("role", "img"); g.setAttribute("aria-label", plain(g.dataset.tip));
+        // touch: every focusable mark's hit box is at least 40 x 40 px, grown about its centre and kept inside the chart
+        const r = g.querySelector(":scope > rect.hit"); if (!r) return;
+        const grow = (a, len, max) => { const v = +r.getAttribute(len); if (v >= 40) return; const c = +r.getAttribute(a) + v / 2, n = Math.min(40, max);
+          r.setAttribute(a, Math.min(Math.max(0, c - n / 2), max - n)); r.setAttribute(len, n); };
+        grow("x", "width", w); grow("y", "height", h);
+      });
     };
     new ResizeObserver(run).observe(host);
     run();
@@ -136,20 +148,24 @@
         title: narrow ? "gap between CAA and control →" : "gap between CAA and control average fingerprints (squared distance, upper + deep) →" });
       const xm = x(P.null_median), xr = x(P.stat), rowA = 14;
       el("line", { class: "ref", x1: xm, x2: xm, y1: y(0), y2: rowA + 8 }, svg);
+      // narrow: name and value on two lines, so the labels either side of the two lines stay inside the chart at 320 px
+      const lab = (g, x, anchor, cls, name, v) => {
+        if (narrow) { el("text", { x, y: rowA + 2, "text-anchor": anchor, class: cls }, g, name); el("text", { x, y: rowA + 17, "text-anchor": anchor, class: cls }, g, v); }
+        else el("text", { x, y: rowA + 2, "text-anchor": anchor, class: cls }, g, `${name} ${v}`);
+        fitHit(g, W);
+      };
       const mg = el("g", { "data-tip": `Middle of the 9,999 shuffles<br><b>${P.null_median.toFixed(4)}</b>`, tabindex: 0 }, svg);
-      el("rect", { class: "hit", x: xm + 2, y: rowA - 12, width: 180, height: 18, rx: 4 }, mg);
-      el("text", { x: xm + 7, y: rowA + 2 }, mg, `shuffled median ${P.null_median.toFixed(4)}`);
+      lab(mg, xm + 7, "start", undefined, "shuffled median", P.null_median.toFixed(4));
       el("line", { x1: xr, x2: xr, y1: y(0), y2: rowA - 8, stroke: "var(--head)", "stroke-width": 2 }, svg);
       el("circle", { cx: xr, cy: y(0), r: 4, fill: "var(--head)", stroke: "var(--bg)", "stroke-width": 2 }, svg);
       const rg = el("g", { "data-tip": `Real gap, CAA vs control<br><b>${P.stat.toFixed(4)}</b><br><i>${P.n_caa} CAA donors, ${P.n_control} controls</i>`, tabindex: 0 }, svg);
-      el("rect", { class: "hit", x: xr - 128, y: rowA - 12, width: 122, height: 18, rx: 4 }, rg);
-      el("text", { x: xr - 7, y: rowA + 2, "text-anchor": "end", class: "t-h" }, rg, `real gap ${P.stat.toFixed(4)}`);
+      lab(rg, xr - 7, "end", "t-h", "real gap", P.stat.toFixed(4));
       const yb = rowA + 62, xe = W - m.r;
       el("path", { d: `M${xr},${yb + 6}V${yb}H${xe}V${yb + 6}`, fill: "none", stroke: "var(--r-tail)", "stroke-width": 1 }, svg);
       const tg = el("g", { "data-tip": `<b>${int(NGE)}</b> of ${int(P.perms)} shuffles ≥ the real gap<br><i>p = (${int(NGE)} + 1) / (${int(P.perms)} + 1) = ${P.p.toFixed(4)}</i>`, tabindex: 0 }, svg);
-      el("rect", { class: "hit", x: xe - 280, y: yb - 40, width: 280, height: 36, rx: 4 }, tg);
       el("text", { x: xe, y: yb - 26, "text-anchor": "end", class: "t-sh" }, tg, `${int(NGE)} of ${int(P.perms)} shuffles`);
       el("text", { x: xe, y: yb - 9, "text-anchor": "end", class: "t-sm" }, tg, `${narrow ? "" : "gave a gap "}at least this big: p = ${P.p.toFixed(2)}`);
+      fitHit(tg, W);
       return H2;
     });
   };
@@ -167,7 +183,7 @@
     tips(host);
     mount(host, (svg, W) => {
       const narrow = W < 620;
-      const lw = narrow ? Math.min(150, Math.round(W * 0.42)) : 290, vw = narrow ? 34 : 44, top = 34, rh = narrow ? 28 : 30;
+      const lw = narrow ? Math.min(150, Math.round(W * 0.42)) : 290, vw = narrow ? 34 : 44, top = 34, rh = narrow ? 40 : 30;   // phones: 40 px rows = touch targets
       const x0 = lw, x1 = W - vw, x = p => x0 + p * (x1 - x0);
       const yEnd = top + rows.length * rh + 4, Hh = yEnd + TITLE + 8;
       el("rect", { x: x(0), y: top - 6, width: x(0.05) - x(0), height: yEnd - top + 6, fill: "var(--r-zone)" }, svg);

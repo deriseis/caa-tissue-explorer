@@ -8,7 +8,7 @@
 @media (prefers-reduced-motion: reduce) { .fig-a *, .fig-a *::before, .fig-a *::after { transition: none !important; animation: none !important; } }
 .fa-note { margin-top: var(--s3); font: 400 var(--fs-xs)/1.5 var(--mono); letter-spacing: 0.02em; color: var(--dim); max-width: 90ch; }
 .fa-stp { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s5); }
-.fa-play { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line-3); background: none; color: var(--head); display: grid; place-items: center; padding: 0; }
+.fa-play { flex: none; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line-3); background: none; color: var(--head); display: grid; place-items: center; padding: 0; }
 .fa-play:hover { border-color: rgba(255, 255, 255, 0.5); }
 .fa-play svg { width: 12px; height: 12px; fill: currentColor; }
 .fa-tabs { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s5); }
@@ -107,7 +107,7 @@
 .z2-key .fa-ring { display: inline-block; width: 10px; height: 10px; border-radius: 50%; border: 1px dashed rgba(255, 255, 255, 0.8); margin-right: 6px; vertical-align: -1px; }
 .z2-key .fa-vc { display: inline-block; width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid #fff; margin-right: 6px; vertical-align: -1px; }
 .z2-key b { font-weight: 500; }
-.z2-key .fa-sep { color: var(--line-3); margin: 0 8px; }
+.z2-key .fa-sep { color: var(--dim); margin: 0 8px; }
 
 .z2-stp { margin-top: var(--s6); }
 .fig-a .fa-play .fa-i-play { display: none; }
@@ -176,10 +176,15 @@
   .fa-name span { display: none; }
   
   .fa-sticky { display: flex; align-items: center; gap: var(--s3); }
-  .fa-sticky .fa-tabs { flex-wrap: nowrap; gap: 0 var(--s3); }
-  .fa-sticky .fa-tabs button { font-size: 0; min-width: 30px; text-align: left; }
+  .fa-sticky .fa-tabs { flex-wrap: nowrap; gap: 0; }
+  .fa-sticky .fa-tabs button { font-size: 0; min-width: 40px; text-align: left; }   
   .fa-sticky .fa-tabs button .fa-n { font-size: var(--fs-s); }
-  .fa-sticky .fa-tabs button[aria-selected="true"] { font-size: var(--fs-s); }
+  .fa-sticky .fa-tabs button[aria-selected="true"] { font-size: var(--fs-s); margin-right: var(--s3); }
+  .fa-sticky .fa-tabs button[aria-selected="true"] .fa-n { color: var(--head); }
+}
+
+@container fa (max-width: 399.98px) {
+  .fa-sticky .fa-tabs button[aria-selected="true"] { font-size: 0; margin-right: 0; }
 }
 
 /* module: full-width block under the page's own heading; compact on wide screens */

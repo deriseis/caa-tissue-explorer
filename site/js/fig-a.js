@@ -39,7 +39,7 @@
 // }>
 (() => {
   const dec = (s, T) => { const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return new T(u.buffer); };
-  const get = u => fetch(u).then(r => { if (!r.ok) throw new Error(u + " " + r.status); return r.json(); });
+  const get = u => window.__get ? window.__get(u) : fetch(u).then(r => { if (!r.ok) throw new Error(u + " " + r.status); return r.json(); });   // page's shared cache when there
   let P = null;
   loadAData = () => P || (P = Promise.all([get(BASE + "explainers.json"), get(BASE + "v3.json")]).then(([D, V3]) => {
     const g = D.region, [rx, ry, rs] = g.win;
@@ -1035,7 +1035,7 @@ loadAData().then(d => {
   // ---------------------------------------------------------------- key line under the view
   function setKey() {
     if (!M) return;
-    const i0 = shown(), sep = `<span class="fa-sep">·</span>`;
+    const i0 = shown(), sep = `<span class="fa-sep" aria-hidden="true">·</span>`;
     let h = "";
     switch (S.step) {
       case 0: { const { nb, take } = neigh(i0); h = `<i class="fa-sw" style="background:${rgba(LC[0])}"></i>${take.length} of the ${nb.length} molecules within 15 µm, picked at random${sep}<i class="fa-ring"></i>15 µm reach`; break; }
