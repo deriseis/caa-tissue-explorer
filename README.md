@@ -1,10 +1,14 @@
 # CAA Tissue Explorer
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25553841.svg)](https://doi.org/10.5281/zenodo.25553841)
+
 **Does the tissue around small blood vessels look different in brains with cerebral amyloid angiopathy (CAA)?**
 This repository holds the code, results and review record of a small study that asked that question of public
 spatial transcriptomics data, using the Laminar tissue model.
 
 **Explore the study:** <https://deriseis.github.io/caa-tissue-explorer/> (interactive explorer, plain-English write-up and results).
+
+**Cite:** DeRiseis, C. (2026). *CAA Tissue Explorer: Laminar neighbourhoods around blood vessels in cerebral amyloid angiopathy* (Version 1.1) [Software]. Zenodo. https://doi.org/10.5281/zenodo.25553841 · Author ORCID: [0009-0009-2706-0082](https://orcid.org/0009-0009-2706-0082)
 
 *Research use only; not medical advice.*
 
